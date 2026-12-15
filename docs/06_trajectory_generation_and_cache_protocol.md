@@ -1,17 +1,24 @@
 # 06 轨迹生成与复用协议 · Trajectory generation and reuse
 
+## 从输入到轨迹
+
+1. 读取[路线几何](01_terrain.md)、[人体与站姿](02_human_model.md)和[运动偏好](03_motion_preference.md)。后跟间距按足长与足尖角换算为足心横向位置。生成左右交替的落点、支撑面与触地时刻，楼梯按踏级规划。每一步按双支撑比例确定离地时刻，允许零时长换脚。
+2. 按地形读取共享相位曲线。髋平均角与活动幅度、踝平均角、屈膝峰相位、三个膝角和骨盆俯仰用于调整相应曲线。缺省项继承地形先验。过渡处按足步相位混合相邻路段。
+3. 由支撑足和下肢几何重建骨盆参考。平滑前进速度，校正侧向中心和支撑高度。对全身姿态联合求解，约束关节活动范围、速度、支撑支点和鞋底净空，惩罚足跟与前足的加速度。姿态网格为 80 Hz，接触时刻另行插入。
+4. 按 2 ms 网格核对几何与实际触地、离地时序，并核对角度与速率。首次检查失败后可重建初值、细化支撑并追加迭代。两次使用相同的输入与验收阈值。通过后才发布可自动复用的 NPZ。
+
 ## 输入条件
 
-工作台、SDK 与 CLI 按下表的生效值匹配 NPZ。
+工作台、SDK 和命令行按生效值查找轨迹。
 
-| 输入 | 比较内容 |
-| --- | --- |
-| 路线 | 世界原点，有序路段的整数 ID、地形类型、间距、尺寸及坡度、楼梯参数。省略出口平台长度按路段默认值处理。 |
-| 人体 | 骨盆参考点、身体几何、关节限位、上身参数及初始站姿。 |
-| 运动偏好 | 方法、生效的全局参数（包括 `swing_clearance_m`、`heel_lift_deg`），以及各路段按 03 解析的步长、步频、步宽、足外展角、步态。求解采样率固定为 80 Hz，步数由路线规划。 |
-| 求解环境 | 方法版本及 MuJoCo、NumPy、SciPy、OSQP 版本。 |
+| 条件 | 匹配内容 |
+|---|---|
+| 路线 | 世界原点、有序段号、地形、间距、长度、宽度、坡度、踏级和平台尺寸 |
+| 人体 | 骨盆参考点、体段几何、关节限位、上身参数及中性站姿 |
+| 运动 | 方法、步长、步频、后跟步宽、外展角、摆足与接触偏好、逐段解析的个人特征及双支撑、各轴速率上限 |
+| 环境 | 求解器版本及 MuJoCo、NumPy、SciPy、OSQP 版本 |
 
-墙壁和围栏的增删及参数变化，路面和边界的材质，灯光、渲染、传感器、可选环境地面和末端观测平地都复用原轨迹。原行走终点保持在用户配置的末段出口。每次录制使用当前场景和传感器重新采样。
+传感器、灯光、材质、墙、围栏、渲染、可选环境地面和末端观测平地可单独调整，录制按当前场景重新采样。行走终点仍为用户路线末段出口。
 
 ## NPZ 与运行
 
@@ -23,7 +30,7 @@
 
 ## English
 
-The workbench, SDK and batch recorder compare normalized input fields directly. The decision uses the ordered support geometry and segment IDs, human geometry, joint limits and standing pose, effective global and per-segment motion settings, the method version and numerical runtime versions. Walls, fences, materials, lights, rendering, sensors, the environment plane and the observation-only end platform all reuse the same motion. Each episode renders and samples its own observations.
+TerraSense resolves the ordered route, human dimensions, standing pose, joint ranges and effective gait preferences. It converts heel spacing to sole centres once, plans contacts, adjusts the terrain prior and solves for the full body. A contact-aware optimization tracks the pose, smooths heel and forefoot accelerations, and enforces joint and velocity limits. Geometry and actual contacts are checked every 2 ms. Refinement preserves the same inputs and acceptance thresholds.
 
 The solver uses an 80 Hz grid plus contact events and plans steps from the route. A self-contained NPZ stores time, poses, segment indices, foot targets, contact events, four source configurations, generation conditions and a trajectory ID.
 

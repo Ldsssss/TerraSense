@@ -14,7 +14,7 @@ from TerraSense.motion.gait import WalkTrajectory
 
 METHOD_ID = "recorded_course_pose"
 METHOD_LABEL = "分阶段全身轨迹生成"
-WORKBENCH_SOLVER_VERSION = "staged_contact_joint_clearance_v4"
+WORKBENCH_SOLVER_VERSION = "individual_contact_v5"
 WORKBENCH_FIRST_UPDATE_ITERATIONS = 2400
 WORKBENCH_LATER_UPDATE_ITERATIONS = 240
 WORKBENCH_ACTIVE_SET_TOLERANCE = 1e-5

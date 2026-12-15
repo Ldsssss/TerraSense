@@ -38,6 +38,7 @@ from TerraSense.motion.course_pose import WORKBENCH_SOLVER_VERSION, workbench_pa
 from TerraSense.motion.centroidal_course import build_centroidal_scene
 from TerraSense.motion.gait import WALK_PARAMETER_LIMITS
 from TerraSense.motion.walk_errors import WalkFootprintError, WalkParameterError
+from TerraSense.motion.individual_gait import DEFAULT_RATE_LIMITS, SUPPORT_FIELD
 from TerraSense.motion.segment_motion import (
     validate_motion_preference,
     SEGMENT_FIELDS,
@@ -79,6 +80,22 @@ _JOINT_LABELS = {
     "ankle_dorsiflexion": "踝背屈",
     "ankle_inversion": "足内翻",
 }
+_INDIVIDUAL_FIELDS = {
+    "hip_mean": ("髋平均屈曲", "°"),
+    "hip_range": ("髋活动幅度", "°"),
+    "ankle_mean": ("踝平均背屈", "°"),
+    "knee_touchdown": ("触地膝角", "°"),
+    "knee_liftoff": ("离地膝角", "°"),
+    "stance_knee_angle": ("支撑期最小膝角", "°"),
+    "knee_peak_phase": ("屈膝峰相位", "周期"),
+    "pelvis_pitch": ("骨盆平均俯仰", "°"),
+    SUPPORT_FIELD: ("双支撑占下一步", "比例"),
+}
+_RATE_FIELDS = {
+    **{f"{key}_rate_deg_s": (label, "°/s") for key, label in _JOINT_LABELS.items()},
+    **{f"translation_{axis}_m_s": (f"骨盆平移 {axis.upper()}", "m/s") for axis in "xyz"},
+    **{f"rotation_{axis}_rad_s": (f"骨盆旋转 {axis.upper()}", "rad/s") for axis in "xyz"},
+}
 _SITE_LABELS = {
     "pelvis_ref": "骨盆",
     "left_sole_ref": "左足底",
@@ -93,7 +110,7 @@ _SITE_LABELS = {
 _WALK_FIELDS = {
     "speed_mps": ("步速", "m/s", 0.001),
     "cadence_spm": ("步频", "步/分钟", 1),
-    "step_width_m": ("足心步宽", "m", 0.001),
+    "step_width_m": ("后跟步宽", "m", 0.001),
     "swing_clearance_m": ("平地／坡道抬脚高度", "m", 0.001),
     "toe_out_deg": ("足尖外展角", "°", 1),
     "heel_lift_deg": ("离地提跟角", "°", 1),
@@ -404,12 +421,22 @@ class HumanWorkbench(WorkbenchConfigs, WorkbenchObservations):
         document = parse_json_object(self.walk_snapshot)
         action = payload["action"]
         parameters = self.parameters.copy()
-        if action in ("walk_segment_parameter", "walk_segment_reset"):
+        if action == "walk_rate_limit":
+            key = payload.get("key")
+            if not isinstance(key, str) or key not in _RATE_FIELDS:
+                raise ValueError("速率上限字段无效。")
+            rates = document.setdefault("rate_limits", {})
+            if payload.get("value") == "":
+                rates.pop(key, None)
+            else:
+                rates[key] = _read_edit_number(payload)
+        elif action in ("walk_segment_parameter", "walk_segment_reset", "walk_individual"):
             rows = self._segment_targets() or []
             row = next((r for r in rows if str(r["segment_id"]) == str(payload.get("segment_id"))), None)
             if row is None:
                 raise ValueError("所选运动路段已变更，请重新选择。")
-            config = prepare_segment_edit(document)
+            individual = action == "walk_individual"
+            config = document.setdefault("individual", {}) if individual else prepare_segment_edit(document)
             scope = payload.get("scope")
             if scope == "defaults":
                 group, entry = config, "defaults"
@@ -423,9 +450,15 @@ class HumanWorkbench(WorkbenchConfigs, WorkbenchObservations):
                 group.pop(entry, None)
             else:
                 key = payload.get("key")
-                if not isinstance(key, str) or key not in SEGMENT_FIELDS:
+                allowed = _INDIVIDUAL_FIELDS if individual else SEGMENT_FIELDS
+                if not isinstance(key, str) or key not in allowed:
                     raise ValueError("分段行走参数无效。")
-                group.setdefault(entry, {})[key] = _read_edit_number(payload)
+                if individual and payload.get("value") == "":
+                    group.get(entry, {}).pop(key, None)
+                    if not group.get(entry):
+                        group.pop(entry, None)
+                else:
+                    group.setdefault(entry, {})[key] = _read_edit_number(payload)
         else:
             key = payload.get("key")
             if not isinstance(key, str) or key not in _WALK_FIELDS:
@@ -564,22 +597,41 @@ class HumanWorkbench(WorkbenchConfigs, WorkbenchObservations):
 
     def _describe_segment_motion(self):
         rows = self._segment_targets() or []
+        document = parse_json_object(self.walk_snapshot)
+        individual = document.get("individual", {})
         source_labels = {"parameters": "全局参数", "defaults": "通用", "terrain": "同类地形", "segment": "本路段"}
         for row in rows:
             terrain_kind = row["terrain"]
             row["label"] = f"{row['segment_index'] + 1}. {_TERRAIN_LABELS[terrain_kind]}"
             row["terrain"] = row.pop("terrain_code")
-            for settings in row["scopes"].values():
+            overrides = (
+                individual.get("defaults", {}),
+                individual.get("terrains", {}).get(row["terrain"], {}),
+                individual.get("segments", {}).get(str(row["segment_id"]), {}),
+            )
+            values = {SUPPORT_FIELD: .20}
+            origins = {}
+            for (scope, settings), changes in zip(row["scopes"].items(), overrides):
+                values.update(changes)
+                origins.update(dict.fromkeys(changes, source_labels[scope]))
+                settings["individual_fields"] = [
+                    _field(key, label, unit, None, changes.get(key))
+                    | {"source_label": origins.get(key, "共享"), "placeholder": values.get(key, "地形先验")}
+                    for key, (label, unit) in _INDIVIDUAL_FIELDS.items()
+                ]
                 settings["fields"] = [
                     _field(key, label, unit, step, settings["values"][key],
                            *((0.0, None) if key in ("step_length_m", "cadence_spm") else WALK_PARAMETER_LIMITS[key]))
                     | {"source_label": source_labels[settings["sources"][key]]}
                     for key, (label, unit, step) in SEGMENT_FIELDS.items()
                 ]
-        saved = validate_segment_motion(parse_json_object(self.walk_snapshot))
-        all_ids = set(saved.get("segments", {}))
+        saved = validate_segment_motion(document)
+        all_ids = set(saved.get("segments", {})) | set(individual.get("segments", {}))
         unmatched = sorted(all_ids - {str(r["segment_id"]) for r in rows})
-        return {"rows": rows, "unmatched_segment_ids": unmatched}
+        rates = document.get("rate_limits", {})
+        limits = [_field(key, label, unit, None, rates.get(key), 0.)
+                  | {"placeholder": DEFAULT_RATE_LIMITS[key]} for key, (label, unit) in _RATE_FIELDS.items()]
+        return {"rows": rows, "unmatched_segment_ids": unmatched, "rate_fields": limits}
 
     def _describe_walk_preflight(self, conditions: dict | None) -> dict:
         if conditions is None:
@@ -650,7 +702,8 @@ class HumanWorkbench(WorkbenchConfigs, WorkbenchObservations):
         if action == "human_load":
             self.load_model(payload.get("model_id"))
             return
-        if action in ("walk_parameter", "walk_segment_parameter", "walk_segment_reset"):
+        if action in ("walk_parameter", "walk_segment_parameter",
+                      "walk_segment_reset", "walk_individual", "walk_rate_limit"):
             self._save_walk_edit(payload)
             return
         if action in (

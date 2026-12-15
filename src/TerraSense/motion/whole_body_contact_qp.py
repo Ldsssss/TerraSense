@@ -12,8 +12,7 @@ from scipy import sparse
 from scipy.interpolate import PchipInterpolator
 from scipy.spatial.transform import Rotation
 
-from .course_spline import _ROOT_ANGLE_RATE_RADPS
-from .course_spline import _ROOT_RATE_MPS
+from .individual_gait import get_prior_key, get_rate_limits
 from .gait import POSE_RATE_HZ, _DWELL_S, _smooth_step
 from .ik import FOOT_REFERENCES
 from .reference_smoothing import relative_velocity_error
@@ -54,6 +53,11 @@ def _pose_tracking_weights(scalar_joint_names):
         else:
             raise ValueError(f"未登记关节姿态误差尺度：{joint_name}")
         weights[6 + order] = 1.0 / angle_scale_rad
+    weights[:3] *= [2.2, 1.6, 1.]
+    weights[3:6] *= 7.
+    for i, name in enumerate(scalar_joint_names):
+        if name.split("_", 1)[-1] in ("hip_flexion", "knee_flexion", "ankle_dorsiflexion"):
+            weights[6 + i] *= 4.5
     return weights
 
 
@@ -212,7 +216,7 @@ def build_event_body_prior(model, problem, reference_qpos, motion_atlas, orienta
     steps = tuple(problem.steps)
     if not steps:
         raise ValueError("路线没有足印事件，无法建立事件时钟的人体先验")
-    terrains = np.asarray([step.end.surface.segment.terrain for step in steps], dtype=object)
+    terrains = np.asarray([get_prior_key(step, motion_atlas) for step in steps], dtype=object)
     hits = np.asarray([step.touchdown_s for step in steps], dtype=float)
     if np.any(np.diff(hits) <= 0):
         raise ValueError("计划触地时钟必须严格递增")
@@ -368,6 +372,7 @@ class WholeBodyContactCourseQp:
                  tolerance=1e-5):
         self.model = model
         self.problem = problem
+        self.joint_rates, translation, rotation = get_rate_limits(problem.segment_targets)
         self.geometry = problem.geometry
         self.time_s = np.asarray(problem.time_s, dtype=float)
         self.initial_qpos = np.asarray(initial_qpos, dtype=float)
@@ -450,7 +455,7 @@ class WholeBodyContactCourseQp:
             raise ValueError(f"下肢关节引用与速率口径不匹配：{lower_names}")
         self.lower_qpos = {name: int(index) for name, index in problem.refs.joint_qpos.items()}
         self.lower_rate_by_qpos = {
-            self.lower_qpos[name]: np.deg2rad(_JOINT_RATE_DEGPS_BY_SUFFIX[name.split("_", 1)[1]])
+            self.lower_qpos[name]: np.deg2rad(self.joint_rates[name.split("_", 1)[1]])
             for name in lower_names
         }
         dt = np.diff(self.time_s)
@@ -483,7 +488,7 @@ class WholeBodyContactCourseQp:
                 scalar_rate.append(torso_rate_by_qpos[int(qpos_index)])
             else:
                 raise ValueError(f"未登记人体铰链 qpos 索引 {qpos_index} 的速率来源")
-        self.rate_limits = np.r_[_ROOT_RATE_MPS, _ROOT_ANGLE_RATE_RADPS, scalar_rate]
+        self.rate_limits = np.r_[translation, rotation, scalar_rate]
         self.hard_rate_mask = np.zeros(self.width, dtype=bool)
         self.hard_rate_mask[:6] = True
         self.hard_rate_mask[6:] = [int(qpos) in self.lower_rate_by_qpos for qpos in self.scalar_qpos]
@@ -741,6 +746,79 @@ class WholeBodyContactCourseQp:
         matrix.eliminate_zeros()
         return matrix, np.asarray(lower), labels, indices
 
+    def _foot_acceleration_cost(self, qpos, frame_ids):
+        """Linearize three-axis acceleration of both heels and forefeet at actual knots."""
+        n, width = len(qpos), self.width
+        dt = np.diff(self.time_s[frame_ids])
+        a, b = dt[:-1], dt[1:]
+        second = sparse.diags([2 / (a * (a + b)), -2 / (a * b), 2 / (b * (a + b))],
+                              [0, 1, 2], shape=(n - 2, n), format="csr")
+        operator = sparse.kron(second, sparse.eye(12), format="csr") / 9.81
+        sites = np.asarray(self.problem.refs.feet)[:, 1:3].ravel()
+        positions = np.empty((n, 4, 3))
+        jac = np.empty((n, 4, 3, self.model.nv))
+        for i, pose in enumerate(qpos):
+            self._forward_kinematics(pose)
+            positions[i] = self.data.site_xpos[sites]
+            for j, site in enumerate(sites):
+                mujoco.mj_jacSite(self.model, self.data, jac[i, j], None, int(site))
+        blocks = jac.reshape(n, 12, self.model.nv)[:, :, self.dof_indices]
+        jacobian = sparse.bsr_matrix((blocks, np.arange(n), np.arange(n + 1)),
+                                     shape=(n * 12, n * width)).tocsr()
+        jacobian.eliminate_zeros()
+        derivative = operator @ jacobian
+        return derivative.T @ derivative, derivative.T @ (operator @ positions.ravel())
+
+    def _swing_margin(self, frame, side, surface, normal, margin, features):
+        if self.foot_contact[frame, side] or min(self.times_from[frame, side], self.times_to[frame, side]) < .035:
+            return margin
+        for near in (frame - 1, frame + 1):
+            for plane, _, other in features.get((int(near), side), ()):
+                if surface is other and np.linalg.norm(plane[:3] - normal) > .05:
+                    return max(margin, .006)
+        return margin
+
+    @staticmethod
+    def _step_fraction(update, previous, count):
+        if count <= 1 or previous is None:
+            return 1.
+        curvature = float(update @ (update - previous))
+        norm = float(update @ update)
+        scale = float(np.clip(norm / curvature, .22, 1.)) if curvature > norm else 1.
+        return min(.74, scale) if count >= 22 else scale
+
+    def _restore_initial(self, qpos, frame_ids, features, com_reference):
+        """Reduce contact residuals with the joint and velocity constraints still active."""
+        hard = len(qpos) * self.width + (len(qpos) - 1) * int(self.hard_rate_mask.sum())
+        history = []
+        for iteration in range(3):
+            h, g, a, lower, upper, labels, *_ = self._build_qp(
+                qpos, frame_ids, features, com_reference, smooth_multiplier=2., dynamic_touchdown_margin=True)
+            if not labels[hard - 1].startswith("rate_") or labels[hard].startswith("rate_"):
+                raise ValueError("初值求解时速率约束行与预期顺序不符。")
+            take = np.flatnonzero(((lower == upper) | (lower > 0) | (upper < 0)) & (np.arange(len(lower)) >= hard))
+            if not len(take):
+                break
+            contacts = a[take]
+            desired = np.clip(np.zeros(len(take)), lower[take], upper[take])
+            solver = osqp.OSQP()
+            solver.setup(P=(h + 1.e7 * (contacts.T @ contacts)).tocsc(),
+                         q=g - 1.e7 * (contacts.T @ desired), A=a[:hard].tocsc(),
+                         l=lower[:hard], u=upper[:hard], verbose=False, polishing=True,
+                         max_iter=4000, eps_abs=1.e-6, eps_rel=1.e-6)
+            result = solver.solve(raise_error=False)
+            history.append({"iteration": iteration, "status": result.info.status,
+                            "residual": float(np.max(np.abs(desired)))})
+            delta = result.x
+            if delta is None or not np.isfinite(delta).all() or "infeasible" in result.info.status:
+                break
+            applied = a[:hard] @ delta
+            if np.max(np.maximum(lower[:hard] - applied, applied - upper[:hard])) > 1.e-5:
+                break
+            qpos = self._apply_delta(qpos, delta.reshape(len(qpos), self.width))
+            history[-1]["increment"] = float(np.max(np.abs(delta)))
+        return qpos, history
+
     def _build_qp(self, qpos, frame_ids, features, com_reference, *,
                   smooth_multiplier, dynamic_touchdown_margin):
         frame_count = len(qpos)
@@ -803,6 +881,10 @@ class WholeBodyContactCourseQp:
                         -float(rotation[:, 1] @ normal),
                         label=f"support_plane_rotation_{side}_{self.time_s[frame]:.6f}s",
                     )
+                    alignment = float(rotation[:, 2] @ normal)
+                    if not flat and alignment < .5:
+                        constraint_rows.add(local_frame, _cross3(rotation[:, 2], normal) @ jac_rotation,
+                                            -alignment, np.inf, label=f"support_box_normal_{side}_{self.time_s[frame]:.6f}s")
                     if flat or self.strikes[frame, side] or self.pivot_alignment[frame, side]:
                         forward = _cross3(self.foot_rotations[frame, side, :, 1], normal)
                         constraint_rows.add(
@@ -880,6 +962,7 @@ class WholeBodyContactCourseQp:
                                 margin = 0.003
                     if abs(normal_plane[2]) < 1e-6:
                         margin = max(margin, min(0.00045, separation * 0.5))
+                    margin = self._swing_margin(frame, side, surface, normal_plane, margin, features)
                     active_corners = np.flatnonzero(gaps < 0.055)
                     if len(active_corners):
                         jacobian = (normal_plane @ jac_position
@@ -993,7 +1076,8 @@ class WholeBodyContactCourseQp:
         all_frames = np.r_[np.repeat(frame_ids, self.width),
                            np.repeat(frame_ids[:-1], np.count_nonzero(self.hard_rate_mask)),
                            label_frames + frame_ids[0], swept_frames + frame_ids[0]]
-        return (hessian, gradient, qp_matrix, qp_lower, qp_upper,
+        foot_hessian, foot_gradient = self._foot_acceleration_cost(qpos, frame_ids)
+        return ((hessian + foot_hessian).tocsc(), gradient + foot_gradient, qp_matrix, qp_lower, qp_upper,
                 all_labels, all_frames, rate_bound, increments)
 
     @staticmethod
@@ -1276,6 +1360,17 @@ class WholeBodyContactCourseQp:
         failure = None
         started = perf_counter()
         total_budget = sum(stage["iterations"] for stage in stages)
+        initial_history = []
+        if self.refine_contacts:
+            for side in range(2):
+                edges = np.flatnonzero(np.diff(np.r_[False, self.foot_contact[:, side], False]))
+                for start, stop in edges.reshape(-1, 2):
+                    if start > 0 and stop < len(self.time_s):
+                        self.pivot_alignment[(start + stop - 1) // 2, side] = True
+            qpos, initial_history = self._restore_initial(qpos, frame_ids, features, com_reference)
+            for stage in stages:
+                stage["dynamic_touchdown_margin"] = True
+        previous_update = None
         completed_updates = 0
         for stage in stages:
             stage_started = perf_counter()
@@ -1354,11 +1449,13 @@ class WholeBodyContactCourseQp:
                     stage_history.append(row_report | {"status": failed_status})
                     break
 
-                qpos = self._apply_delta(qpos, update.reshape(len(frame_ids), self.width))
+                scale = self._step_fraction(update, previous_update, completed_updates)
+                previous_update = update.copy()
+                qpos = self._apply_delta(qpos, scale * update.reshape(len(frame_ids), self.width))
                 completed_updates += 1
                 row_report.update({
                     "status": "active_set_checked_update",
-                    "accepted_step_fraction": 1.0,
+                    "accepted_step_fraction": scale,
                     "max_abs_pose_increment": float(np.max(np.abs(update), initial=0.0)),
                     "trajectory_qpos_max_abs_change_from_initial": float(
                         np.max(np.abs(qpos - original_qpos), initial=0.0)),
@@ -1408,9 +1505,9 @@ class WholeBodyContactCourseQp:
                                  + [self.model.joint(joint).name for joint in self.scalar_joint_ids],
             },
             "hard_rate_channels": {
-                "root_translation_m_s": _ROOT_RATE_MPS.tolist(),
-                "root_rotation_rad_s": _ROOT_ANGLE_RATE_RADPS.tolist(),
-                "lower_limb_joint_deg_s_by_name": _JOINT_RATE_DEGPS_BY_SUFFIX,
+                "root_translation_m_s": self.rate_limits[:3].tolist(),
+                "root_rotation_rad_s": self.rate_limits[3:6].tolist(),
+                "lower_limb_joint_deg_s_by_name": self.joint_rates,
                 "torso_soft_rate_p90_rad_s": self.torso_rate_scales.tolist(),
                 "torso_rate_policy": "dataset-derived soft smoothness scale; reported independently",
             },
@@ -1453,6 +1550,7 @@ class WholeBodyContactCourseQp:
                 for stage in stages
             ],
             "stage_reports": stage_reports,
+            "initialization": initial_history,
             "outer_iterations_requested": total_budget,
             "outer_iterations_completed": len(history),
             "kkt_regularization_by_stage": {
@@ -1565,7 +1663,8 @@ def solve_whole_body_contact_course(model, problem, initial_qpos, reference_qpos
         swing_reference_source=swing_reference_source,
         osqp_iterations=osqp_iterations,
         first_update_osqp_iterations=first_update_osqp_iterations,
-        retry_failed_update_osqp_iterations=retry_failed_update_osqp_iterations,
+        retry_failed_update_osqp_iterations=(12000 if refine_contacts and retry_failed_update_osqp_iterations is None
+                                             else retry_failed_update_osqp_iterations),
         active_set_tolerance=active_set_tolerance, refine_contacts=refine_contacts,
         tolerance=tolerance,
     )

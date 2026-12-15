@@ -39,6 +39,7 @@ const configurable_panels = get_element("configurable-panels");
 const panel_actions = {
   human_physical: "human-physical-fields", human_geometry: "human-geometry-fields", human_joint: "left-joint-fields",
   walk_parameter: "walk-fields", walk_segment_parameter: "walk-segment-fields",
+  walk_individual: "walk-individual-fields", walk_rate_limit: "walk-rate-fields",
 };
 const number_display = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 6 });
 
@@ -167,7 +168,7 @@ function render_fields(container, fields, action) {
       input.name = field.key;
       input.addEventListener("change", () => {
         const edit = Object.hasOwn(panel_actions, action) ? send_panel_edit : send_edit;
-        const target = action === "walk_segment_parameter" ? {
+        const target = ["walk_segment_parameter", "walk_individual"].includes(action) ? {
           segment_id: container.dataset.segmentId, scope: container.dataset.scope,
         } : {};
         edit(action, { key: input.name, value: input.value, ...target });
@@ -188,6 +189,7 @@ function render_fields(container, fields, action) {
     wrapper.parentElement.querySelector(".field-label").textContent = field.source_label
       ? `${field.label} · ${field.source_label}` : field.label;
     wrapper.querySelector(".input-unit").textContent = field.unit || "";
+    input.placeholder = field.placeholder ?? "";
     input.step = field.step == null ? "any" : field.step;
     input.inputMode = input.step === "1" ? "numeric" : "decimal";
     input.min = field.min == null ? "" : field.min;
@@ -491,6 +493,11 @@ function render_segment_motion() {
   fields.dataset.segmentId = selector.value;
   fields.dataset.scope = scope;
   render_fields(fields, settings ? settings.fields : [], "walk_segment_parameter");
+  const individual = get_element("walk-individual-fields");
+  individual.dataset.segmentId = selector.value;
+  individual.dataset.scope = scope;
+  render_fields(individual, settings?.individual_fields || [], "walk_individual");
+  render_fields(get_element("walk-rate-fields"), motion.rate_fields, "walk_rate_limit");
   get_element("walk-segment-reset").disabled = !settings || !settings.overrides.length;
   const clock = row ? `步时 ${number_display.format(row.step_time_s)} s · 步速 ${number_display.format(row.predicted_speed_mps)} m/s` : "";
   show_feedback("walk-segment-clock", clock);
@@ -973,7 +980,7 @@ function send_panel_edit(action, data = {}) {
     }
     const feedback = action.startsWith("walk_") ? "walk-feedback" : "human-feedback";
     if (!generation_pending || feedback !== "walk-feedback") show_feedback(feedback);
-    const writes = ["human_physical", "human_geometry", "walk_parameter", "walk_segment_parameter", "walk_segment_reset"].includes(action);
+    const writes = ["human_physical", "human_geometry", "walk_parameter", "walk_segment_parameter", "walk_segment_reset", "walk_individual", "walk_rate_limit"].includes(action);
     try {
       if (writes) set_save_status("idle", "正在写入配置");
       const response = await request_edit(action, data);

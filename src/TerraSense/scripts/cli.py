@@ -41,6 +41,8 @@ HINTS = {
     "environment_ground": "可选环境地面，间距从最低底面起算。",
     "geometry": "人体长度用米，左右肢体按模型镜像。",
     "pelvis_asis_midpoint_m": "髂前上棘中点相对双髋中心，单位 m。",
+    "individual": "可选，按范围填写个人步态，如 hip_mean（度）、knee_peak_phase 和 double_support_of_next_step（比例）。",
+    "rate_limits": "可选，独立覆盖全路线速率上限，如 knee_flexion_rate_deg_s、translation_x_m_s、rotation_y_rad_s。",
     "joint_limits_deg": "各关节的活动范围，单位度。",
     "standing_pose_deg": "初始站姿，取值需处于对应关节限位内。",
     "inertials": "质量用 kg，质心用 m，惯量用 kg·m²。",
@@ -76,6 +78,8 @@ def create_template(kind, path, paths=None):
                 segment.setdefault("boundaries", {"left": None, "right": {"type": "wall", **deepcopy(BOUNDARY_DEFAULTS["wall"])}})
         elif kind == "motion":
             value.setdefault("segment_motion", {"defaults": {}, "terrains": {}, "segments": {}})
+            value.setdefault("individual", {"defaults": {}, "terrains": {}, "segments": {}})
+            value.setdefault("rate_limits", {})
     lines = json.dumps(value, ensure_ascii=False, indent=2).splitlines()
     if path.suffix.lower() == ".jsonc":
         for index, line in enumerate(lines):

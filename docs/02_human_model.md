@@ -240,6 +240,12 @@
 
 `joint_limits_deg` 与 `standing_pose_deg` 使用相同的六个关节键：`hip_external`（髋外旋）、`hip_abduction`（髋外展）、`hip_flexion`（髋屈伸）、`knee_flexion`（膝屈曲）、`ankle_dorsiflexion`（踝背屈）和 `ankle_inversion`（足内翻）。限位写作 `[最小角度, 最大角度]`，每组需覆盖零度；站姿值需落在对应限位内。
 
+### 站姿与角度参考
+
+先设置体段长度、惯量、关节活动范围和模型的中性站姿。`standing_pose_deg` 是左右腿共用的模型初始角，每个值应在对应的 `joint_limits_deg` 内。两者均使用模型坐标，髋屈曲、膝屈曲和踝背屈为正。站姿 5° 表示该关节初始屈曲 5°。
+
+外部数据有独立站姿时，分别计算左右侧测量站姿相对模型站姿的角度偏移。先消除跨整圈的角度跳变，再从测量角和测量边界中减去偏移。将两侧换算到相同坐标后提取[运动偏好](03_motion_preference.md)。若要与原始角度比较，给生成结果加回对应侧偏移。原始站姿偏移保留在数据处理端。
+
 ### `upper_body` 字段
 
 - `sacral_reference_m` 和 `c7_reference_m`：骶部与 C7 参考点的局部三维坐标，单位米。
@@ -292,6 +298,12 @@ This model uses the body proportions from Rajagopal 2016 and has an upper-body p
 ### Joint Fields
 
 `joint_limits_deg` and `standing_pose_deg` use the same six joint keys: `hip_external`, `hip_abduction`, `hip_flexion`, `knee_flexion`, `ankle_dorsiflexion`, and `ankle_inversion`. Joint limits are written as `[minimum angle, maximum angle]` and each range must include zero degrees. Each standing-pose value must lie within its corresponding limit.
+
+### Standing reference
+
+Use `standing_pose_deg` for the bilateral model pose and `joint_limits_deg` for the allowed angles in that same frame. Hip flexion, knee flexion and ankle dorsiflexion are positive. Each standing angle must lie in its joint interval.
+
+For an external system with a separate standing trial, unwrap equivalent angles and compute the measured standing angle minus the model standing angle on each side. Subtract this offset from measured angles and limits before deriving [motion preferences](03_motion_preference.md). Add the side-specific offset back for comparison in the measurement frame.
 
 ### `upper_body` Fields
 

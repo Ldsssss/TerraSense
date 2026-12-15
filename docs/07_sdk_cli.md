@@ -12,6 +12,22 @@
 | 录制单帧 | 主预览时间轴可定位回放画面 | `render-frame MS` | `record_episodes(..., frame_ms=MS, allow_solve=False)` |
 | 回放与读回 | 主视窗回放场景，副视窗显示传感器 | `run` 启动工作台 | `load_trajectory`、`validate_episode_hdf5` |
 
+### 设置运动偏好
+
+执行 `terrasense new` 创建任务。在 `motion.jsonc` 中保留 `method_id` 和 `parameters`，按需要编辑下列两个可选对象。示例同时指定平地膝角、全程双支撑和两条速率上限。每个 `step_width_m` 都填后跟宽度。
+
+```json
+{
+  "individual": {
+    "defaults": {"double_support_of_next_step": 0.20},
+    "terrains": {"LG": {"knee_touchdown": 8.0, "knee_peak_phase": 0.72}}
+  },
+  "rate_limits": {"translation_x_m_s": 2.21, "knee_flexion_rate_deg_s": 620.0}
+}
+```
+
+运行 `terrasense solve recording.jsonc`。随后 `terrasense render-frame 1001 recording.jsonc` 从已有轨迹读取一帧。工作台在「个人步态与双支撑」按路段编辑，在「全路线速率上限」分轴编辑。清空单项恢复继承。完整输入和物理单位见 [03 运动偏好](03_motion_preference.md)。
+
 ### 输出与进度
 
 工作台、CLI 和 SDK 默认写入工程根目录的 `output/<批次>/<任务ID>/episode.h5`。独立安装的 wheel 使用任务根目录（`TERRASENSE_WORKSPACE`，默认当前目录）。显式传入输出目录时，录制器新建该目录并直接在其中按任务 ID 分组。工作台将四份配置快照和 `recording.json` 保存在批次目录。

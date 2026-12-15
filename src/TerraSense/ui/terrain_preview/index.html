@@ -257,9 +257,19 @@
                 <button type="button" class="small-button" id="walk-segment-reset">恢复继承</button>
               </div>
               <div id="walk-segment-fields" class="sensor-fields"></div>
+              <details class="inspector">
+                <summary>个人步态与双支撑</summary>
+                <small>沿用所选编辑范围。灰字表示继承值，清空单项可恢复继承。</small>
+                <div id="walk-individual-fields" class="sensor-fields"></div>
+              </details>
               <p id="walk-segment-clock" class="feedback"></p>
               <p id="walk-unmatched" class="feedback" hidden></p>
             </div>
+            <details class="inspector">
+              <summary>全路线速率上限</summary>
+              <small>按轴设置正值。灰字为默认值，清空可恢复。</small>
+              <div id="walk-rate-fields" class="sensor-fields"></div>
+            </details>
             <details class="inspector"><summary>全局步态参数</summary><div id="walk-fields" class="sensor-fields"></div><small id="walk-rate-note"></small></details>
             <p class="panel-message keyboard-help">快捷键：Space 播放/暂停 · Ctrl + ↑ / ↓ 调整 0.1×</p>
             <p id="walk-feedback" class="feedback" role="status" hidden></p>

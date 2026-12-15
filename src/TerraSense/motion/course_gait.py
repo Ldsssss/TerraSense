@@ -66,7 +66,8 @@ class CourseFootstep:
 class CourseGeometry:
     """Support surface queries and signed vertical clearance of moving foot boxes."""
 
-    def __init__(self, terrain_config, feet_corners_m, *, allow_tread_overhang=False):
+    def __init__(self, terrain_config, feet_corners_m, *, allow_tread_overhang=False, foot_length_m=None):
+        self.foot_length_m = float(foot_length_m if foot_length_m is not None else np.ptp(feet_corners_m[0, :, 0]))
         self.allow_tread_overhang = allow_tread_overhang
         self.center_y_m = terrain_config.values["origin_m"][1]
         self.layout = build_course_layout(terrain_config)
@@ -260,6 +261,11 @@ def _extend_flat_before_stairs(candidates, surface, first_x, lateral, targets, p
     plan["unallocated_end_distance_m"] = float(plan["usable_finish_x_m"] - candidates[-1][0])
 
 
+def calculate_sole_width(heel_width_m, foot_length_m, toe_out_deg):
+    """Mirror the yaw about the route axis, measuring width at the rear of each shoe."""
+    return float(heel_width_m + foot_length_m * np.sin(np.deg2rad(toe_out_deg)))
+
+
 def plan_course_footsteps(geometry, config, initial_sole_m, leg_length_m, *, surface_lead=None,
                          segment_targets=None):
     """Find complete bilateral footprints on every route surface in +X order."""
@@ -276,7 +282,9 @@ def plan_course_footsteps(geometry, config, initial_sole_m, leg_length_m, *, sur
             )
     step_duration_s = 60.0 / config["cadence_spm"]
     normal_step_m = config["speed_mps"] * step_duration_s
-    y_m = geometry.center_y_m + 0.5 * config["step_width_m"] * np.array((1, -1))
+    if segment_targets is None:
+        width_m = calculate_sole_width(config["step_width_m"], geometry.foot_length_m, config["toe_out_deg"])
+        y_m = geometry.center_y_m + .5 * width_m * np.array((1, -1))
     yaws = [_rotation_z(sign * config["toe_out_deg"]) for sign in (1, -1)]
     candidates = []
     surface_plans = []
@@ -287,8 +295,9 @@ def plan_course_footsteps(geometry, config, initial_sole_m, leg_length_m, *, sur
             normal_step_m = target["step_length_m"]
             if limited:
                 normal_step_m = min(normal_step_m, 1.05*leg_length_m)
-            y_m = geometry.center_y_m + .5 * target["step_width_m"] * np.array((1, -1))
-            toe_out = target.get("shoe_toe_out_deg",target["toe_out_deg"])
+            toe_out = target["toe_out_deg"]
+            width_m = calculate_sole_width(target["step_width_m"], geometry.foot_length_m, toe_out)
+            y_m = geometry.center_y_m + .5 * width_m * np.array((1, -1))
             yaws = [_rotation_z(sign * toe_out) for sign in (1, -1)]
         rotations = [_rotation_y(surface.pitch_deg) @ yaw for yaw in yaws]
         bounds = [
@@ -414,7 +423,10 @@ def plan_course_footsteps(geometry, config, initial_sole_m, leg_length_m, *, sur
             duration_s = max(duration_s, 1.16 * step_duration_s + 0.35 * height_change_m)
         if final:
             duration_s = max(duration_s, step_duration_s)
-        liftoff_s = touchdown_s + _DOUBLE_SUPPORT_FRACTION * duration_s
+        support = _DOUBLE_SUPPORT_FRACTION
+        if segment_targets is not None:
+            support = b.get("individual", {}).get("double_support_of_next_step", support)
+        liftoff_s = touchdown_s + support * duration_s
         touchdown_s += duration_s
         steps.append(CourseFootstep(side, float(liftoff_s), float(touchdown_s), start, end,
                                     obstacle, float(peak_m), final))
@@ -733,7 +745,8 @@ def prepare_course_walk(model, data, terrain_config, parameters, *, surface_lead
     mujoco.mj_forward(model, pose)
     refs = get_gait_model_references(model)
     foot_offsets_m, corners_m, ankle_offsets_m = _get_foot_geometry(model, pose, refs)
-    geometry = CourseGeometry(terrain_config, corners_m, allow_tread_overhang=False)
+    geometry = CourseGeometry(terrain_config, corners_m, allow_tread_overhang=False,
+                              foot_length_m=2. * model.geom_size[refs.foot_geoms[0], 0])
 
     pelvis_standing_m = pose.site_xpos[refs.pelvis].copy()
     soles_standing_m = pose.site_xpos[refs.feet[:, 0]].copy()

@@ -1,8 +1,10 @@
-# 03 Motion Preference
+# 03 运动偏好 · Motion preferences
 
-## 行走参数
+## 如何填写
 
-行走参数 JSON 保存运动生成方法、全路线基础步态参数，以及按默认范围、地形代码或具体路线段覆盖的偏好。路线几何由地形 JSON 提供；运动偏好通过地形代码和整数 `segment_id` 对应路线段。
+在工作台选择「行走」和路段。步长、步宽、步频和足尖外展角控制落脚。展开「个人步态与双支撑」可按通用、同类地形或本路段填写个体值。「全路线速率上限」适用于整段运动。灰字表示继承值，清空可恢复继承。也可在 `motion.jsonc` 中编辑同样的字段。
+
+最少提供 `method_id` 和 `parameters`。只填写已知参数，省略的步态特征使用相应地形的共享步态先验。直接给定的值逐项覆盖默认值。生成时读取参数和共享资源。人体尺寸、中性站姿和关节活动范围见 [02 人体模型](02_human_model.md)。
 
 ### JSON
 
@@ -38,80 +40,94 @@
         "toe_out_deg": -1.0
       }
     }
+  },
+  "individual": {
+    "defaults": {
+      "double_support_of_next_step": 0.2
+    },
+    "terrains": {
+      "LG": {
+        "hip_mean": 12.0,
+        "hip_range": 43.0,
+        "ankle_mean": 6.0,
+        "knee_peak_phase": 0.72,
+        "knee_touchdown": 9.0,
+        "knee_liftoff": 38.0,
+        "stance_knee_angle": 5.0,
+        "pelvis_pitch": 2.0
+      }
+    },
+    "segments": {
+      "3": {
+        "pelvis_pitch": 4.0
+      }
+    }
+  },
+  "rate_limits": {
+    "translation_x_m_s": 2.21,
+    "knee_flexion_rate_deg_s": 620.0
   }
 }
 ```
 
-### 顶层字段
+## 设置与覆盖顺序
 
-| 字段 | 必需 | 含义 |
-| --- | --- | --- |
-| `method_id` | 是 | `recorded_course_pose`，工作台、SDK 和 CLI 共用。 |
-| `parameters` | 是 | 全路线基础行走参数。 |
-| `segment_motion` | 否 | 分段运动偏好覆盖。 |
+`parameters` 提供全局值。`segment_motion` 接受 `step_length_m`、`cadence_spm`、`step_width_m` 和 `toe_out_deg`。`individual` 接受下表中的双支撑比例和八项个人特征。两组均按 `defaults`、`terrains`、`segments` 依次覆盖同名字段。地形代码为 LG 平地、RA 上坡、RD 下坡、SA 上楼和 SD 下楼。段号与路线中的整数 `segment_id` 对应，写成十进制字符串。缺席段号会提示并跳过。
 
-### `parameters` 字段
+基础水平步长等于 `60 × speed_mps / cadence_spm`。分段设置步长和步频后，预测速度等于步长乘步频再除以 60。楼梯逐级落脚，踏面间距、跨距与过渡段会改变实际步长和触地时刻。所有配置的步宽均以**后跟**为准。双足镜像外展时，内部足心宽等于后跟宽加足长乘外展角正弦。直接填写后跟间距即可。
 
-| 字段 | 单位 | 有效范围 | 说明 |
-| --- | --- | --- | --- |
-| `speed_mps` | m/s | 0.20–2.20 | 基础目标步速。 |
-| `cadence_spm` | 步/min | 60–160 | 基础触地事件步频。 |
-| `step_width_m` | m | 大于 0 且不超过 0.45 | 左右足心目标间距。 |
-| `swing_clearance_m` | m | 0.01–0.20 | 平地和连续坡面的摆脚净空偏好。 |
-| `toe_out_deg` | ° | −35 至 +35 | 足尖外展角；正值向外，左右足按镜像规则处理。 |
-| `heel_lift_deg` | ° | 0–40 | 离地提跟幅度。 |
+| `parameters` | 单位 | 输入范围 | 含义 |
+|---|---|---|---|
+| `speed_mps` | m/s | 0.20–2.33 | 基础速度 |
+| `cadence_spm` | 步/min | 51–160 | 触地步频 |
+| `step_width_m` | m | −0.035–0.45 | 左减右的后跟横向间距，负值表示交叉落脚 |
+| `toe_out_deg` | ° | −35–35 | 足尖外展 |
+| `swing_clearance_m` | m | 0.01–0.20 | 平地及连续坡面摆足净空偏好 |
+| `heel_lift_deg` | ° | 0–40 | 离地提跟幅度 |
 
-参数采用表内字段，数值均为有限数。传感器使用[独立采样时钟](04_sensor_configuration.md)。
+分段步长、步频为正，运动字段均取有限数。髋活动幅度非负。角度以度表示，正方向为屈髋、屈膝和踝背屈。两侧各以本侧触地为周期起点，计算后左右等权。骨盆取旋转平均后按内禀 YXZ 分解的第一项。峰值相位和双支撑比例取 [0, 1)，例如 20% 填 `0.20`。双支撑缺省为 `0.20`，给定零时按同一时刻换脚。
 
-### `segment_motion` 分段覆盖
+## 实测参考 · Measured reference
 
-`segment_motion` 可包含 `defaults`、`terrains` 和 `segments` 三组：
+下表来自 Baetens 和 Camargo 的 8 人、743 个跨步，收步另列在原始分析中。每人总权重相同，跨步在个人内等权。各工况合并的 P5 至 P95 为探索性参考，极值保留在末列。选择相似地形和速度下的同一组设置有助于保持各项步态特征之间的关系。所有输入仍按实际值进入求解。
 
-- `defaults`：应用到全部路段的分段基准值。
-- `terrains`：按 `LG`、`RA`、`RD`、`SA` 或 `SD` 地形代码覆盖。
-- `segments`：按地形 JSON 中的整数 `segment_id` 覆盖。
-- 同一参数同时出现在多组时，本路段覆盖优先，其次为地形覆盖，再其次为默认覆盖。
+| 字段 | 物理量 · Quantity | 中位数 | P5 – P95 | 最小 – 最大 |
+|---|---|---:|---:|---:|
+| `step_length_m` | 两脚相邻落点的水平前进距离 · Horizontal step length | 0.645 | 0.348 – 0.766 | 0.323 – 0.899 |
+| `step_width_m` | 有向后跟横向间距 · Signed heel spacing | 0.109 | 0.025 – 0.184 | -0.034 – 0.326 |
+| `cadence_spm` | 每分钟触地次数 · Contacts per minute | 91.95 | 65.22 – 117.65 | 51.72 – 137.93 |
+| `toe_out_deg` | 左右镜像，向外为正 · Toe-out, positive outward | 3.85 | -7.05 – 18.25 | -13.41 – 31.25 |
+| `double_support_of_next_step` | 对侧触地至本侧离地占下一步的时长比 · Double support / next step time | 0.195 | 0.048 – 0.323 | 0.000 – 0.553 |
+| `hip_mean` | 跨步平均髋屈曲角 · Mean hip flexion | 12.96 | 0.16 – 31.57 | -3.29 – 37.92 |
+| `hip_range` | 髋屈曲最大值减最小值 · Hip excursion | 45.56 | 26.62 – 70.90 | 9.79 – 88.36 |
+| `ankle_mean` | 跨步平均踝背屈角 · Mean ankle dorsiflexion | 8.47 | -4.75 – 20.41 | -9.13 – 30.29 |
+| `knee_peak_phase` | 最大屈膝的跨步相位 · Phase of peak knee flexion | 0.718 | 0.631 – 0.812 | 0.594 – 0.859 |
+| `knee_touchdown` | 触地瞬间膝屈曲角 · Knee flexion at contact | 24.31 | -2.06 – 62.43 | -5.84 – 66.81 |
+| `knee_liftoff` | 离地瞬间膝屈曲角 · Knee flexion at toe-off | 38.76 | 15.80 – 96.34 | -2.67 – 110.02 |
+| `stance_knee_angle` | 跨步 24% 至 46% 的最小膝角 · Minimum knee flexion at 24–46% of stride | 9.46 | -3.90 – 40.23 | -6.32 – 62.28 |
+| `pelvis_pitch` | 骨盆平均俯仰角 · Mean pelvic pitch | -0.44 | -6.63 – 8.62 | -11.32 – 14.23 |
 
-`segments` 的键写作十进制整数字符串，例如 `"0"`、`"7"`。格式错误时任务返回字段路径。路线以外的段号汇总提示并跳过。
+## 速率上限 · Rate limits
 
-分段支持 `step_length_m`、`cadence_spm`、`step_width_m` 和 `toe_out_deg`。步长、步频须为有限正数；步宽与足尖角沿用基础参数的有效范围。默认水平步长为 `60 × speed_mps / cadence_spm`，每段可分别设置步长与步频。
+`rate_limits` 是全路线共用的可选对象。留空即可使用下表默认值。调整时只需提供所需轴的正数，例如快走时在工作台修改「骨盆平移 X」，或写入 `"translation_x_m_s": 2.21`。该值限制峰速，行进节律由步长和步频给定。两腿共用同一组关节上限。
 
-## Motion preferences
+| 字段 | 轴或关节 | 默认上限 |
+|---|---|---:|
+| `hip_external_rate_deg_s` | 髋外旋 | 320 °/s |
+| `hip_abduction_rate_deg_s` | 髋外展 | 320 °/s |
+| `hip_flexion_rate_deg_s` | 髋屈曲 | 480 °/s |
+| `knee_flexion_rate_deg_s` | 膝屈曲 | 580 °/s |
+| `ankle_dorsiflexion_rate_deg_s` | 踝背屈 | 460 °/s |
+| `ankle_inversion_rate_deg_s` | 足内翻 | 320 °/s |
+| `translation_x_m_s`, `translation_y_m_s`, `translation_z_m_s` | 骨盆世界坐标 XYZ 平移 | 1.65, 0.55, 1.10 m/s |
+| `rotation_x_rad_s`, `rotation_y_rad_s`, `rotation_z_rad_s` | 骨盆局部 XYZ 旋转 | 2.20, 2.20, 1.65 rad/s |
 
-The motion-preference JSON stores the motion-generation method, route-wide baseline gait parameters, and overrides for defaults, terrain codes, or individual route segments. Route geometry comes from the terrain JSON. Motion preferences refer to route segments by terrain code and integer `segment_id`.
+如有独立测量，可先在同人同工况的另一条记录上统计各轴相邻帧变化量的绝对峰值，角度先展开，骨盆旋转取局部相对旋转向量，各量除以实际时间间隔。可取默认上限与独立实测峰值中的较大者。只填写速度、步频和个人偏好时也可使用默认速率上限。
 
-[JSON example](#json)
+## English
 
-### Top-Level Fields
+The [JSON example](#json) uses the same keys as the workbench and SDK. The only required sections are `method_id` and `parameters`. Omitted personal features inherit the terrain prior. In both `segment_motion` and `individual`, each field follows the order defaults, terrain code, then segment ID. IDs are integer strings. The codes LG, RA, RD, SA and SD denote level ground, ramp ascent and descent, then stair ascent and descent. Clear an optional workbench field to inherit its value.
 
-| Field | Required | Meaning |
-| --- | --- | --- |
-| `method_id` | Yes | Use `recorded_course_pose` in the workbench, SDK and CLI. |
-| `parameters` | Yes | Route-wide baseline walking parameters. |
-| `segment_motion` | No | Per-segment motion-preference overrides. |
+Enter heel spacing in metres for every route. The planner accounts for toe-out and foot length once. The default horizontal step length is 60 times speed divided by cadence. Stairs follow the treads. Enter angles in degrees, knee peak phase as a fraction of one stride, and double support as a fraction of the next step time, both in [0, 1). Zero indicates simultaneous support transfer. Double support defaults to 0.20. The measured ranges above are exploratory, with equal participant weights across 743 strides from eight participants.
 
-### `parameters` Fields
-
-| Field | Unit | Valid range | Description |
-| --- | --- | --- | --- |
-| `speed_mps` | m/s | 0.20–2.20 | Baseline target walking speed. |
-| `cadence_spm` | steps/min | 60–160 | Baseline cadence of foot-contact events. |
-| `step_width_m` | m | Greater than 0 and at most 0.45 | Lateral spacing between sole centers. |
-| `swing_clearance_m` | m | 0.01–0.20 | Preferred swing-foot clearance on flat ground and continuous slopes. |
-| `toe_out_deg` | degrees | −35 to +35 | Toe-out angle; positive values point outward, with left/right mirroring. |
-| `heel_lift_deg` | degrees | 0–40 | Heel-lift magnitude during toe-off. |
-
-Use the listed keys and finite numeric values. Sensors have [independent sampling clocks](04_sensor_configuration.md).
-
-### `segment_motion` Overrides
-
-`segment_motion` can contain three groups: `defaults`, `terrains`, and `segments`.
-
-- `defaults`: baseline values applied to all segments.
-- `terrains`: overrides selected by `LG`, `RA`, `RD`, `SA`, or `SD`.
-- `segments`: overrides selected by an integer `segment_id` from the terrain JSON.
-- When the same parameter appears in multiple groups, segment overrides take precedence, followed by terrain overrides and then defaults.
-
-Segment keys are canonical decimal integer strings, such as `"0"` and `"7"`. An invalid key fails the affected episode with its field path. Absent integer IDs are reported together for the route and their overrides are skipped.
-
-Per-segment overrides support `step_length_m`, `cadence_spm`, `step_width_m`, and `toe_out_deg`. Step length and cadence must be finite and positive. Step width and toe-out use the valid ranges of the corresponding baseline parameters. Default horizontal step length is `60 × speed_mps / cadence_spm`. Segments can override step length and cadence separately.
+Use the optional `rate_limits` object for positive route-wide bounds. The table gives bilateral joint speeds in degrees per second, world-frame pelvic velocities in m/s and local pelvic angular velocities in rad/s. Each omitted component keeps its default. The solver uses an 80 Hz grid supplemented by contact events. See [sensor clocks](04_sensor_configuration.md) and [trajectory reuse](06_trajectory_generation_and_cache_protocol.md).

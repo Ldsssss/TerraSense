@@ -359,7 +359,7 @@ def solve_course_pose(
             weights=[int(row["steady_steps"]) for row in cadence_rows],
         )) if cadence_rows else None)
 
-        rates = rate_summary(model, trajectory.time_s, trajectory.qpos)
+        rates = rate_summary(model, trajectory.time_s, trajectory.qpos, segment_targets)
         joint_limit_pass = bool(np.all(trajectory.qpos[:, list(problem.refs.joint_qpos.values())]
                                        >= problem.refs.lower_limits - 1e-9)
                                 and np.all(trajectory.qpos[:, list(problem.refs.joint_qpos.values())]

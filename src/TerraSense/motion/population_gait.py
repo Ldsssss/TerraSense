@@ -10,8 +10,7 @@ from scipy.spatial.transform import Rotation
 from scipy.optimize import least_squares
 
 from .course_gait import FlatFootCourseGait, place_contact_on_surface, _measure_foot_pitch
-from .course_spline import _ROOT_ANGLE_RATE_RADPS
-from .course_spline import _JOINT_RATE_RADPS, _ROOT_RATE_MPS
+from .individual_gait import build_segment_priors, coordinate_pelvis, get_prior_key, get_rate_limits
 from .course_pose_readback import read_course_poses
 from .exact_leg_ik import AnalyticLegIK
 from .gait import FootPose, _DWELL_S, _smooth_step
@@ -40,7 +39,7 @@ def _phase_poses(model, problem, atlas):
             error = values[channel, -1] - values[channel, 0]
             values[channel] -= error * (phase_axis - .5)
         curves[kind] = PchipInterpolator(phase_axis, values, axis=-1)
-    terrain = [s.end.surface.segment.terrain for s in problem.steps]
+    terrain = [get_prior_key(s, atlas) for s in problem.steps]
     left = np.clip(np.floor(coordinate).astype(int), 0, len(terrain) - 1)
     right = np.clip(left + 1, 0, len(terrain) - 1)
     blend = _smooth_step(np.clip(coordinate - left, 0, 1))
@@ -79,8 +78,8 @@ def _target_pelvis(problem, atlas, marker_offset, anchored):
     phase = np.linspace(0, 1, 101)
     stride = 120 * problem.parameters["speed_mps"] / problem.parameters["cadence_spm"]
     for first, last in zip(events, events[1:]):
-        a = np.asarray(atlas["terrains"][first.end.surface.segment.terrain])
-        b = np.asarray(atlas["terrains"][last.end.surface.segment.terrain])
+        a = np.asarray(atlas["terrains"][get_prior_key(first, atlas)])
+        b = np.asarray(atlas["terrains"][get_prior_key(last, atlas)])
         low, high = first.touchdown_s, last.touchdown_s
         here = np.flatnonzero((clock >= low - 1e-8) & (clock <= high + 1e-8))
         u = np.clip((clock[here] - low) / (high - low), 0, 1)
@@ -97,7 +96,8 @@ def _target_pelvis(problem, atlas, marker_offset, anchored):
         return anchored
     half = 60 / problem.parameters["cadence_spm"]
     taper = _smooth_step((clock - events[0].touchdown_s) / half) * _smooth_step((events[-1].touchdown_s - clock) / half)
-    return anchored + taper[:, None] * (result - anchored)
+    reference = anchored + taper[:, None] * (result - anchored)
+    return coordinate_pelvis(problem, reference, anchored)
 
 
 def _fit_pose_prior(model, problem, seed, positions, rotations, swing_gain,
@@ -223,7 +223,8 @@ def _redistribute_step_time(problem, q):
     clock = problem.time_s
     orientation = np.unwrap(Rotation.from_quat(q[:, 3:7], scalar_first=True).as_euler("XYZ"), axis=0)
     pose = np.column_stack([q[:, :3], orientation, q[:, list(problem.refs.joint_qpos.values())]])
-    limits = np.r_[_ROOT_RATE_MPS, _ROOT_ANGLE_RATE_RADPS, _JOINT_RATE_RADPS]
+    rates, translation, rotation = get_rate_limits(problem.segment_targets)
+    limits = np.r_[translation, rotation, np.deg2rad(list(rates.values()) * 2)]
     dt = np.diff(clock)
     required = np.max(np.abs(np.diff(pose, axis=0)) / limits, axis=1)
     ratios = required / np.maximum(dt, 1e-12)
@@ -244,6 +245,7 @@ def generate_population_course_walk(model, data, parameters, atlas, *, torso_atl
     if progress_callback is not None:
         progress_callback(0.0)
     problem = prepared_problem
+    atlas, torso_atlas = build_segment_priors(atlas, torso_atlas, problem.segment_targets)
     if progress_callback is not None:
         progress_callback(.03)
     q = _phase_poses(model, problem, atlas)
@@ -301,14 +303,15 @@ def generate_population_course_walk(model, data, parameters, atlas, *, torso_atl
                 targets[i][side] = foot
                 root_options[i, side] = foot.position_m - free[i, side]
             if j:
-                next_lift = next((s.liftoff_s for s in gait.steps[1 - side] if s.liftoff_s > start), None)
-                if next_lift is not None:
+                next_lift = next((s.liftoff_s for s in gait.steps[1 - side] if s.liftoff_s >= start), None)
+                if next_lift is not None and next_lift > start:
                     a = np.flatnonzero((clock >= start - 1e-8) & (clock <= next_lift + 1e-8))
                     weights[a, side] *= _smooth_step((clock[a] - start) / (next_lift - start))
             if j < len(gait.steps[side]):
-                other_touch = max((s.touchdown_s for s in gait.steps[1 - side] if s.touchdown_s < stop), default=_DWELL_S)
-                a = np.flatnonzero((clock >= other_touch - 1e-8) & (clock <= stop + 1e-8))
-                weights[a, side] *= 1 - _smooth_step((clock[a] - other_touch) / (stop - other_touch))
+                other_touch = max((s.touchdown_s for s in gait.steps[1 - side] if s.touchdown_s <= stop), default=_DWELL_S)
+                if stop > other_touch:
+                    a = np.flatnonzero((clock >= other_touch - 1e-8) & (clock <= stop + 1e-8))
+                    weights[a, side] *= 1 - _smooth_step((clock[a] - other_touch) / (stop - other_touch))
     planted = np.array([[f is not None and f.anchor_name is not None for f in pair]
                         for pair in targets])
     target_present = np.array([[f is not None for f in pair] for pair in targets])

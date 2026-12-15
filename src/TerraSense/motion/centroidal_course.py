@@ -28,7 +28,8 @@ def _read_orientation_prior(problem, atlas):
     left = np.floor(step).astype(int)
     right = np.minimum(left + 1, len(strikes) - 1)
     w = _smooth_step(step-left)
-    regions = np.array([s.end.surface.segment.terrain for s in problem.steps])
+    from .individual_gait import get_prior_key
+    regions = np.array([get_prior_key(s, atlas) for s in problem.steps])
     observed = np.zeros((len(clock), 6))
     for kind, curves in atlas['terrains'].items():
         phase_curve = PchipInterpolator(np.linspace(0,1,101), np.array(curves), axis=1)(phase).T

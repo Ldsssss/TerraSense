@@ -46,7 +46,7 @@ def resolve_motion_conditions(sources):
         "route": route_geometry(terrain),
         "human": {key: value for key, value in human.items() if key not in ("label", "source")},
         "method_id": motion["method_id"], "parameters": parameters,
-        "segments": [{key: row[key] for key in ("segment_id", "gait_pattern", *SEGMENT_FIELDS)}
+        "segments": [{key: row[key] for key in ("segment_id", "gait_pattern", "individual", "rate_limits", *SEGMENT_FIELDS)}
                      for row in targets],
         "solver": WORKBENCH_SOLVER_VERSION,
         "versions": {"mujoco": mujoco.__version__, "numpy": np.__version__,

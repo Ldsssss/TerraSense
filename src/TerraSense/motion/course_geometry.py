@@ -241,7 +241,9 @@ def scan_course_geometry(model, problem, trajectory, scan_dt_s=GEOMETRY_SCAN_DT_
         },
     }
 
-def rate_summary(model, time_s, qpos):
+def rate_summary(model, time_s, qpos, segment_targets=None):
+    from .individual_gait import get_rate_limits
+    joints, translation, rotation = get_rate_limits(segment_targets)
     dt = np.diff(time_s)
     result = {}
     for side in ("left", "right"):
@@ -250,7 +252,7 @@ def rate_summary(model, time_s, qpos):
             name = f"{side}_{joint}"
             index = int(model.joint(name).qposadr[0])
             rate = np.rad2deg(np.diff(qpos[:, index]) / dt)
-            limit = RATE_LIMIT_DEGPS[joint]
+            limit = joints[joint]
             result[name] = {"peak_abs_deg_s": float(np.max(np.abs(rate), initial=0.0)),
                             "samples_over_gate": int(np.count_nonzero(np.abs(rate) > limit)),
                             "gate_deg_s": limit}
@@ -269,9 +271,9 @@ def rate_summary(model, time_s, qpos):
     root_translation_peak = np.max(np.abs(root_velocity[:, :3]), axis=0)
     root_rotation_peak = np.max(np.abs(np.rad2deg(root_velocity[:, 3:6])), axis=0)
     result["pelvis_root_translation"] = {
-        "peak_abs_m_s": root_translation_peak.tolist(), "gate_m_s": [1.65, 0.55, 1.10],
-        "pass": bool(np.all(root_translation_peak <= np.array([1.65, 0.55, 1.10])))}
-    root_rotation_limit = np.rad2deg([2.2, 2.2, 1.65])
+        "peak_abs_m_s": root_translation_peak.tolist(), "gate_m_s": translation.tolist(),
+        "pass": bool(np.all(root_translation_peak <= translation))}
+    root_rotation_limit = np.rad2deg(rotation)
     result["pelvis_root_rotation"] = {
         "peak_abs_deg_s": root_rotation_peak.tolist(), "gate_deg_s": root_rotation_limit.tolist(),
         "pass": bool(np.all(root_rotation_peak <= root_rotation_limit))}

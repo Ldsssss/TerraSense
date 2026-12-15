@@ -17,9 +17,9 @@ DEFAULT_WALK_CONFIG = read_config_file(Path(__file__).with_name("configs") / "wo
 POSE_RATE_HZ = 80.0
 
 WALK_PARAMETER_LIMITS = {
-    "speed_mps": (0.20, 2.20),
-    "cadence_spm": (60.0, 160.0),
-    "step_width_m": (0.0, 0.45),
+    "speed_mps": (0.20, 2.33),
+    "cadence_spm": (51.0, 160.0),
+    "step_width_m": (-0.035, 0.45),
     "swing_clearance_m": (0.01, 0.20),
     "toe_out_deg": (-35.0, 35.0),
     "heel_lift_deg": (0.0, 40.0),
@@ -41,8 +41,6 @@ def validate_walk_config(config):
     values = DEFAULT_WALK_CONFIG | config
     for name, (low, high) in WALK_PARAMETER_LIMITS.items():
         value = values[name]
-        if name == "step_width_m" and isinstance(value,(float,int)) and value == 0:
-            raise WalkParameterError("足心步宽须大于 0 m", kind="range", field=name, minimum=low, maximum=high)
         if (isinstance(value, bool) or not isinstance(value, (int, float))
                 or not low <= value <= high or not math.isfinite(value)):
             raise WalkParameterError(f"{name} 应在 {low} 至 {high} 之间", kind="range", field=name,

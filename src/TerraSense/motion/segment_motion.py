@@ -7,6 +7,8 @@ from decimal import Decimal
 from TerraSense.configuration import check_fields
 from TerraSense.motion.course_pose import METHOD_ID as COURSE_POSE_METHOD_ID
 from TerraSense.motion.gait import WALK_PARAMETER_LIMITS, validate_walk_config
+from .individual_gait import SUPPORT_FIELD, resolve_rate_limits, validate_individual
+from .gait import _DOUBLE_SUPPORT_FRACTION
 from TerraSense.motion.walk_errors import WalkParameterError
 from TerraSense.terrains.config import TERRAIN_CODE_TO_KIND, TERRAIN_KINDS
 
@@ -14,7 +16,7 @@ from TerraSense.terrains.config import TERRAIN_CODE_TO_KIND, TERRAIN_KINDS
 SEGMENT_FIELDS = {
     'step_length_m': ('后跟水平单步长', 'm', 0.001),
     'cadence_spm': ('触地事件步频', '步/min', 0.1),
-    'step_width_m': ('足心步宽', 'm', 0.001),
+    'step_width_m': ('后跟步宽', 'm', 0.001),
     'toe_out_deg': ('足尖外展角', '°', 0.1),
 }
 _GROUPS = {'defaults', 'terrains', 'segments'}
@@ -35,14 +37,14 @@ def _check_fields(fields):
                 raise ValueError(f'{key} 须为可计算步时或步频的有限正数。')
         else:
             low, high = WALK_PARAMETER_LIMITS[key]
-            if not low <= value <= high or (key == 'step_width_m' and value <= 0):
+            if not low <= value <= high:
                 raise ValueError(f'{key} 超出行走输入范围。')
 
 
-def _check_groups(config):
+def _check_groups(config, check_values=_check_fields):
     if not isinstance(config, dict) or set(config) - _GROUPS:
         raise ValueError('分段运动配置分组无效。')
-    _check_fields(config.get('defaults', {}))
+    check_values(config.get('defaults', {}))
     for group in ('terrains', 'segments'):
         entries = config.get(group, {})
         if not isinstance(entries, dict):
@@ -52,7 +54,7 @@ def _check_groups(config):
                 raise ValueError(f'无效的运动配置标识 {key}。')
             if group == "segments" and not re.fullmatch(r"0|-?[1-9][0-9]*", key):
                 raise ValueError(f"segment_motion.segments.{key} 须使用整数段号。")
-            _check_fields(values)
+            check_values(values)
 
 
 def validate_segment_motion(document):
@@ -65,11 +67,13 @@ def validate_segment_motion(document):
 
 def _parse_motion(document):
     """Validate a complete motion document and return its effective global parameters."""
-    check_fields(document, "", {"method_id", "parameters"}, {"segment_motion"})
+    check_fields(document, "", {"method_id", "parameters"}, {"segment_motion", "individual", "rate_limits"})
     if document["method_id"] != COURSE_POSE_METHOD_ID:
         raise ValueError(f"运动偏好 method_id 须为 {COURSE_POSE_METHOD_ID}。")
     config = validate_segment_motion(document)
-    return validate_walk_config(document["parameters"]), config, None
+    _check_groups(document.get("individual", {}), validate_individual)
+    limits = resolve_rate_limits(document.get("rate_limits", {}))
+    return validate_walk_config(document["parameters"]), config, limits
 
 
 def validate_motion_preference(document):
@@ -83,9 +87,10 @@ def prepare_segment_edit(document):
 
 
 def unmatched_segment_ids(terrain, motion):
-    configured = motion.get("segment_motion", {}).get("segments", {})
+    configured = {key for name in ("segment_motion", "individual")
+                  for key in motion.get(name, {}).get("segments", {})}
     available = {str(row["segment_id"]) for row in terrain["segments"]}
-    return sorted(configured.keys() - available, key=int)
+    return sorted(configured - available, key=int)
 
 
 def _scope_entries(config, terrain_code, segment_id):
@@ -100,6 +105,7 @@ def _derive_step_length_m(numerator, denominator):
 
 def resolve_motion(terrain_config, walk_document):
     params, config, limits = _parse_motion(walk_document)
+    individual = walk_document.get("individual", {})
     base = {k: params[k] for k in SEGMENT_FIELDS if k != 'step_length_m'}
     base['step_length_m'] = _derive_step_length_m(params['speed_mps'], params['cadence_spm'])
     rows = []
@@ -120,7 +126,11 @@ def resolve_motion(terrain_config, walk_document):
             keys = set(changes)
             scopes[scope] = dict(values=values.copy(), sources=sources.copy(), overrides=sorted(keys),
                                  predicted_speed_mps=prediction, step_time_s=step_time)
-        rows.append(dict(segment_index=index, segment_id=segment_id, terrain=terrain,
+        preferences = {SUPPORT_FIELD: _DOUBLE_SUPPORT_FRACTION}
+        for fields in _scope_entries(individual, terrain_code, segment_id):
+            preferences.update(fields)
+        rows.append(dict(individual=preferences, rate_limits=limits.copy(),
+                         segment_index=index, segment_id=segment_id, terrain=terrain,
                          terrain_code=terrain_code,
                          geometry=dict(segment['params']), gait_pattern='step_over_step' if terrain.startswith('stairs_') else 'alternating',
                          **values, sources=sources | {'speed_mps': 'derived'}, scopes=scopes,

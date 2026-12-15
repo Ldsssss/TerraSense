@@ -1619,9 +1619,9 @@
       "zh-CN": "步/分钟",
       "en-US": "steps/min"
     },
-    "足心步宽": {
-      "zh-CN": "足心步宽",
-      "en-US": "Sole center spacing"
+    "后跟步宽": {
+      "zh-CN": "后跟步宽",
+      "en-US": "Heel step width"
     },
     "轨迹采样率": {
       "zh-CN": "轨迹采样率",
@@ -2554,6 +2554,94 @@
     "关闭": {
       "zh-CN": "关闭",
       "en-US": "Close"
+    },
+    "个人步态与双支撑": {
+      "zh-CN": "个人步态与双支撑",
+      "en-US": "Personal gait and double support"
+    },
+    "沿用所选编辑范围。灰字表示继承值，清空单项可恢复继承。": {
+      "zh-CN": "沿用所选编辑范围。灰字表示继承值，清空单项可恢复继承。",
+      "en-US": "Uses the selected scope. Clear a field to inherit the value shown in gray."
+    },
+    "全路线速率上限": {
+      "zh-CN": "全路线速率上限",
+      "en-US": "Speed limits for the entire route"
+    },
+    "按轴设置正值。灰字为默认值，清空可恢复。": {
+      "zh-CN": "按轴设置正值。灰字为默认值，清空可恢复。",
+      "en-US": "Enter a positive limit per axis. Clear the field to use the default shown in gray."
+    },
+    "髋平均屈曲": {
+      "zh-CN": "髋平均屈曲",
+      "en-US": "Mean hip flexion"
+    },
+    "髋活动幅度": {
+      "zh-CN": "髋活动幅度",
+      "en-US": "Hip excursion"
+    },
+    "踝平均背屈": {
+      "zh-CN": "踝平均背屈",
+      "en-US": "Mean ankle dorsiflexion"
+    },
+    "触地膝角": {
+      "zh-CN": "触地膝角",
+      "en-US": "Knee at contact"
+    },
+    "离地膝角": {
+      "zh-CN": "离地膝角",
+      "en-US": "Knee at toe-off"
+    },
+    "支撑期最小膝角": {
+      "zh-CN": "支撑期最小膝角",
+      "en-US": "Stance knee minimum"
+    },
+    "屈膝峰相位": {
+      "zh-CN": "屈膝峰相位",
+      "en-US": "Peak knee phase"
+    },
+    "骨盆平均俯仰": {
+      "zh-CN": "骨盆平均俯仰",
+      "en-US": "Mean pelvic pitch"
+    },
+    "双支撑占下一步": {
+      "zh-CN": "双支撑占下一步",
+      "en-US": "Double support"
+    },
+    "共享": {
+      "zh-CN": "共享",
+      "en-US": "Shared"
+    },
+    "地形先验": {
+      "zh-CN": "地形先验",
+      "en-US": "Terrain prior"
+    },
+    "比例": {
+      "zh-CN": "比例",
+      "en-US": "Fraction"
+    },
+    "骨盆平移 X": {
+      "zh-CN": "骨盆平移 X",
+      "en-US": "Pelvic translation X"
+    },
+    "骨盆旋转 X": {
+      "zh-CN": "骨盆旋转 X",
+      "en-US": "Pelvic rotation X"
+    },
+    "骨盆平移 Y": {
+      "zh-CN": "骨盆平移 Y",
+      "en-US": "Pelvic translation Y"
+    },
+    "骨盆旋转 Y": {
+      "zh-CN": "骨盆旋转 Y",
+      "en-US": "Pelvic rotation Y"
+    },
+    "骨盆平移 Z": {
+      "zh-CN": "骨盆平移 Z",
+      "en-US": "Pelvic translation Z"
+    },
+    "骨盆旋转 Z": {
+      "zh-CN": "骨盆旋转 Z",
+      "en-US": "Pelvic rotation Z"
     }
   }
 }
