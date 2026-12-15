@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>TerraSense · 场景工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/localization.js" defer></script>
+  <script src="/sensor-dock.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/recording.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>TerraSense</span>
+        <span class="brand-context">仿真工作台</span>
+      </div>
+      <div id="save-status" class="status-chip" data-state="idle" role="status">
+        <span class="status-dot" aria-hidden="true"></span><span id="save-status-text">正在读取配置</span>
+      </div>
+      <button id="language-toggle" class="language-toggle" type="button" aria-label="切换界面语言" disabled>English</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="visually-hidden">场景工作台</h1>
+    <div class="workspace">
+      <aside class="panel scene-panel" aria-labelledby="scene-heading">
+        <div class="panel-heading">
+          <h2 id="scene-heading">场景设置</h2>
+          <button id="reload-config" class="small-button" type="button" title="从磁盘重新读取当前配置" disabled>重新读取</button>
+        </div>
+        <div id="config-controls" class="form-section config-controls">
+          <div class="active-config-row">
+            <div class="active-config">
+              <span>当前配置</span>
+              <code id="current-config-name">未加载</code>
+            </div>
+            <button id="delete-config" class="small-button config-delete" type="button" aria-label="删除当前配置" disabled>删除</button>
+          </div>
+          <div class="config-actions">
+            <button id="create-config" class="small-button" type="button" disabled>新建</button>
+            <button id="load-config" class="small-button config-load-button" type="button" aria-controls="config-dropdown" aria-expanded="false" disabled>加载<span class="config-chevron" aria-hidden="true"></span></button>
+          </div>
+          <div id="config-dropdown" class="config-dropdown" role="group" aria-label="配置文件" hidden></div>
+          <p id="config-feedback" class="feedback" role="status" hidden></p>
+        </div>
+        <form id="scene-form" novalidate hidden>
+          <fieldset id="scene-fields" disabled>
+            <legend class="visually-hidden">场景参数</legend>
+
+            <div class="scene-tabs" role="group" aria-label="场景配置">
+              <button type="button" data-scene-tab="terrain" aria-pressed="true">地形</button>
+              <button type="button" data-scene-tab="material" aria-pressed="false">材质</button>
+              <button type="button" data-scene-tab="lighting" aria-pressed="false">灯光</button>
+            </div>
+            <div class="scene-sheet" data-scene-sheet="terrain">
+            <section class="form-section" aria-labelledby="terrain-heading">
+              <div class="section-heading terrain-section-heading">
+                <h3 id="terrain-heading">地形路线</h3>
+                <select id="add-terrain" class="terrain-add-select" aria-label="新增地形">
+                  <option value="">＋ 新增地形</option>
+                </select>
+              </div>
+              <ol id="terrain-segments" class="terrain-segments" aria-label="地形段顺序"></ol>
+              <div id="segment-actions" class="segment-actions" hidden>
+                <button id="move-segment-up" class="small-button" type="button">前移</button>
+                <button id="move-segment-down" class="small-button" type="button">后移</button>
+                <button id="remove-segment" class="small-button remove-segment" type="button">移除</button>
+              </div>
+              <details id="course-position" class="course-position" hidden>
+                <summary>路线起点</summary>
+                <div id="course-position-fields" class="dimension-fields"></div>
+              </details>
+            </section>
+
+            <section id="dimension-editor" class="form-section" aria-labelledby="dimension-heading">
+              <h3 id="dimension-heading">地形尺寸</h3>
+              <div id="dimension-fields" class="dimension-fields"></div>
+            </section>
+
+            <section id="boundary-editor" class="form-section" aria-labelledby="boundary-heading" hidden>
+              <h3 id="boundary-heading">侧边界</h3>
+              <div id="boundary-fields" class="boundary-fields"></div>
+            </section>
+
+            <section class="form-section"><h3>环境地面</h3>
+              <label class="ground-field"><span>启用环境地面</span><input id="ground-enabled" type="checkbox"></label>
+              <label class="ground-field"><span>底面间距 (m)</span><input id="ground-clearance" type="number" step="0.01" min="0"></label>
+              <label class="ground-field"><span>地面材质</span><select id="ground-material"></select></label>
+            </section></div>
+            <div class="scene-sheet" data-scene-sheet="material" hidden><details id="material-editor" class="form-section scene-collapse" aria-labelledby="material-heading" open>
+              <summary><h3 id="material-heading">表面材质</h3><span class="fold-panel-chevron" aria-hidden="true"></span></summary>
+              <div class="scene-collapse-content">
+                <label class="visually-hidden" for="material-category">材质类别</label>
+                <select id="material-category" name="material_category"></select>
+                <div id="material-swatches" class="material-swatches" role="group" aria-label="材质预览"></div>
+                <p id="material-source" class="material-source" hidden></p>
+              </div>
+            </details>
+            </div><div class="scene-sheet" data-scene-sheet="lighting" hidden><details id="lighting-editor" class="form-section scene-collapse" open>
+              <summary><h3>灯光</h3><span class="fold-panel-chevron" aria-hidden="true"></span></summary>
+              <div id="lighting-fields" class="scene-collapse-content lighting-fields"></div>
+            </details>
+            </div>
+          </fieldset>
+          <p id="form-feedback" class="feedback scene-feedback" role="status" hidden></p>
+        </form>
+      </aside>
+
+      <div class="results-column">
+        <div class="view-pair"><section class="panel preview-panel" aria-labelledby="preview-heading">
+          <div class="panel-heading preview-heading">
+            <div class="preview-title">
+              <h2 id="preview-heading">场景预览</h2>
+              <span id="current-terrain" class="current-terrain" hidden></span>
+            </div>
+            <label class="render-frequency-control" for="render-frequency">
+              渲染频率
+              <input id="render-frequency" type="number" min="1" max="60" step="1" value="30" disabled>
+              <span>Hz</span>
+            </label>
+            <div class="view-toolbar" role="group" aria-label="相机预设">
+              <button type="button" class="view-button focus-view" id="human-focus" aria-pressed="false" hidden>人体近景</button>
+              <button type="button" class="view-button" data-camera="perspective" aria-pressed="true" disabled>透视</button>
+              <button type="button" class="view-button" data-camera="side" aria-pressed="false" disabled>侧视</button>
+              <button type="button" class="view-button" data-camera="top" aria-pressed="false" disabled>俯视</button>
+              <button type="button" class="view-button reset-view" id="reset-camera" title="重置当前视角" disabled>重置</button>
+            </div>
+          </div>
+          <div id="viewport" class="viewport" tabindex="0" aria-label="MuJoCo 场景视图" aria-describedby="view-help" aria-busy="true">
+            <img id="terrain-image" alt="MuJoCo 渲染的场景" draggable="false" hidden>
+            <span id="preview-feedback" class="preview-feedback" role="status">正在初始化 MuJoCo 预览</span>
+          </div>
+          <p id="view-help" class="view-help">拖动旋转 · Shift + 拖动平移 · 滚轮缩放</p>
+          <div class="playback-strip">
+            <div class="play-controls"><select id="trajectory-file" aria-label="载入 NPZ 轨迹"><option value="">载入 NPZ…</option></select>
+              <button type="button" class="primary-button" id="generate-walk" disabled>生成行走</button>
+              <button type="button" class="small-button" id="toggle-play" disabled>播放</button>
+              <output id="playback-speed" aria-label="当前播放速度">1.0×</output>
+              <input id="walk-seek" type="range" aria-label="回放时间" min="0" step="any" disabled>
+              <output id="walk-time" for="walk-seek"></output>
+              <button type="button" class="small-button" id="record-open" disabled>录制数据</button>
+            </div>
+            <div id="walk-generation-progress-region" class="walk-generation-progress" hidden>
+              <progress id="walk-generation-progress" max="100" value="0" aria-label="行走轨迹生成进度"></progress>
+              <p id="walk-generation-progress-status" class="panel-message" role="status"></p>
+            </div>
+            <div id="record-progress-region" class="walk-generation-progress" hidden>
+              <progress id="record-progress" hidden max="1" value="0" aria-label="录制进度"></progress>
+              <p id="record-status" class="panel-message" role="status"></p>
+              <samp id="record-path" translate="no"></samp>
+            </div>
+            <p id="walk-generation-status" class="panel-message" role="status" hidden></p>
+</div>
+        </section>
+        <aside class="panel sensor-dock" id="sensor-dock" aria-label="传感器副视窗">
+          <header id="dock-handle" class="dock-heading"><h2>传感器</h2><div>
+            <button type="button" class="small-button" id="dock-collapse" aria-controls="dock-body" aria-expanded="true">收起</button>
+            <button type="button" class="small-button" id="dock-float" aria-pressed="false">浮动</button>
+          </div></header>
+          <div id="dock-body">
+            <div class="optical-grid" hidden><figure><figcaption>腰部 · RGB</figcaption><img id="waist-rgb-image" alt="腰部 RGB" draggable="false"></figure><figure><figcaption>腰部 · 深度</figcaption><img id="waist-depth-image" alt="腰部 深度" draggable="false"></figure><figure><figcaption>右膝 · RGB</figcaption><img id="knee-rgb-image" alt="右膝 RGB" draggable="false"></figure><figure><figcaption>右膝 · 深度</figcaption><img id="knee-depth-image" alt="右膝 深度" draggable="false"></figure></div>
+            <p id="dock-empty" class="feedback">加载人体模型后显示观测。</p>
+            <section class="chart-section" hidden><div class="chart-title"><h3>ToF 距离</h3><div class="dock-tabs" role="group" aria-label="ToF 显示">
+              <button type="button" data-tof-rig="waist" aria-pressed="false"><i class="key-waist"></i>腰部</button>
+              <button type="button" data-tof-rig="knee" aria-pressed="false"><i class="key-knee"></i>膝部</button>
+              <button type="button" data-tof-rig="both" aria-pressed="true">腰＋膝</button></div></div>
+              <img id="dock-tof-chart" alt="腰部与右膝 ToF 距离曲线" hidden>
+            </section>
+            <section class="chart-section" hidden>
+              <div class="chart-title"><h3>IMU</h3>
+                <div class="dock-tabs" aria-label="IMU 部位">
+                  <button type="button" data-imu-side="left" aria-pressed="true" title="切换左侧部位或关闭">左·大腿</button>
+                  <button type="button" data-imu-side="right" aria-pressed="true" title="切换右侧部位或关闭">右·大腿</button>
+                  <button type="button" data-imu-side="waist" aria-pressed="false" title="显示或隐藏腰部曲线">腰部</button>
+                </div>
+              </div>
+              <img id="dock-imu-chart" alt="所选部位的 IMU 曲线" hidden>
+              <small id="imu-key" class="chart-key"><i class="key-x"></i>X　<i class="key-y"></i>Y　<i class="key-z"></i>Z　左虚线 · 右实线 · 腰点线</small>
+            </section>
+            <p id="dock-status" class="feedback" role="status"></p>
+          </div>
+        </aside>
+        </div>
+        <div id="configurable-panels" class="configurable-panels" aria-label="工作台面板，可拖动排序">
+        <details class="panel fold-panel configurable-panel" id="human-panel" data-panel="human">
+          <summary class="panel-heading panel-config-heading">
+            <span class="panel-drag-handle" data-panel-drag="human" draggable="true" title="拖动调整面板顺序" aria-label="拖动人体模型面板排序">⠿</span>
+            <h2 id="human-heading">人体模型</h2>
+            <div class="panel-config-actions" data-panel-controls="human">
+              <input type="text" data-config-rename placeholder="配置名" aria-label="人体模型配置新名称">
+              <button type="button" class="small-button" data-config-operation="rename">改名</button>
+              <button type="button" class="small-button" data-config-operation="new">新建</button>
+              <select data-config-load aria-label="加载人体模型配置"><option value="">加载…</option></select>
+              <button type="button" class="small-button config-delete" data-config-operation="delete">删除</button>
+            </div>
+            <span id="human-config" class="panel-config"></span>
+            <span class="fold-panel-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="form-section">
+            <div class="control-row">
+              <label class="field-label" for="human-model">加载人体比例</label>
+              <select id="human-model" disabled></select>
+            </div>
+            <p id="human-status" class="panel-message" role="status" hidden></p>
+            <p id="human-feedback" class="feedback" role="status" hidden></p>
+            <div id="human-settings" hidden>
+              <div class="editor-subheading"><h3>体段尺寸</h3></div>
+              <details class="inspector"><summary>站姿、限位与惯性参数</summary><div id="human-physical-fields" class="dimension-fields"></div></details>
+              <div id="human-geometry-fields" class="sensor-fields"></div>
+              <details class="inspector">
+                <summary>关节与参考坐标</summary>
+                <div class="editor-subheading"><h3>关节活动</h3><button type="button" class="small-button" id="reset-human">重置站姿</button></div>
+                <div class="split-fields">
+                  <div><h4>左腿</h4><div id="left-joint-fields" class="dimension-fields"></div></div>
+                  <div><h4>右腿</h4><div id="right-joint-fields" class="dimension-fields"></div></div>
+                </div>
+                <div id="center-joint-panel" hidden><h4>上身</h4><div id="center-joint-fields" class="dimension-fields"></div></div>
+                <details class="inspector">
+                  <summary>世界参考点与关节轴</summary>
+                  <div class="readout-scroll">
+                    <table aria-label="世界参考点与关节轴">
+                      <thead><tr><th scope="col">参考点或关节</th><th scope="col">世界坐标 (m)</th><th scope="col">世界轴</th></tr></thead>
+                      <tbody id="human-references"></tbody>
+                    </table>
+                  </div>
+                </details>
+              </details>
+            </div>
+          </div>
+        </details>
+        <details class="panel fold-panel configurable-panel" id="walk-panel" data-panel="walk">
+          <summary class="panel-heading panel-config-heading">
+            <span class="panel-drag-handle" data-panel-drag="walk" draggable="true" title="拖动调整面板顺序" aria-label="拖动行走参数面板排序">⠿</span>
+            <h2 id="walk-heading">行走参数</h2>
+            <div class="panel-config-actions" data-panel-controls="walk">
+              <input type="text" data-config-rename placeholder="配置名" aria-label="行走参数配置新名称">
+              <button type="button" class="small-button" data-config-operation="rename">改名</button>
+              <button type="button" class="small-button" data-config-operation="new">新建</button>
+              <select data-config-load aria-label="加载行走参数配置"><option value="">加载…</option></select>
+              <button type="button" class="small-button config-delete" data-config-operation="delete">删除</button>
+            </div>
+            <span id="walk-config" class="panel-config"></span>
+            <span class="fold-panel-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="form-section">
+            <div id="walk-segment-controls" hidden>
+              <div class="control-row">
+                <label>路段 <select id="walk-segment"></select></label>
+                <label>编辑范围 <select id="walk-segment-scope"><option value="segment">本路段</option><option value="terrain">同类地形</option><option value="defaults">通用</option></select></label>
+                <button type="button" class="small-button" id="walk-segment-reset">恢复继承</button>
+              </div>
+              <div id="walk-segment-fields" class="sensor-fields"></div>
+              <p id="walk-segment-clock" class="feedback"></p>
+              <p id="walk-unmatched" class="feedback" hidden></p>
+            </div>
+            <details class="inspector"><summary>全局步态参数</summary><div id="walk-fields" class="sensor-fields"></div><small id="walk-rate-note"></small></details>
+            <p class="panel-message keyboard-help">快捷键：Space 播放/暂停 · Ctrl + ↑ / ↓ 调整 0.1×</p>
+            <p id="walk-feedback" class="feedback" role="status" hidden></p>
+          </div>
+        </details>
+        <details class="panel fold-panel configurable-panel sensor-panel" id="sensor-panel" data-panel="sensors">
+          <summary class="panel-heading panel-config-heading">
+            <span class="panel-drag-handle" data-panel-drag="sensors" draggable="true" title="拖动调整面板顺序" aria-label="拖动传感器佩戴面板排序">⠿</span>
+            <h2 id="sensor-heading">传感器佩戴</h2>
+            <div class="panel-config-actions" data-panel-controls="sensors">
+              <input type="text" data-config-rename placeholder="配置名" aria-label="传感器配置新名称">
+              <button type="button" class="small-button" data-config-operation="rename">改名</button>
+              <button type="button" class="small-button" data-config-operation="new">新建</button>
+              <select data-config-load aria-label="加载传感器配置"><option value="">加载…</option></select>
+              <button type="button" class="small-button config-delete" data-config-operation="delete">删除</button>
+            </div>
+            <span id="sensor-config" class="panel-config"></span>
+            <span class="fold-panel-chevron" aria-hidden="true"></span>
+          </summary>
+          <div id="sensor-panel-body" class="form-section">
+            <p class="panel-message">位姿相对安装刚体。距离模式按初始路线目标确定方向，行走时随身体转动。左右 IMU 共用镜像安装参数。</p>
+            <p id="sensor-feedback" class="feedback" role="status" hidden></p>
+            <div id="imu-sensors" class="sensor-cards"></div>
+            <section class="sensor-rig-config" aria-labelledby="waist-sensors-heading">
+              <div class="editor-subheading"><h3 id="waist-sensors-heading">腰部 RGB / Depth / ToF</h3></div>
+              <label class="sensor-aim-control" for="waist-aim-distance">人体中线前向距离 (m)
+                <input id="waist-aim-distance" type="number" min="0.1" max="5" step="0.01">
+                <span>沿当前路线前向量取；初始化时参考目标点地形高度，之后随躯干摆动。</span>
+              </label>
+              <label class="sensor-aim-control" for="waist-aim-lateral">人体中线横向距离 (m)
+                <input id="waist-aim-lateral" type="number" min="-1" max="1" step="0.001" value="0">
+                <span>路线左侧为正、右侧为负；范围 ±1 m。</span>
+              </label>
+              <div class="sensor-cards">
+                <article class="sensor-card">
+                  <h3>腰部 RGB 相机</h3>
+                  <div id="waist-rgb-sensor-fields" class="sensor-field-grid"></div>
+                  <p id="waist-rgb-target-distance" class="sensor-target-distance" aria-live="polite"></p>
+                </article>
+                <article class="sensor-card">
+                  <h3>腰部 ToF</h3>
+                  <div id="waist-tof-sensor-fields" class="sensor-field-grid"></div>
+                  <p id="waist-tof-target-distance" class="sensor-target-distance" aria-live="polite"></p>
+                </article>
+              </div>
+            </section>
+            <section class="sensor-rig-config" aria-labelledby="knee-sensors-heading">
+              <div class="editor-subheading"><h3 id="knee-sensors-heading">右膝 RGB / Depth / ToF</h3></div>
+              <label class="sensor-aim-control" for="knee-aim-distance">人体中线前向距离 (m)
+                <input id="knee-aim-distance" type="number" min="0.1" max="5" step="0.01" value="0.5">
+                <span>沿当前路线前向量取；有效范围 0.1–5 m。</span>
+              </label>
+              <label class="sensor-aim-control" for="knee-aim-lateral">人体中线横向距离 (m)
+                <input id="knee-aim-lateral" type="number" min="-1" max="1" step="0.001" value="-0.13686">
+                <span>路线左侧为正、右侧为负；范围 ±1 m。</span>
+              </label>
+              <div class="sensor-cards">
+                <article class="sensor-card">
+                  <h3>右膝 RGB 相机</h3>
+                  <div id="knee-rgb-sensor-fields" class="sensor-field-grid"></div>
+                  <p id="knee-rgb-target-distance" class="sensor-target-distance" aria-live="polite"></p>
+                </article>
+                <article class="sensor-card">
+                  <h3>右膝 ToF</h3>
+                  <div id="knee-tof-sensor-fields" class="sensor-field-grid"></div>
+                  <p id="knee-tof-target-distance" class="sensor-target-distance" aria-live="polite"></p>
+                </article>
+              </div>
+            </section>
+          </div>
+        </details>
+        </div>
+      </div>
+    </div>
+  </main>
+  <dialog id="config-create-dialog" class="config-dialog" aria-labelledby="config-create-heading">
+    <form id="config-create-form" class="config-create-form">
+      <h2 id="config-create-heading">新建配置</h2>
+      <label for="config-name">配置名称</label>
+      <input id="config-name" type="text" spellcheck="false" autocomplete="off" placeholder="例如 路线一" required autofocus>
+      <p id="create-config-feedback" class="feedback" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancel-create-config" class="small-button" type="button">取消</button>
+        <button id="confirm-create-config" class="primary-button" type="submit">创建</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="record-dialog" class="config-dialog" aria-labelledby="record-title">
+    <form id="record-form" class="config-create-form">
+      <h2 id="record-title">录制整段 HDF5</h2>
+      <fieldset id="record-streams" aria-label="录制通道"></fieldset>
+      <div class="dialog-actions">
+        <button type="button" class="small-button" id="record-close">关闭</button>
+        <button type="submit" class="primary-button" id="record-submit">开始录制</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

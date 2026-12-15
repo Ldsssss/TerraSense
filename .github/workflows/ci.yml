@@ -1,0 +1,131 @@
+name: TerraSense CI
+on:
+  push:
+    branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Check tracked files for manuscripts
+        shell: python
+        run: |
+          import subprocess
+          from pathlib import PurePosixPath
+
+          files = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          for name in files:
+              path = PurePosixPath(name.casefold())
+              if "paper" in path.parts or path.suffix in {".tex", ".pdf"}:
+                  raise SystemExit(f"Manuscript in repository: {name}")
+      - name: Install and read a 13-stream frame on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1-mesa-dri
+          ./install.sh
+          ./env/bin/terrasense examples
+      - name: Install and read a 13-stream frame on Windows
+        if: runner.os == 'Windows'
+        env:
+          GALLIUM_DRIVER: llvmpipe
+          PYTHONUTF8: '1'
+        run: |
+          ./install.ps1
+          ./env/Scripts/terrasense.exe examples
+      - name: Build source and wheel distributions
+        run: |
+          python -m pip install build
+          python -m build
+      - name: Check archives for manuscripts
+        shell: python
+        run: |
+          from pathlib import Path, PurePosixPath
+          from tarfile import open as open_tar
+          from zipfile import ZipFile
+
+          def check_members(names):
+              for name in names:
+                  path = PurePosixPath(name.replace("\\", "/").casefold())
+                  if "paper" in path.parts or path.suffix in {".tex", ".pdf"}:
+                      raise SystemExit(f"Manuscript in distribution: {name}")
+
+          dist = Path("dist")
+          for archive in dist.glob("*.tar.gz"):
+              with open_tar(archive) as source:
+                  check_members(source.getnames())
+          for archive in dist.glob("*.whl"):
+              with ZipFile(archive) as wheel:
+                  check_members(wheel.namelist())
+      - name: Check the distribution version and extract release notes
+        if: runner.os == 'Linux'
+        shell: python
+        run: |
+          import os
+          import tomllib
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+          if os.environ["GITHUB_REF_TYPE"] == "tag":
+              assert os.environ["GITHUB_REF_NAME"] == f"v{version}"
+          dist = Path("dist")
+          assert (dist / f"terrasense-{version}.tar.gz").is_file()
+          with ZipFile(dist / f"terrasense-{version}-py3-none-any.whl") as wheel:
+              metadata = wheel.read(f"terrasense-{version}.dist-info/METADATA")
+              assert f"Version: {version}".encode() in metadata.splitlines()
+          notes = Path("CHANGELOG.md").read_text().split(f"## {version}\n", 1)[1].split("\n## ", 1)[0]
+          base = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/blob/v{version}"
+          links = f"[Quick start]({base}/README.md) · [中文指南]({base}/README.zh-CN.md) · [CLI and SDK]({base}/docs/07_sdk_cli.md)"
+          (dist / "notes.md").write_text(f"{notes.strip()}\n\n{links}\n")
+      - uses: actions/upload-artifact@v7
+        if: runner.os == 'Linux' && github.event_name == 'push' && github.ref_type == 'tag'
+        with:
+          name: distributions
+          path: dist/
+          overwrite: true
+          retention-days: 1
+          compression-level: 0
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: smoke
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: distributions
+          path: dist
+      - name: Publish the verified release tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          status=$(gh api "repos/$GH_REPO/compare/$GITHUB_SHA...main" --jq .status)
+          test "$status" = ahead || test "$status" = identical
+          test "$(gh api "repos/$GH_REPO/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz --clobber
+            gh release edit "$GITHUB_REF_NAME" --verify-tag --latest=false --title "TerraSense $GITHUB_REF_NAME" --notes-file dist/notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz \
+              --verify-tag --latest=false --title "TerraSense $GITHUB_REF_NAME" --notes-file dist/notes.md
+          fi

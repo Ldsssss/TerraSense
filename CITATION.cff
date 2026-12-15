@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite TerraSense when using the simulator or its generated trajectories."
+type: software
+title: "TerraSense: Wearable sensor simulation for terrain perception"
+authors:
+  - name: TerraSense contributors
+version: "0.1.0"
+license: MIT

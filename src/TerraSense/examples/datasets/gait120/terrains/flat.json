@@ -1,0 +1,21 @@
+{
+  "material_library": "assets/materials/library.json",
+  "origin_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "segments": [
+    {
+      "terrain": "LG",
+      "params": {
+        "width_m": 0.9,
+        "length_m": 6.0,
+        "height_m": 0.15
+      },
+      "gap_m": 0.0,
+      "material_id": "neutral",
+      "segment_id": 0
+    }
+  ]
+}

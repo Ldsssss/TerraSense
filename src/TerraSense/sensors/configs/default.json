@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "label": "default",
+  "sensors": {
+    "imus": {
+      "right_thigh": {
+        "position_m": [
+          0.0,
+          -0.0536,
+          -0.16
+        ],
+        "euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_hz": 100,
+        "channels": {
+          "accelerometer": false,
+          "gyroscope": false,
+          "euler": true
+        }
+      },
+      "right_shank": {
+        "position_m": [
+          0.0,
+          -0.0423,
+          -0.2
+        ],
+        "euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_hz": 100,
+        "channels": {
+          "accelerometer": false,
+          "gyroscope": false,
+          "euler": true
+        }
+      },
+      "right_foot": {
+        "position_m": [
+          0.075,
+          -0.0593,
+          -0.027
+        ],
+        "euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frequency_hz": 100,
+        "channels": {
+          "accelerometer": false,
+          "gyroscope": false,
+          "euler": true
+        }
+      },
+      "waist": {
+        "frequency_hz": 100,
+        "channels": {
+          "accelerometer": false,
+          "gyroscope": false,
+          "euler": true
+        }
+      }
+    },
+    "knee": {
+      "anchor_body": "right_shank",
+      "aim_distance_m": 0.55,
+      "aim_lateral_m": -0.13686,
+      "rgb": {
+        "position_m": [
+          0.04,
+          0.0,
+          0.0
+        ],
+        "euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "aim_mode": "distance",
+        "frequency_hz": 30,
+        "resolution_px": [
+          640,
+          480
+        ]
+      },
+      "tof": {
+        "position_m": [
+          0.04,
+          0.0,
+          -0.04
+        ],
+        "euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "aim_mode": "distance",
+        "frequency_hz": 50
+      }
+    },
+    "waist": {
+      "anchor_body": "upper_body",
+      "aim_distance_m": 1.5,
+      "aim_lateral_m": 0.0,
+      "rgb": {
+        "position_m": [
+          0.16,
+          0.0,
+          -0.02
+        ],
+        "euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "aim_mode": "distance",
+        "frequency_hz": 30,
+        "resolution_px": [
+          640,
+          480
+        ]
+      },
+      "tof": {
+        "position_m": [
+          0.16,
+          0.0,
+          -0.06
+        ],
+        "euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "aim_mode": "distance",
+        "frequency_hz": 50
+      }
+    }
+  }
+}

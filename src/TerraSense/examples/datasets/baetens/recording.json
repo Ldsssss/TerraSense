@@ -1,0 +1,44 @@
+{
+  "episodes": [
+    {
+      "id": "baetens_v2_subj11_flat_rep1",
+      "terrain": "terrains/flat.json",
+      "human": "humans/Subj11.json",
+      "motion_preference": "motion/baetens_v2_subj11_flat_rep1.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/baetens_v2_subj11_flat_rep1.npz"
+    },
+    {
+      "id": "baetens_v2_subj11_slope_down_rep1",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/Subj11.json",
+      "motion_preference": "motion/baetens_v2_subj11_slope_down_rep1.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/baetens_v2_subj11_slope_down_rep1.npz"
+    },
+    {
+      "id": "baetens_v2_subj11_slope_up_rep1",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/Subj11.json",
+      "motion_preference": "motion/baetens_v2_subj11_slope_up_rep1.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/baetens_v2_subj11_slope_up_rep1.npz"
+    },
+    {
+      "id": "baetens_v2_subj11_stairs_down_rep1",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/Subj11.json",
+      "motion_preference": "motion/baetens_v2_subj11_stairs_down_rep1.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/baetens_v2_subj11_stairs_down_rep1.npz"
+    },
+    {
+      "id": "baetens_v2_subj11_stairs_up_rep1",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/Subj11.json",
+      "motion_preference": "motion/baetens_v2_subj11_stairs_up_rep1.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/baetens_v2_subj11_stairs_up_rep1.npz"
+    }
+  ]
+}

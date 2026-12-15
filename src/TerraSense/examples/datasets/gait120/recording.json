@@ -1,0 +1,324 @@
+{
+  "episodes": [
+    {
+      "id": "gait120_s041_flat_trial01_step02",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S041.json",
+      "motion_preference": "motion/gait120_s041_flat_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s041_flat_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s041_flat_trial02_step02",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S041.json",
+      "motion_preference": "motion/gait120_s041_flat_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s041_flat_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s041_slope_down_trial01_step02",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S041.json",
+      "motion_preference": "motion/gait120_s041_slope_down_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s041_slope_down_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s041_slope_down_trial02_step02",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S041.json",
+      "motion_preference": "motion/gait120_s041_slope_down_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s041_slope_down_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s041_slope_up_trial01_step02",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S041.json",
+      "motion_preference": "motion/gait120_s041_slope_up_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s041_slope_up_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s041_slope_up_trial02_step02",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S041.json",
+      "motion_preference": "motion/gait120_s041_slope_up_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s041_slope_up_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s041_stairs_down_trial01_step02",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S041.json",
+      "motion_preference": "motion/gait120_s041_stairs_down_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s041_stairs_down_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s041_stairs_down_trial02_step02",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S041.json",
+      "motion_preference": "motion/gait120_s041_stairs_down_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s041_stairs_down_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s041_stairs_up_trial01_step02",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S041.json",
+      "motion_preference": "motion/gait120_s041_stairs_up_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s041_stairs_up_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s041_stairs_up_trial02_step02",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S041.json",
+      "motion_preference": "motion/gait120_s041_stairs_up_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s041_stairs_up_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s042_flat_trial01_step02",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S042.json",
+      "motion_preference": "motion/gait120_s042_flat_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s042_flat_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s042_flat_trial02_step02",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S042.json",
+      "motion_preference": "motion/gait120_s042_flat_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s042_flat_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s042_slope_down_trial01_step02",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S042.json",
+      "motion_preference": "motion/gait120_s042_slope_down_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s042_slope_down_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s042_slope_down_trial02_step02",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S042.json",
+      "motion_preference": "motion/gait120_s042_slope_down_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s042_slope_down_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s042_slope_up_trial01_step02",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S042.json",
+      "motion_preference": "motion/gait120_s042_slope_up_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s042_slope_up_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s042_slope_up_trial02_step02",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S042.json",
+      "motion_preference": "motion/gait120_s042_slope_up_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s042_slope_up_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s042_stairs_down_trial01_step02",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S042.json",
+      "motion_preference": "motion/gait120_s042_stairs_down_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s042_stairs_down_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s042_stairs_down_trial02_step02",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S042.json",
+      "motion_preference": "motion/gait120_s042_stairs_down_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s042_stairs_down_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s042_stairs_up_trial01_step02",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S042.json",
+      "motion_preference": "motion/gait120_s042_stairs_up_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s042_stairs_up_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s042_stairs_up_trial02_step02",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S042.json",
+      "motion_preference": "motion/gait120_s042_stairs_up_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s042_stairs_up_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s043_flat_trial01_step02",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S043.json",
+      "motion_preference": "motion/gait120_s043_flat_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s043_flat_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s043_flat_trial02_step02",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S043.json",
+      "motion_preference": "motion/gait120_s043_flat_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s043_flat_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s043_slope_down_trial01_step02",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S043.json",
+      "motion_preference": "motion/gait120_s043_slope_down_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s043_slope_down_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s043_slope_down_trial02_step02",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S043.json",
+      "motion_preference": "motion/gait120_s043_slope_down_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s043_slope_down_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s043_slope_up_trial01_step02",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S043.json",
+      "motion_preference": "motion/gait120_s043_slope_up_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s043_slope_up_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s043_slope_up_trial02_step02",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S043.json",
+      "motion_preference": "motion/gait120_s043_slope_up_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s043_slope_up_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s043_stairs_down_trial01_step02",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S043.json",
+      "motion_preference": "motion/gait120_s043_stairs_down_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s043_stairs_down_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s043_stairs_down_trial02_step02",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S043.json",
+      "motion_preference": "motion/gait120_s043_stairs_down_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s043_stairs_down_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s043_stairs_up_trial01_step02",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S043.json",
+      "motion_preference": "motion/gait120_s043_stairs_up_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s043_stairs_up_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s043_stairs_up_trial02_step02",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S043.json",
+      "motion_preference": "motion/gait120_s043_stairs_up_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s043_stairs_up_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s044_flat_trial01_step02",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S044.json",
+      "motion_preference": "motion/gait120_s044_flat_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s044_flat_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s044_flat_trial02_step02",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S044.json",
+      "motion_preference": "motion/gait120_s044_flat_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s044_flat_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s044_slope_down_trial01_step02",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S044.json",
+      "motion_preference": "motion/gait120_s044_slope_down_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s044_slope_down_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s044_slope_down_trial02_step02",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S044.json",
+      "motion_preference": "motion/gait120_s044_slope_down_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s044_slope_down_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s044_slope_up_trial01_step02",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S044.json",
+      "motion_preference": "motion/gait120_s044_slope_up_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s044_slope_up_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s044_slope_up_trial02_step02",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S044.json",
+      "motion_preference": "motion/gait120_s044_slope_up_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s044_slope_up_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s044_stairs_down_trial01_step02",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S044.json",
+      "motion_preference": "motion/gait120_s044_stairs_down_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s044_stairs_down_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s044_stairs_down_trial02_step02",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S044.json",
+      "motion_preference": "motion/gait120_s044_stairs_down_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s044_stairs_down_trial02_step02.npz"
+    },
+    {
+      "id": "gait120_s044_stairs_up_trial01_step02",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S044.json",
+      "motion_preference": "motion/gait120_s044_stairs_up_trial01_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s044_stairs_up_trial01_step02.npz"
+    },
+    {
+      "id": "gait120_s044_stairs_up_trial02_step02",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S044.json",
+      "motion_preference": "motion/gait120_s044_stairs_up_trial02_step02.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/gait120_s044_stairs_up_trial02_step02.npz"
+    }
+  ]
+}

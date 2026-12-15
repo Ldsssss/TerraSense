@@ -1,0 +1,847 @@
+{
+  "dataset": "gait120-v1",
+  "dataset_doi": "10.6084/m9.figshare.27677016.v1",
+  "paper_doi": "10.1038/s41597-025-05391-0",
+  "license": "CC-BY-4.0",
+  "terrain_dimensions_source": "Fig. 1(b) slope/stair width, length, angles, risers and landings",
+  "scene_defaults": [
+    "flat route length",
+    "entry/exit training runway",
+    "platform body depth",
+    "visual materials and sensors"
+  ],
+  "cases": [
+    {
+      "id": "gait120_s041_flat_trial01_step02",
+      "terrain_kind": "flat",
+      "participant": "S041",
+      "observed_period_s": 1.0499999999999998,
+      "observed_speed_mps": 1.2438297218253316,
+      "observed_cadence_spm": 114.2857142857143,
+      "observed_interval_s": [
+        5.25,
+        6.3
+      ],
+      "segment_id_mapping": {
+        "123456": 0
+      },
+      "source_files": {
+        "mot": "S041/JointAngle/LevelWalking/Trial01/step02.mot",
+        "trc": "S041/MotionCapture/LevelWalking/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s041_flat_trial02_step02",
+      "terrain_kind": "flat",
+      "participant": "S041",
+      "observed_period_s": 1.0200000000000005,
+      "observed_speed_mps": 1.3083174113678573,
+      "observed_cadence_spm": 117.64705882352936,
+      "observed_interval_s": [
+        5.13,
+        6.15
+      ],
+      "segment_id_mapping": {
+        "123456": 0
+      },
+      "source_files": {
+        "mot": "S041/JointAngle/LevelWalking/Trial02/step02.mot",
+        "trc": "S041/MotionCapture/LevelWalking/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s041_slope_down_trial01_step02",
+      "terrain_kind": "slope_down",
+      "participant": "S041",
+      "observed_period_s": 0.9600000000000002,
+      "observed_speed_mps": 1.3913244324327585,
+      "observed_cadence_spm": 124.99999999999997,
+      "observed_interval_s": [
+        1.99,
+        2.95
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S041/JointAngle/SlopeDescent/Trial01/step02.mot",
+        "trc": "S041/MotionCapture/SlopeDescent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s041_slope_down_trial02_step02",
+      "terrain_kind": "slope_down",
+      "participant": "S041",
+      "observed_period_s": 0.8799999999999999,
+      "observed_speed_mps": 1.3548909051234763,
+      "observed_cadence_spm": 136.36363636363637,
+      "observed_interval_s": [
+        1.9,
+        2.78
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S041/JointAngle/SlopeDescent/Trial02/step02.mot",
+        "trc": "S041/MotionCapture/SlopeDescent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s041_slope_up_trial01_step02",
+      "terrain_kind": "slope_up",
+      "participant": "S041",
+      "observed_period_s": 1.1800000000000002,
+      "observed_speed_mps": 1.0366499482522482,
+      "observed_cadence_spm": 101.69491525423727,
+      "observed_interval_s": [
+        2.34,
+        3.52
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S041/JointAngle/SlopeAscent/Trial01/step02.mot",
+        "trc": "S041/MotionCapture/SlopeAscent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s041_slope_up_trial02_step02",
+      "terrain_kind": "slope_up",
+      "participant": "S041",
+      "observed_period_s": 1.15,
+      "observed_speed_mps": 1.0704084142215295,
+      "observed_cadence_spm": 104.34782608695653,
+      "observed_interval_s": [
+        2.15,
+        3.3
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S041/JointAngle/SlopeAscent/Trial02/step02.mot",
+        "trc": "S041/MotionCapture/SlopeAscent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s041_stairs_down_trial01_step02",
+      "terrain_kind": "stairs_down",
+      "participant": "S041",
+      "observed_period_s": 1.12,
+      "observed_speed_mps": 1.0663781683197187,
+      "observed_cadence_spm": 107.14285714285714,
+      "observed_interval_s": [
+        2.08,
+        3.2
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S041/JointAngle/StairDescent/Trial01/step02.mot",
+        "trc": "S041/MotionCapture/StairDescent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s041_stairs_down_trial02_step02",
+      "terrain_kind": "stairs_down",
+      "participant": "S041",
+      "observed_period_s": 1.13,
+      "observed_speed_mps": 1.1100366300668125,
+      "observed_cadence_spm": 106.19469026548674,
+      "observed_interval_s": [
+        2.1,
+        3.23
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S041/JointAngle/StairDescent/Trial02/step02.mot",
+        "trc": "S041/MotionCapture/StairDescent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s041_stairs_up_trial01_step02",
+      "terrain_kind": "stairs_up",
+      "participant": "S041",
+      "observed_period_s": 1.25,
+      "observed_speed_mps": 0.9418117591649832,
+      "observed_cadence_spm": 96.0,
+      "observed_interval_s": [
+        2.23,
+        3.48
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2,
+        "123459": 3
+      },
+      "source_files": {
+        "mot": "S041/JointAngle/StairAscent/Trial01/step02.mot",
+        "trc": "S041/MotionCapture/StairAscent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s041_stairs_up_trial02_step02",
+      "terrain_kind": "stairs_up",
+      "participant": "S041",
+      "observed_period_s": 1.27,
+      "observed_speed_mps": 1.0032613797994316,
+      "observed_cadence_spm": 94.48818897637796,
+      "observed_interval_s": [
+        2.34,
+        3.61
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2,
+        "123459": 3
+      },
+      "source_files": {
+        "mot": "S041/JointAngle/StairAscent/Trial02/step02.mot",
+        "trc": "S041/MotionCapture/StairAscent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s042_flat_trial01_step02",
+      "terrain_kind": "flat",
+      "participant": "S042",
+      "observed_period_s": 1.0,
+      "observed_speed_mps": 1.2375143153319155,
+      "observed_cadence_spm": 120.0,
+      "observed_interval_s": [
+        5.23,
+        6.23
+      ],
+      "segment_id_mapping": {
+        "123456": 0
+      },
+      "source_files": {
+        "mot": "S042/JointAngle/LevelWalking/Trial01/step02.mot",
+        "trc": "S042/MotionCapture/LevelWalking/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s042_flat_trial02_step02",
+      "terrain_kind": "flat",
+      "participant": "S042",
+      "observed_period_s": 0.9900000000000002,
+      "observed_speed_mps": 1.2522818642348785,
+      "observed_cadence_spm": 121.21212121212119,
+      "observed_interval_s": [
+        5.08,
+        6.07
+      ],
+      "segment_id_mapping": {
+        "123456": 0
+      },
+      "source_files": {
+        "mot": "S042/JointAngle/LevelWalking/Trial02/step02.mot",
+        "trc": "S042/MotionCapture/LevelWalking/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s042_slope_down_trial01_step02",
+      "terrain_kind": "slope_down",
+      "participant": "S042",
+      "observed_period_s": 1.13,
+      "observed_speed_mps": 0.9858142986953872,
+      "observed_cadence_spm": 106.19469026548674,
+      "observed_interval_s": [
+        2.08,
+        3.21
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S042/JointAngle/SlopeDescent/Trial01/step02.mot",
+        "trc": "S042/MotionCapture/SlopeDescent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s042_slope_down_trial02_step02",
+      "terrain_kind": "slope_down",
+      "participant": "S042",
+      "observed_period_s": 1.08,
+      "observed_speed_mps": 1.0231959397396533,
+      "observed_cadence_spm": 111.1111111111111,
+      "observed_interval_s": [
+        2.15,
+        3.23
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S042/JointAngle/SlopeDescent/Trial02/step02.mot",
+        "trc": "S042/MotionCapture/SlopeDescent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s042_slope_up_trial01_step02",
+      "terrain_kind": "slope_up",
+      "participant": "S042",
+      "observed_period_s": 1.19,
+      "observed_speed_mps": 0.9309372746581186,
+      "observed_cadence_spm": 100.84033613445379,
+      "observed_interval_s": [
+        2.04,
+        3.23
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S042/JointAngle/SlopeAscent/Trial01/step02.mot",
+        "trc": "S042/MotionCapture/SlopeAscent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s042_slope_up_trial02_step02",
+      "terrain_kind": "slope_up",
+      "participant": "S042",
+      "observed_period_s": 1.19,
+      "observed_speed_mps": 0.9312811727707547,
+      "observed_cadence_spm": 100.84033613445379,
+      "observed_interval_s": [
+        2.12,
+        3.31
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S042/JointAngle/SlopeAscent/Trial02/step02.mot",
+        "trc": "S042/MotionCapture/SlopeAscent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s042_stairs_down_trial01_step02",
+      "terrain_kind": "stairs_down",
+      "participant": "S042",
+      "observed_period_s": 1.25,
+      "observed_speed_mps": 0.8682145561216098,
+      "observed_cadence_spm": 96.0,
+      "observed_interval_s": [
+        2.28,
+        3.53
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S042/JointAngle/StairDescent/Trial01/step02.mot",
+        "trc": "S042/MotionCapture/StairDescent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s042_stairs_down_trial02_step02",
+      "terrain_kind": "stairs_down",
+      "participant": "S042",
+      "observed_period_s": 1.2399999999999998,
+      "observed_speed_mps": 0.9187783259564705,
+      "observed_cadence_spm": 96.77419354838712,
+      "observed_interval_s": [
+        2.18,
+        3.42
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S042/JointAngle/StairDescent/Trial02/step02.mot",
+        "trc": "S042/MotionCapture/StairDescent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s042_stairs_up_trial01_step02",
+      "terrain_kind": "stairs_up",
+      "participant": "S042",
+      "observed_period_s": 1.38,
+      "observed_speed_mps": 0.8670629381286071,
+      "observed_cadence_spm": 86.95652173913044,
+      "observed_interval_s": [
+        2.2,
+        3.58
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2,
+        "123459": 3
+      },
+      "source_files": {
+        "mot": "S042/JointAngle/StairAscent/Trial01/step02.mot",
+        "trc": "S042/MotionCapture/StairAscent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s042_stairs_up_trial02_step02",
+      "terrain_kind": "stairs_up",
+      "participant": "S042",
+      "observed_period_s": 1.42,
+      "observed_speed_mps": 0.8430393279939504,
+      "observed_cadence_spm": 84.50704225352113,
+      "observed_interval_s": [
+        2.4,
+        3.82
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2,
+        "123459": 3
+      },
+      "source_files": {
+        "mot": "S042/JointAngle/StairAscent/Trial02/step02.mot",
+        "trc": "S042/MotionCapture/StairAscent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s043_flat_trial01_step02",
+      "terrain_kind": "flat",
+      "participant": "S043",
+      "observed_period_s": 1.04,
+      "observed_speed_mps": 1.2564209573179252,
+      "observed_cadence_spm": 115.38461538461539,
+      "observed_interval_s": [
+        4.71,
+        5.75
+      ],
+      "segment_id_mapping": {
+        "123456": 0
+      },
+      "source_files": {
+        "mot": "S043/JointAngle/LevelWalking/Trial01/step02.mot",
+        "trc": "S043/MotionCapture/LevelWalking/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s043_flat_trial02_step02",
+      "terrain_kind": "flat",
+      "participant": "S043",
+      "observed_period_s": 0.9900000000000002,
+      "observed_speed_mps": 1.3380756592562937,
+      "observed_cadence_spm": 121.21212121212119,
+      "observed_interval_s": [
+        4.47,
+        5.46
+      ],
+      "segment_id_mapping": {
+        "123456": 0
+      },
+      "source_files": {
+        "mot": "S043/JointAngle/LevelWalking/Trial02/step02.mot",
+        "trc": "S043/MotionCapture/LevelWalking/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s043_slope_down_trial01_step02",
+      "terrain_kind": "slope_down",
+      "participant": "S043",
+      "observed_period_s": 1.0899999999999999,
+      "observed_speed_mps": 0.9958599144359559,
+      "observed_cadence_spm": 110.09174311926607,
+      "observed_interval_s": [
+        2.17,
+        3.26
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S043/JointAngle/SlopeDescent/Trial01/step02.mot",
+        "trc": "S043/MotionCapture/SlopeDescent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s043_slope_down_trial02_step02",
+      "terrain_kind": "slope_down",
+      "participant": "S043",
+      "observed_period_s": 1.0900000000000003,
+      "observed_speed_mps": 0.9429274031916947,
+      "observed_cadence_spm": 110.09174311926603,
+      "observed_interval_s": [
+        2.15,
+        3.24
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S043/JointAngle/SlopeDescent/Trial02/step02.mot",
+        "trc": "S043/MotionCapture/SlopeDescent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s043_slope_up_trial01_step02",
+      "terrain_kind": "slope_up",
+      "participant": "S043",
+      "observed_period_s": 1.2799999999999998,
+      "observed_speed_mps": 0.8569281014755675,
+      "observed_cadence_spm": 93.75000000000001,
+      "observed_interval_s": [
+        2.12,
+        3.4
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S043/JointAngle/SlopeAscent/Trial01/step02.mot",
+        "trc": "S043/MotionCapture/SlopeAscent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s043_slope_up_trial02_step02",
+      "terrain_kind": "slope_up",
+      "participant": "S043",
+      "observed_period_s": 1.23,
+      "observed_speed_mps": 0.8800498405271063,
+      "observed_cadence_spm": 97.5609756097561,
+      "observed_interval_s": [
+        2.37,
+        3.6
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S043/JointAngle/SlopeAscent/Trial02/step02.mot",
+        "trc": "S043/MotionCapture/SlopeAscent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s043_stairs_down_trial01_step02",
+      "terrain_kind": "stairs_down",
+      "participant": "S043",
+      "observed_period_s": 1.27,
+      "observed_speed_mps": 0.9870423897380053,
+      "observed_cadence_spm": 94.48818897637796,
+      "observed_interval_s": [
+        2.28,
+        3.55
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S043/JointAngle/StairDescent/Trial01/step02.mot",
+        "trc": "S043/MotionCapture/StairDescent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s043_stairs_down_trial02_step02",
+      "terrain_kind": "stairs_down",
+      "participant": "S043",
+      "observed_period_s": 1.2799999999999998,
+      "observed_speed_mps": 0.9256827838713403,
+      "observed_cadence_spm": 93.75000000000001,
+      "observed_interval_s": [
+        2.31,
+        3.59
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S043/JointAngle/StairDescent/Trial02/step02.mot",
+        "trc": "S043/MotionCapture/StairDescent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s043_stairs_up_trial01_step02",
+      "terrain_kind": "stairs_up",
+      "participant": "S043",
+      "observed_period_s": 1.1700000000000002,
+      "observed_speed_mps": 0.9740870107215,
+      "observed_cadence_spm": 102.56410256410255,
+      "observed_interval_s": [
+        1.7,
+        2.87
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2,
+        "123459": 3
+      },
+      "source_files": {
+        "mot": "S043/JointAngle/StairAscent/Trial01/step02.mot",
+        "trc": "S043/MotionCapture/StairAscent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s043_stairs_up_trial02_step02",
+      "terrain_kind": "stairs_up",
+      "participant": "S043",
+      "observed_period_s": 1.3900000000000001,
+      "observed_speed_mps": 0.8876823152871708,
+      "observed_cadence_spm": 86.33093525179855,
+      "observed_interval_s": [
+        2.46,
+        3.85
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2,
+        "123459": 3
+      },
+      "source_files": {
+        "mot": "S043/JointAngle/StairAscent/Trial02/step02.mot",
+        "trc": "S043/MotionCapture/StairAscent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s044_flat_trial01_step02",
+      "terrain_kind": "flat",
+      "participant": "S044",
+      "observed_period_s": 1.0899999999999999,
+      "observed_speed_mps": 1.2732441452060799,
+      "observed_cadence_spm": 110.09174311926607,
+      "observed_interval_s": [
+        5.45,
+        6.54
+      ],
+      "segment_id_mapping": {
+        "123456": 0
+      },
+      "source_files": {
+        "mot": "S044/JointAngle/LevelWalking/Trial01/step02.mot",
+        "trc": "S044/MotionCapture/LevelWalking/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s044_flat_trial02_step02",
+      "terrain_kind": "flat",
+      "participant": "S044",
+      "observed_period_s": 1.0599999999999996,
+      "observed_speed_mps": 1.2918971414175002,
+      "observed_cadence_spm": 113.20754716981136,
+      "observed_interval_s": [
+        6.37,
+        7.43
+      ],
+      "segment_id_mapping": {
+        "123456": 0
+      },
+      "source_files": {
+        "mot": "S044/JointAngle/LevelWalking/Trial02/step02.mot",
+        "trc": "S044/MotionCapture/LevelWalking/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s044_slope_down_trial01_step02",
+      "terrain_kind": "slope_down",
+      "participant": "S044",
+      "observed_period_s": 1.1099999999999999,
+      "observed_speed_mps": 1.1011409318995626,
+      "observed_cadence_spm": 108.10810810810813,
+      "observed_interval_s": [
+        2.5,
+        3.61
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S044/JointAngle/SlopeDescent/Trial01/step02.mot",
+        "trc": "S044/MotionCapture/SlopeDescent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s044_slope_down_trial02_step02",
+      "terrain_kind": "slope_down",
+      "participant": "S044",
+      "observed_period_s": 1.1599999999999997,
+      "observed_speed_mps": 0.9387256609725746,
+      "observed_cadence_spm": 103.448275862069,
+      "observed_interval_s": [
+        2.6,
+        3.76
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S044/JointAngle/SlopeDescent/Trial02/step02.mot",
+        "trc": "S044/MotionCapture/SlopeDescent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s044_slope_up_trial01_step02",
+      "terrain_kind": "slope_up",
+      "participant": "S044",
+      "observed_period_s": 1.3000000000000003,
+      "observed_speed_mps": 0.9871454997335306,
+      "observed_cadence_spm": 92.30769230769229,
+      "observed_interval_s": [
+        2.53,
+        3.83
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S044/JointAngle/SlopeAscent/Trial01/step02.mot",
+        "trc": "S044/MotionCapture/SlopeAscent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s044_slope_up_trial02_step02",
+      "terrain_kind": "slope_up",
+      "participant": "S044",
+      "observed_period_s": 1.2600000000000002,
+      "observed_speed_mps": 0.94412885503895,
+      "observed_cadence_spm": 95.23809523809523,
+      "observed_interval_s": [
+        2.78,
+        4.04
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S044/JointAngle/SlopeAscent/Trial02/step02.mot",
+        "trc": "S044/MotionCapture/SlopeAscent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s044_stairs_down_trial01_step02",
+      "terrain_kind": "stairs_down",
+      "participant": "S044",
+      "observed_period_s": 1.2799999999999998,
+      "observed_speed_mps": 1.0191132960103098,
+      "observed_cadence_spm": 93.75000000000001,
+      "observed_interval_s": [
+        2.9,
+        4.18
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S044/JointAngle/StairDescent/Trial01/step02.mot",
+        "trc": "S044/MotionCapture/StairDescent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s044_stairs_down_trial02_step02",
+      "terrain_kind": "stairs_down",
+      "participant": "S044",
+      "observed_period_s": 1.2200000000000002,
+      "observed_speed_mps": 1.0201705958328695,
+      "observed_cadence_spm": 98.3606557377049,
+      "observed_interval_s": [
+        2.69,
+        3.91
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2
+      },
+      "source_files": {
+        "mot": "S044/JointAngle/StairDescent/Trial02/step02.mot",
+        "trc": "S044/MotionCapture/StairDescent/TRC/Trial02/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s044_stairs_up_trial01_step02",
+      "terrain_kind": "stairs_up",
+      "participant": "S044",
+      "observed_period_s": 1.3200000000000003,
+      "observed_speed_mps": 0.9248066185197534,
+      "observed_cadence_spm": 90.90909090909089,
+      "observed_interval_s": [
+        2.55,
+        3.87
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2,
+        "123459": 3
+      },
+      "source_files": {
+        "mot": "S044/JointAngle/StairAscent/Trial01/step02.mot",
+        "trc": "S044/MotionCapture/StairAscent/TRC/Trial01/Step02.trc"
+      }
+    },
+    {
+      "id": "gait120_s044_stairs_up_trial02_step02",
+      "terrain_kind": "stairs_up",
+      "participant": "S044",
+      "observed_period_s": 1.3600000000000003,
+      "observed_speed_mps": 0.8821662669887338,
+      "observed_cadence_spm": 88.23529411764704,
+      "observed_interval_s": [
+        2.61,
+        3.97
+      ],
+      "segment_id_mapping": {
+        "123456": 0,
+        "123457": 1,
+        "123458": 2,
+        "123459": 3
+      },
+      "source_files": {
+        "mot": "S044/JointAngle/StairAscent/Trial02/step02.mot",
+        "trc": "S044/MotionCapture/StairAscent/TRC/Trial02/Step02.trc"
+      }
+    }
+  ]
+}

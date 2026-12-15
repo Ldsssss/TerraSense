@@ -1,0 +1,2559 @@
+{
+  "$type": "LocalizedText",
+  "schema_version": 1,
+  "default_locale": "zh-CN",
+  "supported_locales": [
+    "zh-CN",
+    "en-US"
+  ],
+  "strings": {
+    "基础材质": {
+      "zh-CN": "基础材质",
+      "en-US": "Basic materials"
+    },
+    "TerraSense · 场景工作台": {
+      "zh-CN": "TerraSense · 场景工作台",
+      "en-US": "TerraSense · Scene Workbench"
+    },
+    "仿真工作台": {
+      "zh-CN": "仿真工作台",
+      "en-US": "Simulation Workbench"
+    },
+    "正在读取配置": {
+      "zh-CN": "正在读取配置",
+      "en-US": "Reading configuration"
+    },
+    "场景工作台": {
+      "zh-CN": "场景工作台",
+      "en-US": "Scene Workbench"
+    },
+    "配置文件": {
+      "zh-CN": "配置文件",
+      "en-US": "Configuration file"
+    },
+    "未加载": {
+      "zh-CN": "未加载",
+      "en-US": "Not loaded"
+    },
+    "场景设置": {
+      "zh-CN": "场景设置",
+      "en-US": "Scene settings"
+    },
+    "从磁盘重新读取当前配置": {
+      "zh-CN": "从磁盘重新读取当前配置",
+      "en-US": "Reload the current configuration from disk"
+    },
+    "重新读取": {
+      "zh-CN": "重新读取",
+      "en-US": "Reload"
+    },
+    "当前配置": {
+      "zh-CN": "当前配置",
+      "en-US": "Current configuration"
+    },
+    "删除当前配置": {
+      "zh-CN": "删除当前配置",
+      "en-US": "Delete current configuration"
+    },
+    "删除": {
+      "zh-CN": "删除",
+      "en-US": "Delete"
+    },
+    "新建": {
+      "zh-CN": "新建",
+      "en-US": "New"
+    },
+    "加载": {
+      "zh-CN": "加载",
+      "en-US": "Load"
+    },
+    "加载…": {
+      "zh-CN": "加载…",
+      "en-US": "Load…"
+    },
+    "场景参数": {
+      "zh-CN": "场景参数",
+      "en-US": "Scene parameters"
+    },
+    "地形参数": {
+      "zh-CN": "地形参数",
+      "en-US": "Terrain parameters"
+    },
+    "新增地形": {
+      "zh-CN": "新增地形",
+      "en-US": "Add terrain"
+    },
+    "＋ 新增地形": {
+      "zh-CN": "＋ 新增地形",
+      "en-US": "＋ Add terrain"
+    },
+    "地形段顺序": {
+      "zh-CN": "地形段顺序",
+      "en-US": "Terrain segment order"
+    },
+    "前移": {
+      "zh-CN": "前移",
+      "en-US": "Move up"
+    },
+    "后移": {
+      "zh-CN": "后移",
+      "en-US": "Move down"
+    },
+    "移除": {
+      "zh-CN": "移除",
+      "en-US": "Remove"
+    },
+    "路线起点": {
+      "zh-CN": "路线起点",
+      "en-US": "Course origin"
+    },
+    "地形尺寸": {
+      "zh-CN": "地形尺寸",
+      "en-US": "Terrain dimensions"
+    },
+    "侧边界": {
+      "zh-CN": "侧边界",
+      "en-US": "Side boundaries"
+    },
+    "左侧": {
+      "zh-CN": "左侧",
+      "en-US": "Left"
+    },
+    "右侧": {
+      "zh-CN": "右侧",
+      "en-US": "Right"
+    },
+    "类型": {
+      "zh-CN": "类型",
+      "en-US": "Type"
+    },
+    "无边界": {
+      "zh-CN": "无边界",
+      "en-US": "None"
+    },
+    "墙": {
+      "zh-CN": "墙",
+      "en-US": "Wall"
+    },
+    "围栏": {
+      "zh-CN": "围栏",
+      "en-US": "Fence"
+    },
+    "贴图": {
+      "zh-CN": "贴图",
+      "en-US": "Texture"
+    },
+    "高度": {
+      "zh-CN": "高度",
+      "en-US": "Height"
+    },
+    "厚度": {
+      "zh-CN": "厚度",
+      "en-US": "Thickness"
+    },
+    "立柱间距": {
+      "zh-CN": "立柱间距",
+      "en-US": "Post spacing"
+    },
+    "立柱宽度": {
+      "zh-CN": "立柱宽度",
+      "en-US": "Post width"
+    },
+    "横杆数量": {
+      "zh-CN": "横杆数量",
+      "en-US": "Rail count"
+    },
+    "横杆宽度": {
+      "zh-CN": "横杆宽度",
+      "en-US": "Rail width"
+    },
+    "表面材质": {
+      "zh-CN": "表面材质",
+      "en-US": "Surface material"
+    },
+    "材质类别": {
+      "zh-CN": "材质类别",
+      "en-US": "Material category"
+    },
+    "材质预览": {
+      "zh-CN": "材质预览",
+      "en-US": "Material preview"
+    },
+    "灯光": {
+      "zh-CN": "灯光",
+      "en-US": "Lighting"
+    },
+    "启用": {
+      "zh-CN": "启用",
+      "en-US": "Enabled"
+    },
+    "启用照射角度": {
+      "zh-CN": "启用照射角度",
+      "en-US": "Enable spotlight angle"
+    },
+    "点光源": {
+      "zh-CN": "点光源",
+      "en-US": "Point light"
+    },
+    "自然光源（方向光）": {
+      "zh-CN": "自然光源（方向光）",
+      "en-US": "Natural light (directional)"
+    },
+    "面光源（四点源矩形）": {
+      "zh-CN": "面光源（四点源矩形）",
+      "en-US": "Area light (four point sources)"
+    },
+    "由四个等强点光源布置在矩形四角；矩形法向沿照射方向。": {
+      "zh-CN": "由四个等强点光源布置在矩形四角；矩形法向沿照射方向。",
+      "en-US": "Four equally bright point lights sit at the rectangle corners; its normal follows the illumination direction."
+    },
+    "位置": {
+      "zh-CN": "位置",
+      "en-US": "Position"
+    },
+    "矩形尺寸（宽、高）": {
+      "zh-CN": "矩形尺寸（宽、高）",
+      "en-US": "Rectangle size (width, height)"
+    },
+    "宽": {
+      "zh-CN": "宽",
+      "en-US": "Width"
+    },
+    "高": {
+      "zh-CN": "高",
+      "en-US": "Height"
+    },
+    "照射方向（方位、俯仰）": {
+      "zh-CN": "照射方向（方位、俯仰）",
+      "en-US": "Illumination direction (azimuth, elevation)"
+    },
+    "方向（方位、俯仰）": {
+      "zh-CN": "方向（方位、俯仰）",
+      "en-US": "Direction (azimuth, elevation)"
+    },
+    "方位": {
+      "zh-CN": "方位",
+      "en-US": "Azimuth"
+    },
+    "俯仰": {
+      "zh-CN": "俯仰",
+      "en-US": "Elevation"
+    },
+    "照射半角 (°)": {
+      "zh-CN": "照射半角 (°)",
+      "en-US": "Spotlight half-angle (°)"
+    },
+    "强度": {
+      "zh-CN": "强度",
+      "en-US": "Intensity"
+    },
+    "颜色 RGB": {
+      "zh-CN": "颜色 RGB",
+      "en-US": "Color RGB"
+    },
+    "场景预览": {
+      "zh-CN": "场景预览",
+      "en-US": "Scene preview"
+    },
+    "渲染频率": {
+      "zh-CN": "渲染频率",
+      "en-US": "Render rate"
+    },
+    "人体近景": {
+      "zh-CN": "人体近景",
+      "en-US": "Focus on human"
+    },
+    "地形全景": {
+      "zh-CN": "地形全景",
+      "en-US": "Terrain overview"
+    },
+    "透视": {
+      "zh-CN": "透视",
+      "en-US": "Perspective"
+    },
+    "侧视": {
+      "zh-CN": "侧视",
+      "en-US": "Side view"
+    },
+    "俯视": {
+      "zh-CN": "俯视",
+      "en-US": "Top view"
+    },
+    "重置": {
+      "zh-CN": "重置",
+      "en-US": "Reset"
+    },
+    "重置当前视角": {
+      "zh-CN": "重置当前视角",
+      "en-US": "Reset camera view"
+    },
+    "MuJoCo 场景视图": {
+      "zh-CN": "MuJoCo 场景视图",
+      "en-US": "MuJoCo scene view"
+    },
+    "MuJoCo 渲染的场景": {
+      "zh-CN": "MuJoCo 渲染的场景",
+      "en-US": "Scene rendered by MuJoCo"
+    },
+    "正在初始化 MuJoCo 预览": {
+      "zh-CN": "正在初始化 MuJoCo 预览",
+      "en-US": "Initializing MuJoCo preview"
+    },
+    "预览传感器图例": {
+      "zh-CN": "预览传感器图例",
+      "en-US": "Preview sensor legend"
+    },
+    "IMU": {
+      "zh-CN": "IMU",
+      "en-US": "IMU"
+    },
+    "RGB": {
+      "zh-CN": "RGB",
+      "en-US": "RGB"
+    },
+    "ToF 射线": {
+      "zh-CN": "ToF 射线",
+      "en-US": "ToF ray"
+    },
+    "腰部 ToF": {
+      "zh-CN": "腰部 ToF",
+      "en-US": "Waist ToF"
+    },
+    "膝部 ToF": {
+      "zh-CN": "膝部 ToF",
+      "en-US": "Knee ToF"
+    },
+    "RGB 实时视角": {
+      "zh-CN": "RGB 实时视角",
+      "en-US": "Live RGB view"
+    },
+    "腰部视窗": {
+      "zh-CN": "腰部视窗",
+      "en-US": "Waist view"
+    },
+    "右膝视窗": {
+      "zh-CN": "右膝视窗",
+      "en-US": "Right knee view"
+    },
+    "Depth": {
+      "zh-CN": "Depth",
+      "en-US": "Depth"
+    },
+    "收起": {
+      "zh-CN": "收起",
+      "en-US": "Collapse"
+    },
+    "展开": {
+      "zh-CN": "展开",
+      "en-US": "Expand"
+    },
+    "腰部相机实时视角": {
+      "zh-CN": "腰部相机实时视角",
+      "en-US": "Live waist camera view"
+    },
+    "右膝相机实时视角": {
+      "zh-CN": "右膝相机实时视角",
+      "en-US": "Live right knee camera view"
+    },
+    "当前人体帧的腰部 RGB 或深度画面": {
+      "zh-CN": "当前人体帧的腰部 RGB 或深度画面",
+      "en-US": "Waist RGB or depth image for the current human frame"
+    },
+    "当前人体帧的右膝 RGB 或深度画面": {
+      "zh-CN": "当前人体帧的右膝 RGB 或深度画面",
+      "en-US": "Right knee RGB or depth image for the current human frame"
+    },
+    "腰部 · RGB 实时视角": {
+      "zh-CN": "腰部 · RGB 实时视角",
+      "en-US": "Waist · Live RGB view"
+    },
+    "腰部 · Depth 实时视角": {
+      "zh-CN": "腰部 · Depth 实时视角",
+      "en-US": "Waist · Live depth view"
+    },
+    "右膝 · RGB 实时视角": {
+      "zh-CN": "右膝 · RGB 实时视角",
+      "en-US": "Right knee · Live RGB view"
+    },
+    "右膝 · Depth 实时视角": {
+      "zh-CN": "右膝 · Depth 实时视角",
+      "en-US": "Right knee · Live depth view"
+    },
+    "加载人体模型后显示腰部视角。": {
+      "zh-CN": "加载人体模型后显示腰部视角。",
+      "en-US": "Load a human model to show the waist view."
+    },
+    "加载人体模型后显示右膝视角。": {
+      "zh-CN": "加载人体模型后显示右膝视角。",
+      "en-US": "Load a human model to show the right knee view."
+    },
+    "腰部": {
+      "zh-CN": "腰部",
+      "en-US": "Waist"
+    },
+    "右膝": {
+      "zh-CN": "右膝",
+      "en-US": "Right knee"
+    },
+    "双侧大腿 IMU": {
+      "zh-CN": "双侧大腿 IMU",
+      "en-US": "Bilateral thigh IMUs"
+    },
+    "双侧小腿 IMU": {
+      "zh-CN": "双侧小腿 IMU",
+      "en-US": "Bilateral shank IMUs"
+    },
+    "双侧足部 IMU": {
+      "zh-CN": "双侧足部 IMU",
+      "en-US": "Bilateral foot IMUs"
+    },
+    "Depth 0–5 m 灰度 · ": {
+      "zh-CN": "Depth 0–5 m 灰度 · ",
+      "en-US": "Depth grayscale 0–5 m · "
+    },
+    "打开场景后显示传感器视角。": {
+      "zh-CN": "打开场景后显示传感器视角。",
+      "en-US": "Open a scene to show the sensor view."
+    },
+    "RGB 相机实时视角": {
+      "zh-CN": "RGB 相机实时视角",
+      "en-US": "Live RGB camera view"
+    },
+    "当前人体帧的 RGB 相机画面": {
+      "zh-CN": "当前人体帧的 RGB 相机画面",
+      "en-US": "RGB camera image for the current human frame"
+    },
+    "加载人体模型后显示 RGB 视角。": {
+      "zh-CN": "加载人体模型后显示 RGB 视角。",
+      "en-US": "Load a human model to show the RGB view."
+    },
+    "打开场景后显示 RGB 视角。": {
+      "zh-CN": "打开场景后显示 RGB 视角。",
+      "en-US": "Open a scene to show the RGB view."
+    },
+    "打开一个配置文件以查看地形。": {
+      "zh-CN": "打开一个配置文件以查看地形。",
+      "en-US": "Open a configuration to view the terrain."
+    },
+    "加载配置后显示地形。": {
+      "zh-CN": "加载配置后显示地形。",
+      "en-US": "Load a configuration to view the terrain."
+    },
+    "新增地形后显示路线。": {
+      "zh-CN": "新增地形后显示路线。",
+      "en-US": "Add terrain to show the course."
+    },
+    "CoM 世界位置": {
+      "zh-CN": "CoM 世界位置",
+      "en-US": "CoM world position"
+    },
+    "当前帧 · 质心水平投影": {
+      "zh-CN": "当前帧 · 质心水平投影",
+      "en-US": "Current frame · horizontal CoM projection"
+    },
+    "支撑域边距为正表示域内 · 几何接触容差 2 mm": {
+      "zh-CN": "支撑域边距为正表示域内 · 几何接触容差 2 mm",
+      "en-US": "A positive support margin is inside the support area · geometric contact tolerance 2 mm"
+    },
+    "支撑域俯视图 · +X 前、+Y 左": {
+      "zh-CN": "支撑域俯视图 · +X 前、+Y 左",
+      "en-US": "Top view of support area · +X forward, +Y left"
+    },
+    "世界坐标约定": {
+      "zh-CN": "世界坐标约定",
+      "en-US": "World coordinate convention"
+    },
+    "X 行进": {
+      "zh-CN": "X 行进",
+      "en-US": "X forward"
+    },
+    "Y 横向": {
+      "zh-CN": "Y 横向",
+      "en-US": "Y lateral"
+    },
+    "Z 向上": {
+      "zh-CN": "Z 向上",
+      "en-US": "Z up"
+    },
+    "物理步长：2 ms（500 Hz）": {
+      "zh-CN": "物理步长：2 ms（500 Hz）",
+      "en-US": "Physics step: 2 ms (500 Hz)"
+    },
+    "拖动旋转 · Shift + 拖动平移 · 滚轮缩放": {
+      "zh-CN": "拖动旋转 · Shift + 拖动平移 · 滚轮缩放",
+      "en-US": "Drag to rotate · Shift-drag to pan · scroll to zoom"
+    },
+    "相机预设": {
+      "zh-CN": "相机预设",
+      "en-US": "Camera presets"
+    },
+    "拖动调整面板顺序": {
+      "zh-CN": "拖动调整面板顺序",
+      "en-US": "Drag to reorder panels"
+    },
+    "拖动人体模型面板排序": {
+      "zh-CN": "拖动人体模型面板排序",
+      "en-US": "Drag to reorder the human model panel"
+    },
+    "拖动行走参数面板排序": {
+      "zh-CN": "拖动行走参数面板排序",
+      "en-US": "Drag to reorder the walking parameters panel"
+    },
+    "拖动传感器佩戴面板排序": {
+      "zh-CN": "拖动传感器佩戴面板排序",
+      "en-US": "Drag to reorder the sensor setup panel"
+    },
+    "工作台面板，可拖动排序": {
+      "zh-CN": "工作台面板，可拖动排序",
+      "en-US": "Workbench panels; drag to reorder"
+    },
+    "人体模型": {
+      "zh-CN": "人体模型",
+      "en-US": "Human model"
+    },
+    "传感器佩戴": {
+      "zh-CN": "传感器佩戴",
+      "en-US": "Sensor setup"
+    },
+    "行走参数": {
+      "zh-CN": "行走参数",
+      "en-US": "Walking parameters"
+    },
+    "配置名": {
+      "zh-CN": "配置名",
+      "en-US": "Configuration name"
+    },
+    "人体模型配置新名称": {
+      "zh-CN": "人体模型配置新名称",
+      "en-US": "New human model configuration name"
+    },
+    "行走参数配置新名称": {
+      "zh-CN": "行走参数配置新名称",
+      "en-US": "New walking configuration name"
+    },
+    "传感器配置新名称": {
+      "zh-CN": "传感器配置新名称",
+      "en-US": "New sensor configuration name"
+    },
+    "改名": {
+      "zh-CN": "改名",
+      "en-US": "Rename"
+    },
+    "加载人体模型配置": {
+      "zh-CN": "加载人体模型配置",
+      "en-US": "Load human model configuration"
+    },
+    "加载行走参数配置": {
+      "zh-CN": "加载行走参数配置",
+      "en-US": "Load walking configuration"
+    },
+    "加载传感器配置": {
+      "zh-CN": "加载传感器配置",
+      "en-US": "Load sensor configuration"
+    },
+    "加载人体比例": {
+      "zh-CN": "加载人体比例",
+      "en-US": "Load body proportions"
+    },
+    "仅查看地形": {
+      "zh-CN": "仅查看地形",
+      "en-US": "Terrain only"
+    },
+    "体段尺寸": {
+      "zh-CN": "体段尺寸",
+      "en-US": "Body segment dimensions"
+    },
+    "关节与参考坐标": {
+      "zh-CN": "关节与参考坐标",
+      "en-US": "Joints and reference coordinates"
+    },
+    "关节活动": {
+      "zh-CN": "关节活动",
+      "en-US": "Joint motion"
+    },
+    "左腿": {
+      "zh-CN": "左腿",
+      "en-US": "Left leg"
+    },
+    "右腿": {
+      "zh-CN": "右腿",
+      "en-US": "Right leg"
+    },
+    "上身": {
+      "zh-CN": "上身",
+      "en-US": "Upper body"
+    },
+    "世界参考点与关节轴": {
+      "zh-CN": "世界参考点与关节轴",
+      "en-US": "World reference points and joint axes"
+    },
+    "世界坐标 (m)": {
+      "zh-CN": "世界坐标 (m)",
+      "en-US": "World position (m)"
+    },
+    "世界轴": {
+      "zh-CN": "世界轴",
+      "en-US": "World axis"
+    },
+    "参考点或关节": {
+      "zh-CN": "参考点或关节",
+      "en-US": "Reference point or joint"
+    },
+    "重置站姿": {
+      "zh-CN": "重置站姿",
+      "en-US": "Reset standing pose"
+    },
+    "生成方法": {
+      "zh-CN": "生成方法",
+      "en-US": "Generation method"
+    },
+    "路段": {
+      "zh-CN": "路段",
+      "en-US": "Segment"
+    },
+    "编辑范围": {
+      "zh-CN": "编辑范围",
+      "en-US": "Edit scope"
+    },
+    "本路段": {
+      "zh-CN": "本路段",
+      "en-US": "This segment"
+    },
+    "同类地形": {
+      "zh-CN": "同类地形",
+      "en-US": "Same terrain type"
+    },
+    "通用": {
+      "zh-CN": "通用",
+      "en-US": "General"
+    },
+    "恢复继承": {
+      "zh-CN": "恢复继承",
+      "en-US": "Restore inherited value"
+    },
+    "生成行走": {
+      "zh-CN": "生成行走",
+      "en-US": "Generate walk"
+    },
+    "播放": {
+      "zh-CN": "播放",
+      "en-US": "Play"
+    },
+    "暂停": {
+      "zh-CN": "暂停",
+      "en-US": "Pause"
+    },
+    "当前播放速度": {
+      "zh-CN": "当前播放速度",
+      "en-US": "Current playback speed"
+    },
+    "回放时间": {
+      "zh-CN": "回放时间",
+      "en-US": "Playback time"
+    },
+    "行走轨迹生成进度": {
+      "zh-CN": "行走轨迹生成进度",
+      "en-US": "Walk generation progress"
+    },
+    "快捷键：Space 播放/暂停 · Ctrl + ↑ / ↓ 调整 0.1×": {
+      "zh-CN": "快捷键：Space 播放/暂停 · Ctrl + ↑ / ↓ 调整 0.1×",
+      "en-US": "Shortcuts: Space play/pause · Ctrl + ↑ / ↓ change speed by 0.1×"
+    },
+    "分段请求与地形预检": {
+      "zh-CN": "分段请求与地形预检",
+      "en-US": "Segment requests and terrain preflight"
+    },
+    "当前回放的请求、路线计划与触地读回": {
+      "zh-CN": "当前回放的请求、路线计划与触地读回",
+      "en-US": "Requests, course plan, and contact readback for this playback"
+    },
+    "各路段请求、逐步计划和实际运动参数": {
+      "zh-CN": "各路段请求、逐步计划和实际运动参数",
+      "en-US": "Requested, planned, and measured motion parameters by segment"
+    },
+    "后跟水平单步长 (m)": {
+      "zh-CN": "后跟水平单步长 (m)",
+      "en-US": "Horizontal heel step length (m)"
+    },
+    "事件步频 (步/min)": {
+      "zh-CN": "事件步频 (步/min)",
+      "en-US": "Step event rate (steps/min)"
+    },
+    "水平步速 (m/s)": {
+      "zh-CN": "水平步速 (m/s)",
+      "en-US": "Horizontal walking speed (m/s)"
+    },
+    "计划调整步数": {
+      "zh-CN": "计划调整步数",
+      "en-US": "Planned adjustment steps"
+    },
+    "完整周期数": {
+      "zh-CN": "完整周期数",
+      "en-US": "Complete cycles"
+    },
+    "识别触地次数": {
+      "zh-CN": "识别触地次数",
+      "en-US": "Detected contacts"
+    },
+    "请求": {
+      "zh-CN": "请求",
+      "en-US": "Requested"
+    },
+    "路线计划": {
+      "zh-CN": "路线计划",
+      "en-US": "Course plan"
+    },
+    "轨迹实测": {
+      "zh-CN": "轨迹实测",
+      "en-US": "Trajectory readback"
+    },
+    "触地实测": {
+      "zh-CN": "触地实测",
+      "en-US": "Contact readback"
+    },
+    "请求组合预测": {
+      "zh-CN": "请求组合预测",
+      "en-US": "Requested combination estimate"
+    },
+    "路线计划预测": {
+      "zh-CN": "路线计划预测",
+      "en-US": "Course plan estimate"
+    },
+    "骨盆实测": {
+      "zh-CN": "骨盆实测",
+      "en-US": "Pelvis readback"
+    },
+    "双足 IK 参考点、承重和落点": {
+      "zh-CN": "双足 IK 参考点、承重和落点",
+      "en-US": "Bilateral IK reference points, loading, and footfalls"
+    },
+    "足部参考点": {
+      "zh-CN": "足部参考点",
+      "en-US": "Foot reference point"
+    },
+    "目标 (m)": {
+      "zh-CN": "目标 (m)",
+      "en-US": "Target (m)"
+    },
+    "姿态读回 (m)": {
+      "zh-CN": "姿态读回 (m)",
+      "en-US": "Pose readback (m)"
+    },
+    "误差 (m)": {
+      "zh-CN": "误差 (m)",
+      "en-US": "Error (m)"
+    },
+    "估计垂向力 (N)": {
+      "zh-CN": "估计垂向力 (N)",
+      "en-US": "Estimated vertical force (N)"
+    },
+    "下一落点 (m)": {
+      "zh-CN": "下一落点 (m)",
+      "en-US": "Next footfall (m)"
+    },
+    "各段落脚与误差": {
+      "zh-CN": "各段落脚与误差",
+      "en-US": "Footfalls and errors by segment"
+    },
+    "落脚次数": {
+      "zh-CN": "落脚次数",
+      "en-US": "Footfalls"
+    },
+    "最大落脚误差 (mm)": {
+      "zh-CN": "最大落脚误差 (mm)",
+      "en-US": "Maximum footfall error (mm)"
+    },
+    "最大穿透 (mm)": {
+      "zh-CN": "最大穿透 (mm)",
+      "en-US": "Maximum penetration (mm)"
+    },
+    "足端目标超差帧": {
+      "zh-CN": "足端目标超差帧",
+      "en-US": "Frames outside foot target tolerance"
+    },
+    "位姿相对安装刚体。距离模式按初始路线目标确定方向，行走时随身体转动。左右 IMU 共用镜像安装参数。": {
+      "zh-CN": "位姿相对安装刚体。距离模式按初始路线目标确定方向，行走时随身体转动。左右 IMU 共用镜像安装参数。",
+      "en-US": "Poses are relative to the mounting body. Distance mode aims at the initial route target. Sensors then move with the body. Left and right IMUs use mirrored mounts."
+    },
+    "腰部 RGB / Depth / ToF": {
+      "zh-CN": "腰部 RGB / Depth / ToF",
+      "en-US": "Waist RGB / Depth / ToF"
+    },
+    "右膝 RGB / Depth / ToF": {
+      "zh-CN": "右膝 RGB / Depth / ToF",
+      "en-US": "Right knee RGB / Depth / ToF"
+    },
+    "沿当前路线前向量取；初始化时参考目标点地形高度，之后随躯干摆动。": {
+      "zh-CN": "沿当前路线前向量取；初始化时参考目标点地形高度，之后随躯干摆动。",
+      "en-US": "Measured along the current route; initial aiming uses target terrain height and then follows torso motion."
+    },
+    "沿当前路线前向量取；有效范围 0.1–5 m。": {
+      "zh-CN": "沿当前路线前向量取；有效范围 0.1–5 m。",
+      "en-US": "Measured forward along the current course; valid range 0.1–5 m."
+    },
+    "路线左侧为正、右侧为负；范围 ±1 m。": {
+      "zh-CN": "路线左侧为正、右侧为负；范围 ±1 m。",
+      "en-US": "Positive is left and negative is right along the course; range ±1 m."
+    },
+    "腰部 RGB 相机": {
+      "zh-CN": "腰部 RGB 相机",
+      "en-US": "Waist RGB camera"
+    },
+    "右膝 RGB 相机": {
+      "zh-CN": "右膝 RGB 相机",
+      "en-US": "Right knee RGB camera"
+    },
+    "右膝 ToF": {
+      "zh-CN": "右膝 ToF",
+      "en-US": "Right knee ToF"
+    },
+    "腰部 ToF 距离随行走时间变化曲线": {
+      "zh-CN": "腰部 ToF 距离随行走时间变化曲线",
+      "en-US": "Waist ToF distance over walking time"
+    },
+    "右膝 ToF 距离随行走时间变化曲线": {
+      "zh-CN": "右膝 ToF 距离随行走时间变化曲线",
+      "en-US": "Right knee ToF distance over walking time"
+    },
+    "初始路线地形目标 · 随躯干摆动": {
+      "zh-CN": "初始路线地形目标 · 随躯干摆动",
+      "en-US": "Initial route terrain target · follows torso motion"
+    },
+    "当前地形目标": {
+      "zh-CN": "当前地形目标",
+      "en-US": "Current terrain target"
+    },
+    "RGB / ToF 安装基准": {
+      "zh-CN": "RGB / ToF 安装基准",
+      "en-US": "RGB / ToF mounting reference"
+    },
+    "共同安装基准": {
+      "zh-CN": "共同安装基准",
+      "en-US": "Shared mounting reference"
+    },
+    "右大腿": {
+      "zh-CN": "右大腿",
+      "en-US": "Right thigh"
+    },
+    "骨盆": {
+      "zh-CN": "骨盆",
+      "en-US": "Pelvis"
+    },
+    "人体中线前向距离 (m)": {
+      "zh-CN": "人体中线前向距离 (m)",
+      "en-US": "Forward distance from body midline (m)"
+    },
+    "沿当前路线前向从骨盆中线量取；有效范围 0.1–5 m。": {
+      "zh-CN": "沿当前路线前向从骨盆中线量取；有效范围 0.1–5 m。",
+      "en-US": "Measured forward along the current course from the pelvis midline; valid range 0.1–5 m."
+    },
+    "人体中线横向距离 (m)": {
+      "zh-CN": "人体中线横向距离 (m)",
+      "en-US": "Lateral distance from body midline (m)"
+    },
+    "沿路线左侧为正、右侧为负；默认与右大腿传感器矢状面一致，范围 ±1 m。": {
+      "zh-CN": "沿路线左侧为正、右侧为负；默认与右大腿传感器矢状面一致，范围 ±1 m。",
+      "en-US": "Positive is left and negative is right along the course; defaults to the right-thigh sensor sagittal plane; range ±1 m."
+    },
+    "RGB 相机": {
+      "zh-CN": "RGB 相机",
+      "en-US": "RGB camera"
+    },
+    "ToF 距离随行走时间变化曲线": {
+      "zh-CN": "ToF 距离随行走时间变化曲线",
+      "en-US": "ToF distance over walking time"
+    },
+    "分辨率 (px)": {
+      "zh-CN": "分辨率 (px)",
+      "en-US": "Resolution (px)"
+    },
+    "例如 路线一": {
+      "zh-CN": "例如 路线一",
+      "en-US": "e.g. Course 1"
+    },
+    "新建配置": {
+      "zh-CN": "新建配置",
+      "en-US": "New configuration"
+    },
+    "新建地形配置": {
+      "zh-CN": "新建地形配置",
+      "en-US": "New terrain configuration"
+    },
+    "配置名称": {
+      "zh-CN": "配置名称",
+      "en-US": "Configuration name"
+    },
+    "取消": {
+      "zh-CN": "取消",
+      "en-US": "Cancel"
+    },
+    "创建": {
+      "zh-CN": "创建",
+      "en-US": "Create"
+    },
+    "切换界面语言": {
+      "zh-CN": "切换界面语言",
+      "en-US": "Switch interface language"
+    },
+    "右大腿 IMU": {
+      "zh-CN": "右大腿 IMU",
+      "en-US": "Right thigh IMU"
+    },
+    "右小腿 IMU": {
+      "zh-CN": "右小腿 IMU",
+      "en-US": "Right shank IMU"
+    },
+    "右足 IMU": {
+      "zh-CN": "右足 IMU",
+      "en-US": "Right foot IMU"
+    },
+    "安装位移": {
+      "zh-CN": "安装位移",
+      "en-US": "Mount position"
+    },
+    "安装姿态": {
+      "zh-CN": "安装姿态",
+      "en-US": "Mount orientation"
+    },
+    "安装姿态角（角度输入，距离随动）": {
+      "zh-CN": "安装姿态角（角度输入，距离随动）",
+      "en-US": "Mount angle (angle input, distance follows)"
+    },
+    "安装姿态角（按距离自动计算）": {
+      "zh-CN": "安装姿态角（按距离自动计算）",
+      "en-US": "Mount angle (calculated from distance)"
+    },
+    "相对基准位移": {
+      "zh-CN": "相对基准位移",
+      "en-US": "Offset from mounting reference"
+    },
+    "采样频率 (Hz)": {
+      "zh-CN": "采样频率 (Hz)",
+      "en-US": "Sampling rate (Hz)"
+    },
+    "加速度": {
+      "zh-CN": "加速度",
+      "en-US": "Acceleration"
+    },
+    "角速度": {
+      "zh-CN": "角速度",
+      "en-US": "Angular velocity"
+    },
+    "欧拉角": {
+      "zh-CN": "欧拉角",
+      "en-US": "Euler angles"
+    },
+    "欧拉角 · °": {
+      "zh-CN": "欧拉角 · °",
+      "en-US": "Euler angles · °"
+    },
+    "加速度 · m/s²": {
+      "zh-CN": "加速度 · m/s²",
+      "en-US": "Acceleration · m/s²"
+    },
+    "角速度 · rad/s": {
+      "zh-CN": "角速度 · rad/s",
+      "en-US": "Angular velocity · rad/s"
+    },
+    "ToF 距离 (m)": {
+      "zh-CN": "ToF 距离 (m)",
+      "en-US": "ToF distance (m)"
+    },
+    "距离 (m)": {
+      "zh-CN": "距离 (m)",
+      "en-US": "Distance (m)"
+    },
+    "生成行走后显示 ToF 曲线": {
+      "zh-CN": "生成行走后显示 ToF 曲线",
+      "en-US": "Generate a walk to show the ToF curve"
+    },
+    "生成行走后显示 ToF 距离曲线。": {
+      "zh-CN": "生成行走后显示 ToF 距离曲线。",
+      "en-US": "Generate a walk to show the ToF distance curve."
+    },
+    "当前轨迹没有有效 ToF 回波": {
+      "zh-CN": "当前轨迹没有有效 ToF 回波",
+      "en-US": "The current trajectory has no valid ToF returns"
+    },
+    "生成行走后显示 IMU 轨迹。": {
+      "zh-CN": "生成行走后显示 IMU 轨迹。",
+      "en-US": "Generate a walk to show the IMU traces."
+    },
+    "生成行走后显示轨迹": {
+      "zh-CN": "生成行走后显示轨迹",
+      "en-US": "Generate a walk to show the traces"
+    },
+    "实线右腿 / 虚线左腿": {
+      "zh-CN": "实线右腿 / 虚线左腿",
+      "en-US": "Solid: right leg / dashed: left leg"
+    },
+    "等待传感器姿态": {
+      "zh-CN": "等待传感器姿态",
+      "en-US": "Waiting for sensor orientation"
+    },
+    "生成行走后显示 ToF 曲线。": {
+      "zh-CN": "生成行走后显示 ToF 曲线。",
+      "en-US": "Generate a walk to show the ToF curve."
+    },
+    "手动角度 · 目标坐标随动": {
+      "zh-CN": "手动角度 · 目标坐标随动",
+      "en-US": "Manual angles · target coordinates follow"
+    },
+    "目标坐标计算角度": {
+      "zh-CN": "目标坐标计算角度",
+      "en-US": "Angles calculated from target coordinates"
+    },
+    "当前视线未命中地形": {
+      "zh-CN": "当前视线未命中地形",
+      "en-US": "The current view ray misses the terrain"
+    },
+    "落点距人体中线：水平 ": {
+      "zh-CN": "落点距人体中线：水平 ",
+      "en-US": "Target distance from body midline: horizontal "
+    },
+    "前向 ": {
+      "zh-CN": "前向 ",
+      "en-US": "forward "
+    },
+    "横向 ": {
+      "zh-CN": "横向 ",
+      "en-US": "lateral "
+    },
+    "周期 ": {
+      "zh-CN": "周期 ",
+      "en-US": "Period "
+    },
+    "尺度待校准": {
+      "zh-CN": "尺度待校准",
+      "en-US": "Scale not calibrated"
+    },
+    "来源 ": {
+      "zh-CN": "来源 ",
+      "en-US": "Source "
+    },
+    "周期": {
+      "zh-CN": "周期",
+      "en-US": "Period"
+    },
+    "分辨率": {
+      "zh-CN": "分辨率",
+      "en-US": "Resolution"
+    },
+    "宽度": {
+      "zh-CN": "宽度",
+      "en-US": "Width"
+    },
+    "当前回放使用上次生成的参数": {
+      "zh-CN": "当前回放使用上次生成的参数",
+      "en-US": "This playback uses the parameters from the previous generation"
+    },
+    "待整段求解": {
+      "zh-CN": "待整段求解",
+      "en-US": "Pending full-course solve"
+    },
+    "配置已创建。": {
+      "zh-CN": "配置已创建。",
+      "en-US": "Configuration created."
+    },
+    "配置已新建。": {
+      "zh-CN": "配置已新建。",
+      "en-US": "Configuration added."
+    },
+    "配置已加载。": {
+      "zh-CN": "配置已加载。",
+      "en-US": "Configuration loaded."
+    },
+    "配置已重命名。": {
+      "zh-CN": "配置已重命名。",
+      "en-US": "Configuration renamed."
+    },
+    "配置已移入回收目录。": {
+      "zh-CN": "配置已移入回收目录。",
+      "en-US": "Configuration moved to the recycle folder."
+    },
+    "配置已同步": {
+      "zh-CN": "配置已同步",
+      "en-US": "Configuration synced"
+    },
+    "配置已写入回收目录。": {
+      "zh-CN": "配置已写入回收目录。",
+      "en-US": "Configuration moved to the recycle folder."
+    },
+    "正在写入配置": {
+      "zh-CN": "正在写入配置",
+      "en-US": "Writing configuration"
+    },
+    "已写入配置": {
+      "zh-CN": "已写入配置",
+      "en-US": "Configuration written"
+    },
+    "配置更新失败": {
+      "zh-CN": "配置更新失败",
+      "en-US": "Configuration update failed"
+    },
+    "配置读取失败": {
+      "zh-CN": "配置读取失败",
+      "en-US": "Configuration read failed"
+    },
+    "正在读取配置文件…": {
+      "zh-CN": "正在读取配置文件…",
+      "en-US": "Reading configuration file…"
+    },
+    "配置目录为空。": {
+      "zh-CN": "配置目录为空。",
+      "en-US": "The configuration folder is empty."
+    },
+    "正在渲染": {
+      "zh-CN": "正在渲染",
+      "en-US": "Rendering"
+    },
+    "正在生成": {
+      "zh-CN": "正在生成",
+      "en-US": "Generating"
+    },
+    "正在生成行走轨迹…": {
+      "zh-CN": "正在生成行走轨迹…",
+      "en-US": "Generating walking trajectory…"
+    },
+    "准备路线": {
+      "zh-CN": "准备路线",
+      "en-US": "Preparing course"
+    },
+    "准备路线与地形约束": {
+      "zh-CN": "准备路线与地形约束",
+      "en-US": "Preparing course and terrain constraints"
+    },
+    "生成完成": {
+      "zh-CN": "生成完成",
+      "en-US": "Generation complete"
+    },
+    "生成失败": {
+      "zh-CN": "生成失败",
+      "en-US": "Generation failed"
+    },
+    "准备路线 · 0% · 已用 0 秒 · 正在估算剩余时间": {
+      "zh-CN": "准备路线 · 0% · 已用 0 秒 · 正在估算剩余时间",
+      "en-US": "Preparing course · 0% · elapsed 0 s · estimating time remaining"
+    },
+    "正在估算剩余时间": {
+      "zh-CN": "正在估算剩余时间",
+      "en-US": "Estimating time remaining"
+    },
+    "预计剩余 ": {
+      "zh-CN": "预计剩余 ",
+      "en-US": "Estimated time left "
+    },
+    "已用 ": {
+      "zh-CN": "已用 ",
+      "en-US": "Elapsed "
+    },
+    "分 ": {
+      "zh-CN": "分 ",
+      "en-US": " min "
+    },
+    " 秒": {
+      "zh-CN": " 秒",
+      "en-US": " s"
+    },
+    "秒": {
+      "zh-CN": "秒",
+      "en-US": "s"
+    },
+    "请求失败（": {
+      "zh-CN": "请求失败（",
+      "en-US": "Request failed ("
+    },
+    "当前地形未匹配的已存路段参数 (": {
+      "zh-CN": "当前地形未匹配的已存路段参数 (",
+      "en-US": "Saved segment parameters that do not match this terrain ("
+    },
+    "本段请求步时 ": {
+      "zh-CN": "本段请求步时 ",
+      "en-US": "Requested step time for this segment "
+    },
+    " · 请求组合预测步速 ": {
+      "zh-CN": " · 请求组合预测步速 ",
+      "en-US": " · requested combined speed estimate "
+    },
+    " · 路线计划步长 ": {
+      "zh-CN": " · 路线计划步长 ",
+      "en-US": " · planned course step length "
+    },
+    " m · 抬脚高度、提跟角及初触角暂缓": {
+      "zh-CN": " m · 抬脚高度、提跟角及初触角暂缓",
+      "en-US": " m · swing height, heel rise, and initial contact angles deferred"
+    },
+    "将配置「": {
+      "zh-CN": "将配置「",
+      "en-US": "Move configuration “"
+    },
+    "」移入回收目录？": {
+      "zh-CN": "」移入回收目录？",
+      "en-US": "” to the recycle folder?"
+    },
+    "将「": {
+      "zh-CN": "将「",
+      "en-US": "Move “"
+    },
+    "」配置移入回收目录？": {
+      "zh-CN": "」配置移入回收目录？",
+      "en-US": "” to the recycle folder?"
+    },
+    "新建人体模型配置": {
+      "zh-CN": "新建人体模型配置",
+      "en-US": "New human model configuration"
+    },
+    "新建行走参数配置": {
+      "zh-CN": "新建行走参数配置",
+      "en-US": "New walking parameters configuration"
+    },
+    "新建传感器佩戴配置": {
+      "zh-CN": "新建传感器佩戴配置",
+      "en-US": "New sensor setup configuration"
+    },
+    "人体模型配置": {
+      "zh-CN": "人体模型配置",
+      "en-US": "Human model configuration"
+    },
+    "传感器轨迹": {
+      "zh-CN": "传感器轨迹",
+      "en-US": "Sensor traces"
+    },
+    " · 有效 ": {
+      "zh-CN": " · 有效 ",
+      "en-US": " · valid "
+    },
+    " 点 · ": {
+      "zh-CN": " 点 · ",
+      "en-US": " samples · "
+    },
+    "目标点按人体中线": {
+      "zh-CN": "目标点按人体中线",
+      "en-US": "Target point from body midline"
+    },
+    "仅有地形": {
+      "zh-CN": "仅有地形",
+      "en-US": "Terrain only"
+    },
+    "当前地形未匹配的已存路段参数": {
+      "zh-CN": "当前地形未匹配的已存路段参数",
+      "en-US": "Saved segment parameters that do not match this terrain"
+    },
+    "· 计划支撑 ": {
+      "zh-CN": "· 计划支撑 ",
+      "en-US": "· planned support "
+    },
+    "段直线路线": {
+      "zh-CN": "段直线路线",
+      "en-US": " straight course segments"
+    },
+    "MuJoCo 物理 step 是固定积分间隔：": {
+      "zh-CN": "MuJoCo 物理 step 是固定积分间隔：",
+      "en-US": "The MuJoCo physics step is the fixed integration interval: "
+    },
+    "；当前步态按行走采样率生成，预览按渲染频率更新，传感器按各自频率从轨迹时间轴采样。": {
+      "zh-CN": "；当前步态按行走采样率生成，预览按渲染频率更新，传感器按各自频率从轨迹时间轴采样。",
+      "en-US": "; walking motion uses its configured sampling rate, the preview updates at the render rate, and sensors sample the trajectory timeline at their own rates."
+    },
+    "行进区间 X ": {
+      "zh-CN": "行进区间 X ",
+      "en-US": "Travel interval X "
+    },
+    " · 路面高程 Z ": {
+      "zh-CN": " · 路面高程 Z ",
+      "en-US": " · surface elevation Z "
+    },
+    "未匹配": {
+      "zh-CN": "未匹配",
+      "en-US": "Unmatched"
+    },
+    "超出范围": {
+      "zh-CN": "超出范围",
+      "en-US": "Out of range"
+    },
+    "请从本机预览地址访问。": {
+      "zh-CN": "请从本机预览地址访问。",
+      "en-US": "Open the local preview address on this machine."
+    },
+    "请求正文的长度须在 1 至 65536 字节之间。": {
+      "zh-CN": "请求正文的长度须在 1 至 65536 字节之间。",
+      "en-US": "The request body must be between 1 and 65536 bytes."
+    },
+    "请求须使用 application/json。": {
+      "zh-CN": "请求须使用 application/json。",
+      "en-US": "The request must use application/json."
+    },
+    "此材质使用程序预览或纯色。": {
+      "zh-CN": "此材质使用程序预览或纯色。",
+      "en-US": "This material uses a procedural preview or a solid color."
+    },
+    "请先加载地形配置。": {
+      "zh-CN": "请先加载地形配置。",
+      "en-US": "Load a terrain configuration first."
+    },
+    "地址不存在。": {
+      "zh-CN": "地址不存在。",
+      "en-US": "The requested address does not exist."
+    },
+    "工作台已更新，请重新读取页面。": {
+      "zh-CN": "工作台已更新，请重新读取页面。",
+      "en-US": "The workbench has changed. Reload the page."
+    },
+    "请先添加一个地形段。": {
+      "zh-CN": "请先添加一个地形段。",
+      "en-US": "Add a terrain segment first."
+    },
+    "超出范围。": {
+      "zh-CN": "超出范围。",
+      "en-US": "is out of range."
+    },
+    "相机参数 ": {
+      "zh-CN": "相机参数 ",
+      "en-US": "Camera parameter "
+    },
+    " 不合法。": {
+      "zh-CN": " 不合法。",
+      "en-US": " is invalid."
+    },
+    "无法识别的地形类型。": {
+      "zh-CN": "无法识别的地形类型。",
+      "en-US": "Unrecognized terrain type."
+    },
+    "坡度": {
+      "zh-CN": "坡度",
+      "en-US": "Slope"
+    },
+    "阶高": {
+      "zh-CN": "阶高",
+      "en-US": "Riser height"
+    },
+    "踏步进深": {
+      "zh-CN": "踏步进深",
+      "en-US": "Tread depth"
+    },
+    "净宽": {
+      "zh-CN": "净宽",
+      "en-US": "Clear width"
+    },
+    "平地": {
+      "zh-CN": "平地",
+      "en-US": "Flat ground"
+    },
+    "上坡": {
+      "zh-CN": "上坡",
+      "en-US": "Uphill slope"
+    },
+    "下坡": {
+      "zh-CN": "下坡",
+      "en-US": "Downhill slope"
+    },
+    "上楼梯": {
+      "zh-CN": "上楼梯",
+      "en-US": "Ascending stairs"
+    },
+    "下楼梯": {
+      "zh-CN": "下楼梯",
+      "en-US": "Descending stairs"
+    },
+    "与路线起点间距": {
+      "zh-CN": "与路线起点间距",
+      "en-US": "Distance from course origin"
+    },
+    "与前段间距": {
+      "zh-CN": "与前段间距",
+      "en-US": "Gap from previous segment"
+    },
+    "起点 X": {
+      "zh-CN": "起点 X",
+      "en-US": "Origin X"
+    },
+    "起点 Y": {
+      "zh-CN": "起点 Y",
+      "en-US": "Origin Y"
+    },
+    "起点 Z": {
+      "zh-CN": "起点 Z",
+      "en-US": "Origin Z"
+    },
+    "长度": {
+      "zh-CN": "长度",
+      "en-US": "Length"
+    },
+    "横向净宽": {
+      "zh-CN": "横向净宽",
+      "en-US": "Clear lateral width"
+    },
+    "地块厚度": {
+      "zh-CN": "地块厚度",
+      "en-US": "Ground thickness"
+    },
+    "单级高度": {
+      "zh-CN": "单级高度",
+      "en-US": "Riser height"
+    },
+    "楼梯级数": {
+      "zh-CN": "楼梯级数",
+      "en-US": "Number of steps"
+    },
+    "两端平台长度": {
+      "zh-CN": "两端平台长度",
+      "en-US": "Landing length at both ends"
+    },
+    "自然": {
+      "zh-CN": "自然",
+      "en-US": "Natural"
+    },
+    "石制": {
+      "zh-CN": "石制",
+      "en-US": "Stone"
+    },
+    "砖制": {
+      "zh-CN": "砖制",
+      "en-US": "Brick"
+    },
+    "毛毯": {
+      "zh-CN": "毛毯",
+      "en-US": "Carpet"
+    },
+    "浇筑": {
+      "zh-CN": "浇筑",
+      "en-US": "Cast concrete"
+    },
+    "铺装": {
+      "zh-CN": "铺装",
+      "en-US": "Paving"
+    },
+    "纯色": {
+      "zh-CN": "纯色",
+      "en-US": "Solid color"
+    },
+    "棋盘格": {
+      "zh-CN": "棋盘格",
+      "en-US": "Checkerboard"
+    },
+    "草地": {
+      "zh-CN": "草地",
+      "en-US": "Grass"
+    },
+    "水泥地": {
+      "zh-CN": "水泥地",
+      "en-US": "Concrete"
+    },
+    "花纹大理石砖": {
+      "zh-CN": "花纹大理石砖",
+      "en-US": "Patterned marble tile"
+    },
+    "地毯": {
+      "zh-CN": "地毯",
+      "en-US": "Carpet"
+    },
+    "沥青路面 01": {
+      "zh-CN": "沥青路面 01",
+      "en-US": "Asphalt pavement 01"
+    },
+    "旧沥青路面": {
+      "zh-CN": "旧沥青路面",
+      "en-US": "Worn asphalt"
+    },
+    "粗粒沥青": {
+      "zh-CN": "粗粒沥青",
+      "en-US": "Coarse asphalt"
+    },
+    "破损道路": {
+      "zh-CN": "破损道路",
+      "en-US": "Damaged road"
+    },
+    "混凝土铺装": {
+      "zh-CN": "混凝土铺装",
+      "en-US": "Concrete paving"
+    },
+    "混凝土方砖": {
+      "zh-CN": "混凝土方砖",
+      "en-US": "Concrete pavers"
+    },
+    "骨料混凝土": {
+      "zh-CN": "骨料混凝土",
+      "en-US": "Aggregate concrete"
+    },
+    "碎石地面": {
+      "zh-CN": "碎石地面",
+      "en-US": "Gravel floor"
+    },
+    "砾石地表": {
+      "zh-CN": "砾石地表",
+      "en-US": "Gravel ground"
+    },
+    "卵石铺路": {
+      "zh-CN": "卵石铺路",
+      "en-US": "Cobblestone path"
+    },
+    "石板小径": {
+      "zh-CN": "石板小径",
+      "en-US": "Stone path"
+    },
+    "泥土地面": {
+      "zh-CN": "泥土地面",
+      "en-US": "Dirt floor"
+    },
+    "自然裸土": {
+      "zh-CN": "自然裸土",
+      "en-US": "Natural bare soil"
+    },
+    "森林地表": {
+      "zh-CN": "森林地表",
+      "en-US": "Forest ground"
+    },
+    "干裂泥地": {
+      "zh-CN": "干裂泥地",
+      "en-US": "Cracked dry mud"
+    },
+    "岩石地形": {
+      "zh-CN": "岩石地形",
+      "en-US": "Rocky terrain"
+    },
+    "草地小径": {
+      "zh-CN": "草地小径",
+      "en-US": "Grass path"
+    },
+    "干河床卵石": {
+      "zh-CN": "干河床卵石",
+      "en-US": "Dry riverbed pebbles"
+    },
+    "髋中心间距": {
+      "zh-CN": "髋中心间距",
+      "en-US": "Hip center spacing"
+    },
+    "大腿长度": {
+      "zh-CN": "大腿长度",
+      "en-US": "Thigh length"
+    },
+    "小腿长度": {
+      "zh-CN": "小腿长度",
+      "en-US": "Shank length"
+    },
+    "足长": {
+      "zh-CN": "足长",
+      "en-US": "Foot length"
+    },
+    "足宽": {
+      "zh-CN": "足宽",
+      "en-US": "Foot width"
+    },
+    "踝到足底": {
+      "zh-CN": "踝到足底",
+      "en-US": "Ankle to sole"
+    },
+    "踝到脚跟": {
+      "zh-CN": "踝到脚跟",
+      "en-US": "Ankle to heel"
+    },
+    "髋外旋": {
+      "zh-CN": "髋外旋",
+      "en-US": "Hip external rotation"
+    },
+    "髋外展": {
+      "zh-CN": "髋外展",
+      "en-US": "Hip abduction"
+    },
+    "髋屈曲": {
+      "zh-CN": "髋屈曲",
+      "en-US": "Hip flexion"
+    },
+    "膝屈曲": {
+      "zh-CN": "膝屈曲",
+      "en-US": "Knee flexion"
+    },
+    "踝背屈": {
+      "zh-CN": "踝背屈",
+      "en-US": "Ankle dorsiflexion"
+    },
+    "足内翻": {
+      "zh-CN": "足内翻",
+      "en-US": "Foot inversion"
+    },
+    "左脚跟": {
+      "zh-CN": "左脚跟",
+      "en-US": "Left heel"
+    },
+    "右脚跟": {
+      "zh-CN": "右脚跟",
+      "en-US": "Right heel"
+    },
+    "左前掌": {
+      "zh-CN": "左前掌",
+      "en-US": "Left forefoot"
+    },
+    "右前掌": {
+      "zh-CN": "右前掌",
+      "en-US": "Right forefoot"
+    },
+    "骶部参考点": {
+      "zh-CN": "骶部参考点",
+      "en-US": "Sacral reference point"
+    },
+    "上身 C7 参考点": {
+      "zh-CN": "上身 C7 参考点",
+      "en-US": "Upper-body C7 reference point"
+    },
+    "上身俯仰": {
+      "zh-CN": "上身俯仰",
+      "en-US": "Upper-body pitch"
+    },
+    "上身侧倾": {
+      "zh-CN": "上身侧倾",
+      "en-US": "Upper-body roll"
+    },
+    "上身旋转": {
+      "zh-CN": "上身旋转",
+      "en-US": "Upper-body yaw"
+    },
+    "步速": {
+      "zh-CN": "步速",
+      "en-US": "Walking speed"
+    },
+    "步频": {
+      "zh-CN": "步频",
+      "en-US": "Cadence"
+    },
+    "步/分钟": {
+      "zh-CN": "步/分钟",
+      "en-US": "steps/min"
+    },
+    "足心步宽": {
+      "zh-CN": "足心步宽",
+      "en-US": "Sole center spacing"
+    },
+    "轨迹采样率": {
+      "zh-CN": "轨迹采样率",
+      "en-US": "Trajectory sample rate"
+    },
+    "平地／坡道抬脚高度": {
+      "zh-CN": "平地／坡道抬脚高度",
+      "en-US": "Flat/slope swing clearance"
+    },
+    "足尖外展角": {
+      "zh-CN": "足尖外展角",
+      "en-US": "Toe-out angle"
+    },
+    "离地提跟角": {
+      "zh-CN": "离地提跟角",
+      "en-US": "Heel-lift angle"
+    },
+    "规划步数": {
+      "zh-CN": "规划步数",
+      "en-US": "Planned steps"
+    },
+    "骨盆前进距离": {
+      "zh-CN": "骨盆前进距离",
+      "en-US": "Pelvis travel distance"
+    },
+    "最大触地误差": {
+      "zh-CN": "最大触地误差",
+      "en-US": "Maximum contact error"
+    },
+    "最大接触锚点误差": {
+      "zh-CN": "最大接触锚点误差",
+      "en-US": "Maximum contact anchor error"
+    },
+    "最低摆动净空": {
+      "zh-CN": "最低摆动净空",
+      "en-US": "Minimum swing clearance"
+    },
+    "最大足底穿透": {
+      "zh-CN": "最大足底穿透",
+      "en-US": "Maximum sole penetration"
+    },
+    "最大腿段穿透": {
+      "zh-CN": "最大腿段穿透",
+      "en-US": "Maximum leg segment penetration"
+    },
+    "关节触限帧": {
+      "zh-CN": "关节触限帧",
+      "en-US": "Frames at joint limits"
+    },
+    "慢走": {
+      "zh-CN": "慢走",
+      "en-US": "Slow"
+    },
+    "自然走": {
+      "zh-CN": "自然走",
+      "en-US": "Natural"
+    },
+    "快走": {
+      "zh-CN": "快走",
+      "en-US": "Brisk"
+    },
+    "轻内八": {
+      "zh-CN": "轻内八",
+      "en-US": "Slight toe-in"
+    },
+    "中性": {
+      "zh-CN": "中性",
+      "en-US": "Neutral"
+    },
+    "轻外八": {
+      "zh-CN": "轻外八",
+      "en-US": "Slight toe-out"
+    },
+    "低抬脚": {
+      "zh-CN": "低抬脚",
+      "en-US": "Low clearance"
+    },
+    "自然踝部": {
+      "zh-CN": "自然踝部",
+      "en-US": "Natural ankle"
+    },
+    "明显提跟": {
+      "zh-CN": "明显提跟",
+      "en-US": "Higher heel lift"
+    },
+    "全脚掌支撑": {
+      "zh-CN": "全脚掌支撑",
+      "en-US": "Flat-foot support"
+    },
+    "脚跟与前掌滚动": {
+      "zh-CN": "脚跟与前掌滚动",
+      "en-US": "Heel-to-toe roll"
+    },
+    "左": {
+      "zh-CN": "左",
+      "en-US": "Left"
+    },
+    "右": {
+      "zh-CN": "右",
+      "en-US": "Right"
+    },
+    "左足": {
+      "zh-CN": "左足",
+      "en-US": "Left foot"
+    },
+    "右足": {
+      "zh-CN": "右足",
+      "en-US": "Right foot"
+    },
+    "双足": {
+      "zh-CN": "双足",
+      "en-US": "Both feet"
+    },
+    "左足底": {
+      "zh-CN": "左足底",
+      "en-US": "Left sole"
+    },
+    "右足底": {
+      "zh-CN": "右足底",
+      "en-US": "Right sole"
+    },
+    "足底": {
+      "zh-CN": "足底",
+      "en-US": "Sole"
+    },
+    "足跟": {
+      "zh-CN": "足跟",
+      "en-US": "Heel"
+    },
+    "前掌": {
+      "zh-CN": "前掌",
+      "en-US": "Forefoot"
+    },
+    "踏步边缘": {
+      "zh-CN": "踏步边缘",
+      "en-US": "Tread edge"
+    },
+    "下一踏边对应的鞋底点": {
+      "zh-CN": "下一踏边对应的鞋底点",
+      "en-US": "Sole point aligned with the next tread edge"
+    },
+    "支撑": {
+      "zh-CN": "支撑",
+      "en-US": "Support"
+    },
+    "摆动": {
+      "zh-CN": "摆动",
+      "en-US": "Swing"
+    },
+    "计划": {
+      "zh-CN": "计划",
+      "en-US": "Planned"
+    },
+    "域内": {
+      "zh-CN": "域内",
+      "en-US": "Inside support area"
+    },
+    "域外": {
+      "zh-CN": "域外",
+      "en-US": "Outside support area"
+    },
+    "边界上": {
+      "zh-CN": "边界上",
+      "en-US": "On boundary"
+    },
+    "无几何支撑": {
+      "zh-CN": "无几何支撑",
+      "en-US": "No geometric support"
+    },
+    "前越宽限": {
+      "zh-CN": "前越宽限",
+      "en-US": "Forward overhang allowance"
+    },
+    "下楼质心检查未通过": {
+      "zh-CN": "下楼质心检查未通过",
+      "en-US": "Descent CoM check failed"
+    },
+    "超出后缘": {
+      "zh-CN": "超出后缘",
+      "en-US": "Beyond rear edge"
+    },
+    "超出侧缘": {
+      "zh-CN": "超出侧缘",
+      "en-US": "Beyond side edge"
+    },
+    "前越超过本帧限值": {
+      "zh-CN": "前越超过本帧限值",
+      "en-US": "Forward overhang exceeds this frame's limit"
+    },
+    "超出前缘，缺少完整单支撑时段": {
+      "zh-CN": "超出前缘，缺少完整单支撑时段",
+      "en-US": "Beyond front edge without a complete single-support phase"
+    },
+    "双足支撑时超出前缘": {
+      "zh-CN": "双足支撑时超出前缘",
+      "en-US": "Beyond front edge during double support"
+    },
+    "下楼质心检查": {
+      "zh-CN": "下楼质心检查",
+      "en-US": "Descent CoM check"
+    },
+    "帧超限": {
+      "zh-CN": "帧超限",
+      "en-US": "frames over limit"
+    },
+    "帧通过": {
+      "zh-CN": "帧通过",
+      "en-US": "frames passed"
+    },
+    "分阶段全身轨迹预检通过": {
+      "zh-CN": "分阶段全身轨迹预检通过",
+      "en-US": "Staged whole-body trajectory preflight passed"
+    },
+    "脚步预检通过": {
+      "zh-CN": "脚步预检通过",
+      "en-US": "Footstep preflight passed"
+    },
+    "站姿有水平支撑面": {
+      "zh-CN": "站姿有水平支撑面",
+      "en-US": "Standing pose has horizontal support"
+    },
+    "站姿预览 · 足底下方缺少完整水平支撑面": {
+      "zh-CN": "站姿预览 · 足底下方缺少完整水平支撑面",
+      "en-US": "Standing preview · full horizontal support is missing beneath the soles"
+    },
+    "计划时刻原生触地": {
+      "zh-CN": "计划时刻原生触地",
+      "en-US": "Native contacts at planned times"
+    },
+    "计划触地": {
+      "zh-CN": "计划触地",
+      "en-US": "Planned contacts"
+    },
+    "速率超限区间": {
+      "zh-CN": "速率超限区间",
+      "en-US": "Intervals exceeding rate limits"
+    },
+    "质心落在双足跟后方": {
+      "zh-CN": "质心落在双足跟后方",
+      "en-US": "CoM behind both heels"
+    },
+    "承重足缺少接触": {
+      "zh-CN": "承重足缺少接触",
+      "en-US": "Loaded foot has no contact"
+    },
+    "足部接触与碰撞超差帧": {
+      "zh-CN": "足部接触与碰撞超差帧",
+      "en-US": "Frames exceeding foot contact or collision tolerance"
+    },
+    "足端、关节限位或触地异常帧": {
+      "zh-CN": "足端、关节限位或触地异常帧",
+      "en-US": "Frames with foot, joint-limit, or contact anomalies"
+    },
+    "躯干矢状俯仰超出实测相位范围": {
+      "zh-CN": "躯干矢状俯仰超出实测相位范围",
+      "en-US": "Trunk sagittal pitch outside the measured phase range"
+    },
+    "躯干矢状俯仰最大角速率": {
+      "zh-CN": "躯干矢状俯仰最大角速率",
+      "en-US": "Maximum trunk sagittal angular rate"
+    },
+    "可评三轴完整右跨步": {
+      "zh-CN": "可评三轴完整右跨步",
+      "en-US": "Scorable complete right strides across three axes"
+    },
+    "超出实测人际范围的轴×跨步": {
+      "zh-CN": "超出实测人际范围的轴×跨步",
+      "en-US": "Axis-by-stride values outside the measured inter-person range"
+    },
+    "双鞋最大互穿": {
+      "zh-CN": "双鞋最大互穿",
+      "en-US": "Maximum interpenetration between shoes"
+    },
+    "帧间整足最大穿透": {
+      "zh-CN": "帧间整足最大穿透",
+      "en-US": "Maximum whole-foot penetration between frames"
+    },
+    "物理积分": {
+      "zh-CN": "物理积分",
+      "en-US": "Physics integration steps"
+    },
+    "实际骨盆前移": {
+      "zh-CN": "实际骨盆前移",
+      "en-US": "Measured pelvis travel"
+    },
+    "原生关节最大越界": {
+      "zh-CN": "原生关节最大越界",
+      "en-US": "Maximum native joint-limit exceedance"
+    },
+    "全路线质心后越": {
+      "zh-CN": "全路线质心后越",
+      "en-US": "CoM beyond rear edge on full course"
+    },
+    "请求步长": {
+      "zh-CN": "请求步长",
+      "en-US": "requested step length"
+    },
+    "生效计划步长": {
+      "zh-CN": "生效计划步长",
+      "en-US": "planned step length"
+    },
+    "请求步频": {
+      "zh-CN": "请求步频",
+      "en-US": "requested cadence"
+    },
+    "生效计划步频": {
+      "zh-CN": "生效计划步频",
+      "en-US": "planned cadence"
+    },
+    "实测中位步长": {
+      "zh-CN": "实测中位步长",
+      "en-US": "measured median step length"
+    },
+    "实测中位步频": {
+      "zh-CN": "实测中位步频",
+      "en-US": "measured median cadence"
+    },
+    "匹配计划触地": {
+      "zh-CN": "匹配计划触地",
+      "en-US": "matched planned contacts"
+    },
+    "漏记计划步": {
+      "zh-CN": "漏记计划步",
+      "en-US": "missed planned steps"
+    },
+    "额外持续接触": {
+      "zh-CN": "额外持续接触",
+      "en-US": "extra sustained contacts"
+    },
+    "离地不足 50 ms 再接触": {
+      "zh-CN": "离地不足 50 ms 再接触",
+      "en-US": "recontacts within 50 ms of liftoff"
+    },
+    "接触后不足 50 ms": {
+      "zh-CN": "接触后不足 50 ms",
+      "en-US": "less than 50 ms after contact"
+    },
+    "终点截尾接触": {
+      "zh-CN": "终点截尾接触",
+      "en-US": "contacts truncated at course end"
+    },
+    "2 ms 非足体最小净空": {
+      "zh-CN": "2 ms 非足体最小净空",
+      "en-US": "2 ms minimum non-foot clearance"
+    },
+    "2 ms 鞋底最大穿入": {
+      "zh-CN": "2 ms 鞋底最大穿入",
+      "en-US": "2 ms maximum sole penetration"
+    },
+    "支撑锚最大误差": {
+      "zh-CN": "支撑锚最大误差",
+      "en-US": "maximum support-anchor error"
+    },
+    "后跟触地误差峰值": {
+      "zh-CN": "后跟触地误差峰值",
+      "en-US": "peak heel-contact error"
+    },
+    "下肢限位与速率门": {
+      "zh-CN": "下肢限位与速率门",
+      "en-US": "lower-limb limit and rate gates"
+    },
+    "CoM 软参考向量 P90": {
+      "zh-CN": "CoM 软参考向量 P90",
+      "en-US": "CoM soft-reference vector P90"
+    },
+    "地形路线": {
+      "zh-CN": "地形路线",
+      "en-US": "Terrain course"
+    },
+    "质心与足底支撑域俯视图": {
+      "zh-CN": "质心与足底支撑域俯视图",
+      "en-US": "Top view of CoM and sole support area"
+    },
+    "内外八": {
+      "zh-CN": "内外八",
+      "en-US": "Toe angle"
+    },
+    "目标 ": {
+      "zh-CN": "目标 ",
+      "en-US": "Target "
+    },
+    "双侧足尖各向内 3°": {
+      "zh-CN": "双侧足尖各向内 3°",
+      "en-US": "Both toes turned inward by 3°"
+    },
+    "双侧足尖沿前进方向": {
+      "zh-CN": "双侧足尖沿前进方向",
+      "en-US": "Both toes point forward"
+    },
+    "双侧足尖各向外 3°": {
+      "zh-CN": "双侧足尖各向外 3°",
+      "en-US": "Both toes turned outward by 3°"
+    },
+    "抬脚 ": {
+      "zh-CN": "抬脚 ",
+      "en-US": "Swing clearance "
+    },
+    "，提跟 ": {
+      "zh-CN": "，提跟 ",
+      "en-US": ", heel lift "
+    },
+    "，触地 ": {
+      "zh-CN": "，触地 ",
+      "en-US": ", contact angle "
+    },
+    "站姿预览": {
+      "zh-CN": "站姿预览",
+      "en-US": "Standing preview"
+    },
+    "步骤": {
+      "zh-CN": "步骤",
+      "en-US": "Steps"
+    },
+    "无支撑": {
+      "zh-CN": "无支撑",
+      "en-US": "No support"
+    },
+    "事件": {
+      "zh-CN": "事件",
+      "en-US": "Event"
+    },
+    "第 ": {
+      "zh-CN": "第 ",
+      "en-US": "Segment "
+    },
+    " 段 ": {
+      "zh-CN": " 段 ",
+      "en-US": " "
+    },
+    " 个规划步 / ": {
+      "zh-CN": " 个规划步 / ",
+      "en-US": " planned steps / "
+    },
+    " 个完整请求步 · ": {
+      "zh-CN": " 个完整请求步 · ",
+      "en-US": " complete requested steps · "
+    },
+    "请求步长 ": {
+      "zh-CN": "请求步长 ",
+      "en-US": "Requested step length "
+    },
+    "步频 ": {
+      "zh-CN": "步频 ",
+      "en-US": "Cadence "
+    },
+    " 步/分 · ": {
+      "zh-CN": " 步/分 · ",
+      "en-US": " steps/min · "
+    },
+    "按人体、路线地形与偏好参数生成；真人数据用于离线拟合和评价": {
+      "zh-CN": "按人体、路线地形与偏好参数生成；真人数据用于离线拟合和评价",
+      "en-US": "Generated from body, course terrain, and preference parameters; human data is used for offline fitting and evaluation"
+    },
+    "个踏面": {
+      "zh-CN": "个踏面",
+      "en-US": "tread surfaces"
+    },
+    " · ": {
+      "zh-CN": " · ",
+      "en-US": " · "
+    },
+    "请选择一个配置文件。": {
+      "zh-CN": "请选择一个配置文件。",
+      "en-US": "Select a configuration file."
+    },
+    "请输入有效数字。": {
+      "zh-CN": "请输入有效数字。",
+      "en-US": "Enter a valid number."
+    },
+    "请输入有效数值。": {
+      "zh-CN": "请输入有效数值。",
+      "en-US": "Enter a valid value."
+    },
+    "请输入有限数值。": {
+      "zh-CN": "请输入有限数值。",
+      "en-US": "Enter a finite value."
+    },
+    "请选择材质。": {
+      "zh-CN": "请选择材质。",
+      "en-US": "Select a material."
+    },
+    "请选择有效的地形类型。": {
+      "zh-CN": "请选择有效的地形类型。",
+      "en-US": "Select a valid terrain type."
+    },
+    "请先加载配置文件。": {
+      "zh-CN": "请先加载配置文件。",
+      "en-US": "Load a configuration file first."
+    },
+    "请先新增地形段。": {
+      "zh-CN": "请先新增地形段。",
+      "en-US": "Add a terrain segment first."
+    },
+    "当前地形段无此参数。": {
+      "zh-CN": "当前地形段无此参数。",
+      "en-US": "This parameter is not available for the current terrain segment."
+    },
+    "未知的地形编辑操作。": {
+      "zh-CN": "未知的地形编辑操作。",
+      "en-US": "Unknown terrain editing operation."
+    },
+    "请在工作台加载项目配置目录中的 JSON 文件后删除。": {
+      "zh-CN": "请在工作台加载项目配置目录中的 JSON 文件后删除。",
+      "en-US": "Load a JSON file from the project configuration folder in the workbench before deleting it."
+    },
+    "工作台已在其他页面更新，请刷新页面。": {
+      "zh-CN": "工作台已在其他页面更新，请刷新页面。",
+      "en-US": "The workbench was updated in another page. Refresh this page."
+    },
+    "配置文件已移出配置目录，请重新加载。": {
+      "zh-CN": "配置文件已移出配置目录，请重新加载。",
+      "en-US": "The configuration file was moved out of the configuration folder. Reload it."
+    },
+    "配置文件已发生改动，请从文件重载后再保存。": {
+      "zh-CN": "配置文件已发生改动，请从文件重载后再保存。",
+      "en-US": "The configuration file has changed. Reload it before saving."
+    },
+    "请选择有效的视角方向。": {
+      "zh-CN": "请选择有效的视角方向。",
+      "en-US": "Select a valid camera direction."
+    },
+    "无效的视角方向键。": {
+      "zh-CN": "无效的视角方向键。",
+      "en-US": "Invalid camera direction key."
+    },
+    "无效的相机操作。": {
+      "zh-CN": "无效的相机操作。",
+      "en-US": "Invalid camera operation."
+    },
+    "灯光类型无效。": {
+      "zh-CN": "灯光类型无效。",
+      "en-US": "Invalid lighting type."
+    },
+    "灯光字段无效。": {
+      "zh-CN": "灯光字段无效。",
+      "en-US": "Invalid lighting field."
+    },
+    "传感器 ID 无效。": {
+      "zh-CN": "传感器 ID 无效。",
+      "en-US": "Invalid sensor ID."
+    },
+    "传感器字段无效。": {
+      "zh-CN": "传感器字段无效。",
+      "en-US": "Invalid sensor field."
+    },
+    "工作台配置已更新，请重新读取后再操作。": {
+      "zh-CN": "工作台配置已更新，请重新读取后再操作。",
+      "en-US": "The workbench configuration has changed. Reload it before continuing."
+    },
+    "配置文件已更新，请重载后再编辑。": {
+      "zh-CN": "配置文件已更新，请重载后再编辑。",
+      "en-US": "The configuration file has changed. Reload it before editing."
+    },
+    "请选择行走参数的作用范围。": {
+      "zh-CN": "请选择行走参数的作用范围。",
+      "en-US": "Select the scope for walking parameters."
+    },
+    "分段行走参数无效。": {
+      "zh-CN": "分段行走参数无效。",
+      "en-US": "Invalid segment walking parameters."
+    },
+    "行走参数无效。": {
+      "zh-CN": "行走参数无效。",
+      "en-US": "Invalid walking parameters."
+    },
+    "运动方式无效。": {
+      "zh-CN": "运动方式无效。",
+      "en-US": "Invalid walking method."
+    },
+    "请输入配置名称。": {
+      "zh-CN": "请输入配置名称。",
+      "en-US": "Enter a configuration name."
+    },
+    "人体尺寸字段无效。": {
+      "zh-CN": "人体尺寸字段无效。",
+      "en-US": "Invalid body dimension field."
+    },
+    "人体配置文件未找到。": {
+      "zh-CN": "人体配置文件未找到。",
+      "en-US": "Human configuration file not found."
+    },
+    "人体关节字段无效。": {
+      "zh-CN": "人体关节字段无效。",
+      "en-US": "Invalid human joint field."
+    },
+    "传感器采样率须为整数。": {
+      "zh-CN": "传感器采样率须为整数。",
+      "en-US": "Sensor sampling rate must be an integer."
+    },
+    "渲染频率须为": {
+      "zh-CN": "渲染频率须为",
+      "en-US": "Render rate must be "
+    },
+    "须为有限数值。": {
+      "zh-CN": "须为有限数值。",
+      "en-US": "must be a finite value."
+    },
+    "轴序号无效。": {
+      "zh-CN": "轴序号无效。",
+      "en-US": "Invalid axis index."
+    },
+    "RGB 分辨率轴序号须为 0 或 1。": {
+      "zh-CN": "RGB 分辨率轴序号须为 0 或 1。",
+      "en-US": "The RGB resolution axis index must be 0 or 1."
+    },
+    "IMU 显示通道设置无效。": {
+      "zh-CN": "IMU 显示通道设置无效。",
+      "en-US": "Invalid IMU display channel selection."
+    },
+    "设置至少选择一个显示通道。": {
+      "zh-CN": "设置至少选择一个显示通道。",
+      "en-US": "Select at least one display channel."
+    },
+    "分段请求与路线足印预检": {
+      "zh-CN": "分段请求与路线足印预检",
+      "en-US": "Segment requests and course footfall preflight"
+    },
+    "未加载配置": {
+      "zh-CN": "未加载配置",
+      "en-US": "No configuration loaded"
+    },
+    "站立帧": {
+      "zh-CN": "站立帧",
+      "en-US": "Standing frame"
+    },
+    "自定义": {
+      "zh-CN": "自定义",
+      "en-US": "Custom"
+    },
+    "轨迹由当前行走配置计算。": {
+      "zh-CN": "轨迹由当前行走配置计算。",
+      "en-US": "The trajectory was calculated from the current walking settings."
+    },
+    "地形": {
+      "zh-CN": "地形",
+      "en-US": "Terrain"
+    },
+    "材质": {
+      "zh-CN": "材质",
+      "en-US": "Materials"
+    },
+    "浮动": {
+      "zh-CN": "浮动",
+      "en-US": "Float"
+    },
+    "固定": {
+      "zh-CN": "固定",
+      "en-US": "Dock"
+    },
+    "传感器": {
+      "zh-CN": "传感器",
+      "en-US": "Sensors"
+    },
+    "环境地面": {
+      "zh-CN": "环境地面",
+      "en-US": "Environment ground"
+    },
+    "启用环境地面": {
+      "zh-CN": "启用环境地面",
+      "en-US": "Enable environment ground"
+    },
+    "底面间距 (m)": {
+      "zh-CN": "底面间距 (m)",
+      "en-US": "Clearance (m)"
+    },
+    "地面材质": {
+      "zh-CN": "地面材质",
+      "en-US": "Ground material"
+    },
+    "腰部 · RGB": {
+      "zh-CN": "腰部 · RGB",
+      "en-US": "Waist · RGB"
+    },
+    "腰部 · 深度": {
+      "zh-CN": "腰部 · 深度",
+      "en-US": "Waist · Depth"
+    },
+    "右膝 · RGB": {
+      "zh-CN": "右膝 · RGB",
+      "en-US": "Knee · RGB"
+    },
+    "右膝 · 深度": {
+      "zh-CN": "右膝 · 深度",
+      "en-US": "Knee · Depth"
+    },
+    "ToF 距离": {
+      "zh-CN": "ToF 距离",
+      "en-US": "ToF range"
+    },
+    "大腿": {
+      "zh-CN": "大腿",
+      "en-US": "Thigh"
+    },
+    "小腿": {
+      "zh-CN": "小腿",
+      "en-US": "Shank"
+    },
+    "足部": {
+      "zh-CN": "足部",
+      "en-US": "Foot"
+    },
+    "载入 NPZ…": {
+      "zh-CN": "载入 NPZ…",
+      "en-US": "Load NPZ…"
+    },
+    "加载人体模型后显示观测。": {
+      "zh-CN": "加载人体模型后显示观测。",
+      "en-US": "Load a human model to see observations."
+    },
+    "LG · 平地": {
+      "zh-CN": "LG · 平地",
+      "en-US": "LG · Level"
+    },
+    "RA · 上坡": {
+      "zh-CN": "RA · 上坡",
+      "en-US": "RA · Ramp up"
+    },
+    "RD · 下坡": {
+      "zh-CN": "RD · 下坡",
+      "en-US": "RD · Ramp down"
+    },
+    "SA · 上楼梯": {
+      "zh-CN": "SA · 上楼梯",
+      "en-US": "SA · Stairs up"
+    },
+    "SD · 下楼梯": {
+      "zh-CN": "SD · 下楼梯",
+      "en-US": "SD · Stairs down"
+    },
+    "ToF 显示": {
+      "zh-CN": "ToF 显示",
+      "en-US": "ToF display"
+    },
+    "膝部": {
+      "zh-CN": "膝部",
+      "en-US": "Knee"
+    },
+    "腰＋膝": {
+      "zh-CN": "腰＋膝",
+      "en-US": "Both"
+    },
+    "全局步态参数": {
+      "zh-CN": "全局步态参数",
+      "en-US": "Global walking parameters"
+    },
+    "站姿、限位与惯性参数": {
+      "zh-CN": "站姿、限位与惯性参数",
+      "en-US": "Standing pose, limits and inertia"
+    },
+    "瞄准方式": {
+      "zh-CN": "瞄准方式",
+      "en-US": "Aim mode"
+    },
+    "按目标距离": {
+      "zh-CN": "按目标距离",
+      "en-US": "Target distance"
+    },
+    "安装角度": {
+      "zh-CN": "安装角度",
+      "en-US": "Mount angle"
+    },
+    "路段 ID": {
+      "zh-CN": "路段 ID",
+      "en-US": "Segment ID"
+    },
+    "该方法按路线规划步数，姿态求解采用 80 Hz。": {
+      "zh-CN": "该方法按路线规划步数，姿态求解采用 80 Hz。",
+      "en-US": "This method plans steps along the route and solves poses at 80 Hz."
+    },
+    "骨盆 ASIS 参考点": {
+      "zh-CN": "骨盆 ASIS 参考点",
+      "en-US": "Pelvis ASIS reference"
+    },
+    "关节限位": {
+      "zh-CN": "关节限位",
+      "en-US": "Joint limits"
+    },
+    "初始站姿": {
+      "zh-CN": "初始站姿",
+      "en-US": "Initial standing pose"
+    },
+    "C7 参考点": {
+      "zh-CN": "C7 参考点",
+      "en-US": "C7 reference"
+    },
+    "躯干显示长度": {
+      "zh-CN": "躯干显示长度",
+      "en-US": "Torso display length"
+    },
+    "躯干俯仰限位": {
+      "zh-CN": "躯干俯仰限位",
+      "en-US": "Torso pitch limits"
+    },
+    "质量": {
+      "zh-CN": "质量",
+      "en-US": "Mass"
+    },
+    "质心": {
+      "zh-CN": "质心",
+      "en-US": "Center of mass"
+    },
+    "惯量": {
+      "zh-CN": "惯量",
+      "en-US": "Inertia"
+    },
+    "下限": {
+      "zh-CN": "下限",
+      "en-US": "Lower"
+    },
+    "上限": {
+      "zh-CN": "上限",
+      "en-US": "Upper"
+    },
+    "人体物理参数": {
+      "zh-CN": "人体物理参数",
+      "en-US": "Model parameters"
+    },
+    "录制数据": {
+      "zh-CN": "录制数据",
+      "en-US": "Record data"
+    },
+    "录制整段 HDF5": {
+      "zh-CN": "录制整段 HDF5",
+      "en-US": "Record a complete HDF5 episode"
+    },
+    "录制通道": {
+      "zh-CN": "录制通道",
+      "en-US": "Recording channels"
+    },
+    "开始录制": {
+      "zh-CN": "开始录制",
+      "en-US": "Start recording"
+    },
+    "录制进度": {
+      "zh-CN": "录制进度",
+      "en-US": "Recording progress"
+    },
+    "准备录制": {
+      "zh-CN": "准备录制",
+      "en-US": "Preparing recording"
+    },
+    "轨迹求解": {
+      "zh-CN": "轨迹求解",
+      "en-US": "Solving trajectory"
+    },
+    "接触调整": {
+      "zh-CN": "接触调整",
+      "en-US": "Refining contacts"
+    },
+    "写入文件": {
+      "zh-CN": "写入文件",
+      "en-US": "Writing file"
+    },
+    "正在录制…": {
+      "zh-CN": "正在录制…",
+      "en-US": "Recording…"
+    },
+    "已保存": {
+      "zh-CN": "已保存",
+      "en-US": "Saved"
+    },
+    "录制失败": {
+      "zh-CN": "录制失败",
+      "en-US": "Recording failed"
+    },
+    "腰部 IMU": {
+      "zh-CN": "腰部 IMU",
+      "en-US": "Waist IMU"
+    },
+    "与腰部 RGB 共用光心和朝向。X 向右，Y 向下，Z 向前。": {
+      "zh-CN": "与腰部 RGB 共用光心和朝向。X 向右，Y 向下，Z 向前。",
+      "en-US": "Shares the waist RGB pose. X right, Y down, Z forward."
+    },
+    "左虚线 · 右实线 · 腰点线": {
+      "zh-CN": "左虚线 · 右实线 · 腰点线",
+      "en-US": "L dashed · R solid · Waist dotted"
+    },
+    "显示或隐藏腰部曲线": {
+      "zh-CN": "显示或隐藏腰部曲线",
+      "en-US": "Toggle waist IMU"
+    },
+    "所选部位的 IMU 曲线": {
+      "zh-CN": "所选部位的 IMU 曲线",
+      "en-US": "Selected IMU traces"
+    },
+    "IMU 部位": {
+      "zh-CN": "IMU 部位",
+      "en-US": "IMU mounts"
+    },
+    "切换左侧部位或关闭": {
+      "zh-CN": "切换左侧部位或关闭",
+      "en-US": "Cycle left leg or switch off"
+    },
+    "左·大腿": {
+      "zh-CN": "左·大腿",
+      "en-US": "L·Thigh"
+    },
+    "左·小腿": {
+      "zh-CN": "左·小腿",
+      "en-US": "L·Shank"
+    },
+    "左·足部": {
+      "zh-CN": "左·足部",
+      "en-US": "L·Foot"
+    },
+    "左·关": {
+      "zh-CN": "左·关",
+      "en-US": "L·Off"
+    },
+    "切换右侧部位或关闭": {
+      "zh-CN": "切换右侧部位或关闭",
+      "en-US": "Cycle right leg or switch off"
+    },
+    "右·大腿": {
+      "zh-CN": "右·大腿",
+      "en-US": "R·Thigh"
+    },
+    "右·小腿": {
+      "zh-CN": "右·小腿",
+      "en-US": "R·Shank"
+    },
+    "右·足部": {
+      "zh-CN": "右·足部",
+      "en-US": "R·Foot"
+    },
+    "右·关": {
+      "zh-CN": "右·关",
+      "en-US": "R·Off"
+    },
+    "关闭": {
+      "zh-CN": "关闭",
+      "en-US": "Close"
+    }
+  }
+}

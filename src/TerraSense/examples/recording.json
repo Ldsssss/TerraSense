@@ -1,0 +1,12 @@
+{
+  "episodes": [
+    {
+      "id": "level-ground",
+      "terrain": "terrains/terrain_preview.json",
+      "human": "../models/human_7link/upper_body_pitch.json",
+      "motion_preference": "../motion/configs/workbench_walk.json",
+      "sensors": "../sensors/configs/default.json",
+      "trajectory": "trajectories/level-ground.npz"
+    }
+  ]
+}

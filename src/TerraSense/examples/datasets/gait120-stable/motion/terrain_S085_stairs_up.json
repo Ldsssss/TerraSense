@@ -1,0 +1,39 @@
+{
+  "method_id": "recorded_course_pose",
+  "parameters": {
+    "speed_mps": 0.7544129592460626,
+    "cadence_spm": 77.9220779220779,
+    "step_width_m": 0.05589932910360098,
+    "swing_clearance_m": 0.045,
+    "toe_out_deg": 9.94158320478739,
+    "heel_lift_deg": 12.0
+  },
+  "segment_motion": {
+    "segments": {
+      "0": {
+        "step_length_m": 0.6387544019201048,
+        "cadence_spm": 111.1111111111112,
+        "step_width_m": 0.04492201002921527,
+        "toe_out_deg": 8.369305250745384
+      },
+      "1": {
+        "step_length_m": 0.5808979786194683,
+        "cadence_spm": 77.9220779220779,
+        "step_width_m": 0.05589932910360098,
+        "toe_out_deg": 9.94158320478739
+      },
+      "2": {
+        "step_length_m": 0.5808979786194683,
+        "cadence_spm": 77.9220779220779,
+        "step_width_m": 0.05589932910360098,
+        "toe_out_deg": 9.94158320478739
+      },
+      "3": {
+        "step_length_m": 0.6387544019201048,
+        "cadence_spm": 111.1111111111112,
+        "step_width_m": 0.04492201002921527,
+        "toe_out_deg": 8.369305250745384
+      }
+    }
+  }
+}

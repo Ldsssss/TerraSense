@@ -1,0 +1,204 @@
+{
+  "episodes": [
+    {
+      "id": "terrain_S081_flat",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S081.json",
+      "motion_preference": "motion/terrain_S081_flat.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S081_flat.npz"
+    },
+    {
+      "id": "terrain_S081_slope_down",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S081.json",
+      "motion_preference": "motion/terrain_S081_slope_down.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S081_slope_down.npz"
+    },
+    {
+      "id": "terrain_S081_slope_up",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S081.json",
+      "motion_preference": "motion/terrain_S081_slope_up.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S081_slope_up.npz"
+    },
+    {
+      "id": "terrain_S081_stairs_down",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S081.json",
+      "motion_preference": "motion/terrain_S081_stairs_down.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S081_stairs_down.npz"
+    },
+    {
+      "id": "terrain_S081_stairs_up",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S081.json",
+      "motion_preference": "motion/terrain_S081_stairs_up.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S081_stairs_up.npz"
+    },
+    {
+      "id": "terrain_S083_flat",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S083.json",
+      "motion_preference": "motion/terrain_S083_flat.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S083_flat.npz"
+    },
+    {
+      "id": "terrain_S083_slope_down",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S083.json",
+      "motion_preference": "motion/terrain_S083_slope_down.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S083_slope_down.npz"
+    },
+    {
+      "id": "terrain_S083_slope_up",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S083.json",
+      "motion_preference": "motion/terrain_S083_slope_up.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S083_slope_up.npz"
+    },
+    {
+      "id": "terrain_S083_stairs_down",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S083.json",
+      "motion_preference": "motion/terrain_S083_stairs_down.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S083_stairs_down.npz"
+    },
+    {
+      "id": "terrain_S083_stairs_up",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S083.json",
+      "motion_preference": "motion/terrain_S083_stairs_up.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S083_stairs_up.npz"
+    },
+    {
+      "id": "terrain_S084_flat",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S084.json",
+      "motion_preference": "motion/terrain_S084_flat.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S084_flat.npz"
+    },
+    {
+      "id": "terrain_S084_slope_down",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S084.json",
+      "motion_preference": "motion/terrain_S084_slope_down.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S084_slope_down.npz"
+    },
+    {
+      "id": "terrain_S084_slope_up",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S084.json",
+      "motion_preference": "motion/terrain_S084_slope_up.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S084_slope_up.npz"
+    },
+    {
+      "id": "terrain_S084_stairs_down",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S084.json",
+      "motion_preference": "motion/terrain_S084_stairs_down.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S084_stairs_down.npz"
+    },
+    {
+      "id": "terrain_S084_stairs_up",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S084.json",
+      "motion_preference": "motion/terrain_S084_stairs_up.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S084_stairs_up.npz"
+    },
+    {
+      "id": "terrain_S085_flat",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S085.json",
+      "motion_preference": "motion/terrain_S085_flat.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S085_flat.npz"
+    },
+    {
+      "id": "terrain_S085_slope_down",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S085.json",
+      "motion_preference": "motion/terrain_S085_slope_down.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S085_slope_down.npz"
+    },
+    {
+      "id": "terrain_S085_slope_up",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S085.json",
+      "motion_preference": "motion/terrain_S085_slope_up.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S085_slope_up.npz"
+    },
+    {
+      "id": "terrain_S085_stairs_down",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S085.json",
+      "motion_preference": "motion/terrain_S085_stairs_down.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S085_stairs_down.npz"
+    },
+    {
+      "id": "terrain_S085_stairs_up",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S085.json",
+      "motion_preference": "motion/terrain_S085_stairs_up.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S085_stairs_up.npz"
+    },
+    {
+      "id": "terrain_S087_flat",
+      "terrain": "terrains/flat.json",
+      "human": "humans/S087.json",
+      "motion_preference": "motion/terrain_S087_flat.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S087_flat.npz"
+    },
+    {
+      "id": "terrain_S087_slope_down",
+      "terrain": "terrains/slope-down.json",
+      "human": "humans/S087.json",
+      "motion_preference": "motion/terrain_S087_slope_down.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S087_slope_down.npz"
+    },
+    {
+      "id": "terrain_S087_slope_up",
+      "terrain": "terrains/slope-up.json",
+      "human": "humans/S087.json",
+      "motion_preference": "motion/terrain_S087_slope_up.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S087_slope_up.npz"
+    },
+    {
+      "id": "terrain_S087_stairs_down",
+      "terrain": "terrains/stairs-down.json",
+      "human": "humans/S087.json",
+      "motion_preference": "motion/terrain_S087_stairs_down.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S087_stairs_down.npz"
+    },
+    {
+      "id": "terrain_S087_stairs_up",
+      "terrain": "terrains/stairs-up.json",
+      "human": "humans/S087.json",
+      "motion_preference": "motion/terrain_S087_stairs_up.json",
+      "sensors": "../../../sensors/configs/default.json",
+      "trajectory": "trajectories/terrain_S087_stairs_up.npz"
+    }
+  ]
+}

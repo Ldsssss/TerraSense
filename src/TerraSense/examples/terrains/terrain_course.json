@@ -1,0 +1,55 @@
+{
+  "material_library": "assets/materials/library.json",
+  "origin_m": [
+    0,
+    0,
+    0
+  ],
+  "segments": [
+    {
+      "terrain": "LG",
+      "material_id": "grass",
+      "gap_m": 0,
+      "params": {
+        "length_m": 3,
+        "width_m": 2,
+        "height_m": 0.2
+      },
+      "segment_id": 0
+    },
+    {
+      "terrain": "RA",
+      "material_id": "concrete",
+      "gap_m": 0,
+      "params": {
+        "length_m": 2,
+        "width_m": 2,
+        "angle_deg": 8
+      },
+      "segment_id": 1
+    },
+    {
+      "terrain": "SA",
+      "material_id": "marble_tiles",
+      "gap_m": 0,
+      "params": {
+        "step_count": 5,
+        "step_height_m": 0.15,
+        "tread_depth_m": 0.32,
+        "width_m": 2
+      },
+      "segment_id": 2
+    },
+    {
+      "terrain": "LG",
+      "material_id": "carpet",
+      "gap_m": 0,
+      "params": {
+        "length_m": 2.5,
+        "width_m": 2,
+        "height_m": 0.2
+      },
+      "segment_id": 3
+    }
+  ]
+}

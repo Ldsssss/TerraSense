@@ -1,0 +1,56 @@
+{
+  "material_library": "assets/materials/library.json",
+  "origin_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "segments": [
+    {
+      "terrain": "LG",
+      "params": {
+        "width_m": 0.9,
+        "length_m": 2.2,
+        "height_m": 0.15
+      },
+      "gap_m": 0.0,
+      "material_id": "neutral",
+      "segment_id": 0
+    },
+    {
+      "terrain": "SA",
+      "params": {
+        "width_m": 0.9,
+        "step_count": 4,
+        "step_height_m": 0.18,
+        "tread_depth_m": 0.35
+      },
+      "gap_m": 0.0,
+      "material_id": "neutral",
+      "segment_id": 1
+    },
+    {
+      "terrain": "SA",
+      "params": {
+        "width_m": 0.9,
+        "step_count": 1,
+        "step_height_m": 0.18,
+        "tread_depth_m": 0.9
+      },
+      "gap_m": 0.0,
+      "material_id": "neutral",
+      "segment_id": 2
+    },
+    {
+      "terrain": "LG",
+      "params": {
+        "width_m": 0.9,
+        "length_m": 2.0,
+        "height_m": 0.15
+      },
+      "gap_m": 0.0,
+      "material_id": "neutral",
+      "segment_id": 3
+    }
+  ]
+}

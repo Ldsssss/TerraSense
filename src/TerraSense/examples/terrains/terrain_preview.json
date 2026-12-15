@@ -1,0 +1,21 @@
+{
+  "material_library": "assets/materials/library.json",
+  "origin_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "segments": [
+    {
+      "segment_id": 0,
+      "terrain": "LG",
+      "material_id": "checker",
+      "gap_m": 0.0,
+      "params": {
+        "length_m": 5,
+        "width_m": 1.5,
+        "height_m": 0.15
+      }
+    }
+  ]
+}

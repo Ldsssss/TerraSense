@@ -1,0 +1,360 @@
+{
+  "dataset": "gait120-v1",
+  "dataset_doi": "10.6084/m9.figshare.27677016.v1",
+  "paper_doi": "10.1038/s41597-025-05391-0",
+  "license": "CC-BY-4.0",
+  "terrain_dimensions_source": "Fig. 1(b) slope/stair width, length, angles, risers and landings",
+  "scene_defaults": [
+    "flat route length",
+    "entry/exit training runway",
+    "platform body depth",
+    "visual materials and sensors"
+  ],
+  "cases": [
+    {
+      "id": "terrain_S081_flat",
+      "participant": "S081",
+      "terrain_kind": "flat",
+      "segment_id_mapping": {
+        "77a6a6ea75bc5e5aaf5e039f5d76ebff": 0
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-125731-1d450d31"
+    },
+    {
+      "id": "terrain_S081_slope_down",
+      "participant": "S081",
+      "terrain_kind": "slope_down",
+      "segment_id_mapping": {
+        "229009c288a754cdb25be05cfdaffe5d": 0,
+        "a75df3a9851b5b53ae0cc5963f6a6154": 1,
+        "416c1f1ff7e3592abf69b55ae8394fd5": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-125819-ac6e1652"
+    },
+    {
+      "id": "terrain_S081_slope_up",
+      "participant": "S081",
+      "terrain_kind": "slope_up",
+      "segment_id_mapping": {
+        "27952d8ff2f25d759d7f19ef80c82420": 0,
+        "181f2866e58f509db791e56a46e81b1f": 1,
+        "3d7188e97bd05274907e3c9868abe74b": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-125846-4d76e257"
+    },
+    {
+      "id": "terrain_S081_stairs_down",
+      "participant": "S081",
+      "terrain_kind": "stairs_down",
+      "segment_id_mapping": {
+        "9ff9074bccb15d3e8605ab1023244366": 0,
+        "510bda823cec574f9eadc57c1923201e": 1,
+        "1b00db292f2a5e1fa3f5a8f89638281d": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-125913-0a9e1a27"
+    },
+    {
+      "id": "terrain_S081_stairs_up",
+      "participant": "S081",
+      "terrain_kind": "stairs_up",
+      "segment_id_mapping": {
+        "89c9d05434695233866d2eeabf516a14": 0,
+        "3d49a1c0977057b4a49ef71072389aba": 1,
+        "57dc074782fd53fca0991064c1883cea": 2,
+        "886a1c3490c9516a910f8b053ac101c8": 3
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-125940-5ad7d434"
+    },
+    {
+      "id": "terrain_S083_flat",
+      "participant": "S083",
+      "terrain_kind": "flat",
+      "segment_id_mapping": {
+        "77a6a6ea75bc5e5aaf5e039f5d76ebff": 0
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130008-c5929b7f"
+    },
+    {
+      "id": "terrain_S083_slope_down",
+      "participant": "S083",
+      "terrain_kind": "slope_down",
+      "segment_id_mapping": {
+        "229009c288a754cdb25be05cfdaffe5d": 0,
+        "a75df3a9851b5b53ae0cc5963f6a6154": 1,
+        "416c1f1ff7e3592abf69b55ae8394fd5": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130027-e0707578"
+    },
+    {
+      "id": "terrain_S083_slope_up",
+      "participant": "S083",
+      "terrain_kind": "slope_up",
+      "segment_id_mapping": {
+        "27952d8ff2f25d759d7f19ef80c82420": 0,
+        "181f2866e58f509db791e56a46e81b1f": 1,
+        "3d7188e97bd05274907e3c9868abe74b": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130055-dc3f0035"
+    },
+    {
+      "id": "terrain_S083_stairs_down",
+      "participant": "S083",
+      "terrain_kind": "stairs_down",
+      "segment_id_mapping": {
+        "9ff9074bccb15d3e8605ab1023244366": 0,
+        "510bda823cec574f9eadc57c1923201e": 1,
+        "1b00db292f2a5e1fa3f5a8f89638281d": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130122-4b89b567"
+    },
+    {
+      "id": "terrain_S083_stairs_up",
+      "participant": "S083",
+      "terrain_kind": "stairs_up",
+      "segment_id_mapping": {
+        "89c9d05434695233866d2eeabf516a14": 0,
+        "3d49a1c0977057b4a49ef71072389aba": 1,
+        "57dc074782fd53fca0991064c1883cea": 2,
+        "886a1c3490c9516a910f8b053ac101c8": 3
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130154-1c8aeea5"
+    },
+    {
+      "id": "terrain_S084_flat",
+      "participant": "S084",
+      "terrain_kind": "flat",
+      "segment_id_mapping": {
+        "77a6a6ea75bc5e5aaf5e039f5d76ebff": 0
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130224-bb3ccd2b"
+    },
+    {
+      "id": "terrain_S084_slope_down",
+      "participant": "S084",
+      "terrain_kind": "slope_down",
+      "segment_id_mapping": {
+        "229009c288a754cdb25be05cfdaffe5d": 0,
+        "a75df3a9851b5b53ae0cc5963f6a6154": 1,
+        "416c1f1ff7e3592abf69b55ae8394fd5": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130243-ebdb4f75"
+    },
+    {
+      "id": "terrain_S084_slope_up",
+      "participant": "S084",
+      "terrain_kind": "slope_up",
+      "segment_id_mapping": {
+        "27952d8ff2f25d759d7f19ef80c82420": 0,
+        "181f2866e58f509db791e56a46e81b1f": 1,
+        "3d7188e97bd05274907e3c9868abe74b": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130309-20db91c8"
+    },
+    {
+      "id": "terrain_S084_stairs_down",
+      "participant": "S084",
+      "terrain_kind": "stairs_down",
+      "segment_id_mapping": {
+        "9ff9074bccb15d3e8605ab1023244366": 0,
+        "510bda823cec574f9eadc57c1923201e": 1,
+        "1b00db292f2a5e1fa3f5a8f89638281d": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130338-bba3bdef"
+    },
+    {
+      "id": "terrain_S084_stairs_up",
+      "participant": "S084",
+      "terrain_kind": "stairs_up",
+      "segment_id_mapping": {
+        "89c9d05434695233866d2eeabf516a14": 0,
+        "3d49a1c0977057b4a49ef71072389aba": 1,
+        "57dc074782fd53fca0991064c1883cea": 2,
+        "886a1c3490c9516a910f8b053ac101c8": 3
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130406-3b8c456e"
+    },
+    {
+      "id": "terrain_S085_flat",
+      "participant": "S085",
+      "terrain_kind": "flat",
+      "segment_id_mapping": {
+        "77a6a6ea75bc5e5aaf5e039f5d76ebff": 0
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130433-4845e0fc"
+    },
+    {
+      "id": "terrain_S085_slope_down",
+      "participant": "S085",
+      "terrain_kind": "slope_down",
+      "segment_id_mapping": {
+        "229009c288a754cdb25be05cfdaffe5d": 0,
+        "a75df3a9851b5b53ae0cc5963f6a6154": 1,
+        "416c1f1ff7e3592abf69b55ae8394fd5": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130453-35011c3e"
+    },
+    {
+      "id": "terrain_S085_slope_up",
+      "participant": "S085",
+      "terrain_kind": "slope_up",
+      "segment_id_mapping": {
+        "27952d8ff2f25d759d7f19ef80c82420": 0,
+        "181f2866e58f509db791e56a46e81b1f": 1,
+        "3d7188e97bd05274907e3c9868abe74b": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130527-d19bf95f"
+    },
+    {
+      "id": "terrain_S085_stairs_down",
+      "participant": "S085",
+      "terrain_kind": "stairs_down",
+      "segment_id_mapping": {
+        "9ff9074bccb15d3e8605ab1023244366": 0,
+        "510bda823cec574f9eadc57c1923201e": 1,
+        "1b00db292f2a5e1fa3f5a8f89638281d": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130608-6ad15485"
+    },
+    {
+      "id": "terrain_S085_stairs_up",
+      "participant": "S085",
+      "terrain_kind": "stairs_up",
+      "segment_id_mapping": {
+        "89c9d05434695233866d2eeabf516a14": 0,
+        "3d49a1c0977057b4a49ef71072389aba": 1,
+        "57dc074782fd53fca0991064c1883cea": 2,
+        "886a1c3490c9516a910f8b053ac101c8": 3
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130643-2db1e17c"
+    },
+    {
+      "id": "terrain_S087_flat",
+      "participant": "S087",
+      "terrain_kind": "flat",
+      "segment_id_mapping": {
+        "77a6a6ea75bc5e5aaf5e039f5d76ebff": 0
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130715-8756a0be"
+    },
+    {
+      "id": "terrain_S087_slope_down",
+      "participant": "S087",
+      "terrain_kind": "slope_down",
+      "segment_id_mapping": {
+        "229009c288a754cdb25be05cfdaffe5d": 0,
+        "a75df3a9851b5b53ae0cc5963f6a6154": 1,
+        "416c1f1ff7e3592abf69b55ae8394fd5": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130732-ddaf2e04"
+    },
+    {
+      "id": "terrain_S087_slope_up",
+      "participant": "S087",
+      "terrain_kind": "slope_up",
+      "segment_id_mapping": {
+        "27952d8ff2f25d759d7f19ef80c82420": 0,
+        "181f2866e58f509db791e56a46e81b1f": 1,
+        "3d7188e97bd05274907e3c9868abe74b": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130758-568d1e0e"
+    },
+    {
+      "id": "terrain_S087_stairs_down",
+      "participant": "S087",
+      "terrain_kind": "stairs_down",
+      "segment_id_mapping": {
+        "9ff9074bccb15d3e8605ab1023244366": 0,
+        "510bda823cec574f9eadc57c1923201e": 1,
+        "1b00db292f2a5e1fa3f5a8f89638281d": 2
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130825-57af0c7b"
+    },
+    {
+      "id": "terrain_S087_stairs_up",
+      "participant": "S087",
+      "terrain_kind": "stairs_up",
+      "segment_id_mapping": {
+        "89c9d05434695233866d2eeabf516a14": 0,
+        "3d49a1c0977057b4a49ef71072389aba": 1,
+        "57dc074782fd53fca0991064c1883cea": 2,
+        "886a1c3490c9516a910f8b053ac101c8": 3
+      },
+      "release": "workbench-v1.0.0",
+      "commit": "c5aaba405e1f935bac2db00c086c76c569f7bda8",
+      "solver": "staged_contact_joint_clearance_v1",
+      "original_run": "20261209-130855-09ef9f58"
+    }
+  ]
+}

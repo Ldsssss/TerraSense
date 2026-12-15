@@ -1,0 +1,115 @@
+{
+  "material_library": "assets/materials/library.json",
+  "origin_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "segments": [
+    {
+      "segment_id": 0,
+      "terrain": "LG",
+      "material_id": "cobblestone_01",
+      "gap_m": 0.0,
+      "params": {
+        "length_m": 2.0,
+        "width_m": 1.5,
+        "height_m": 0.15
+      }
+    },
+    {
+      "segment_id": 1,
+      "terrain": "RA",
+      "material_id": "grass",
+      "gap_m": 0.0,
+      "params": {
+        "length_m": 2.5,
+        "width_m": 1.5,
+        "angle_deg": 8.0
+      }
+    },
+    {
+      "segment_id": 2,
+      "terrain": "RD",
+      "material_id": "grass",
+      "gap_m": 0.0,
+      "params": {
+        "length_m": 2.5,
+        "width_m": 1.5,
+        "angle_deg": 8.0
+      },
+      "boundaries": {
+        "left": null,
+        "right": {
+          "material_id": "fence_metal_01",
+          "params": {
+            "height_m": 1.2,
+            "post_spacing_m": 1.5,
+            "post_width_m": 0.05,
+            "rail_count": 3,
+            "rail_width_m": 0.05
+          },
+          "type": "fence"
+        }
+      }
+    },
+    {
+      "segment_id": 3,
+      "terrain": "SA",
+      "material_id": "marble_tiles",
+      "gap_m": 0.0,
+      "params": {
+        "step_count": 5,
+        "step_height_m": 0.15,
+        "tread_depth_m": 0.3,
+        "width_m": 1.2
+      }
+    },
+    {
+      "segment_id": 4,
+      "terrain": "SA",
+      "material_id": "marble_tiles",
+      "gap_m": 0.0,
+      "params": {
+        "step_count": 5,
+        "step_height_m": 0.15,
+        "tread_depth_m": 0.3,
+        "width_m": 1.2
+      }
+    },
+    {
+      "segment_id": 5,
+      "terrain": "LG",
+      "material_id": "marble_tiles",
+      "gap_m": 0.0,
+      "params": {
+        "length_m": 3.0,
+        "width_m": 1.5,
+        "height_m": 0.15
+      }
+    },
+    {
+      "segment_id": 6,
+      "terrain": "SD",
+      "material_id": "marble_tiles",
+      "gap_m": 0.0,
+      "params": {
+        "step_count": 5,
+        "step_height_m": 0.15,
+        "tread_depth_m": 0.3,
+        "width_m": 1.2
+      }
+    },
+    {
+      "segment_id": 7,
+      "terrain": "LG",
+      "material_id": "ambient_carpet_002",
+      "gap_m": 0.0,
+      "params": {
+        "length_m": 3.0,
+        "width_m": 1.5,
+        "height_m": 0.15
+      }
+    }
+  ]
+}

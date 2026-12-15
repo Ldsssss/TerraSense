@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "name": "Population CoM soft scale",
+  "unit": "m",
+  "axes": [
+    "walking_forward",
+    "walking_lateral",
+    "up"
+  ],
+  "sigma_m": [
+    0.01129140631197372,
+    0.005662422579198168,
+    0.0073008075075322604
+  ],
+  "weight_per_m": [
+    88.5629276257265,
+    176.6028561120929,
+    136.97114996776693
+  ],
+  "role": "Population scale for whole-body center-of-mass residuals.",
+  "pooling": "Per-axis median of the five subject-terrain robust scales from the source calibration.",
+  "subjects": [
+    "S084",
+    "AB06",
+    "Subj1",
+    "S083",
+    "Subj2"
+  ],
+  "source_calibration": {
+    "method": "sigma = 1.4826 × median absolute deviation of phase-aligned residuals",
+    "unit": "m",
+    "sources": {
+      "S083, S084": "10.6084/m9.figshare.27677016.v1",
+      "Subj1, Subj2": "10.25452/figshare.plus.30294658.v2",
+      "AB06": "10.17632/fcgm3chfff.1"
+    }
+  }
+}

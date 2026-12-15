@@ -1,0 +1,239 @@
+{
+  "label": "Gait120 S044 · 基于标记和人体测量的个体模型",
+  "source": {
+    "model": "Rajagopal2016",
+    "model_url": "https://raw.githubusercontent.com/opensim-org/opensim-models/master/Models/Rajagopal/Rajagopal2016.osim",
+    "model_sha256": "3f5c5f23e486073f2ad2aa4a4967ffe2fcdd582b1e355512bc54f70c36376bf4",
+    "paper_doi": "10.1109/TBME.2016.2586891",
+    "geometry_url": "https://github.com/opensim-org/opensim-models/tree/master/Geometry",
+    "foot_mesh_sha256": {
+      "l_talus.vtp": "fd829c17c14c6b319105ac458123b989add482988012d79279a5b97830e4d9b5",
+      "l_foot.vtp": "3fe52ebe9b889f1597e9139b29f0bf770e35861a2b462c7ed95e5178f539fe44",
+      "l_bofoot.vtp": "73bbc7054bd28aa1570c0eec739d1d0e4661815dbcb37b5929157bca999e3b9b"
+    },
+    "measurements": {
+      "hip_spacing_m": "骨盆上左右髋关节中心的距离",
+      "thigh_length_m": "中性姿态股骨坐标系内髋与膝的关节中心距离",
+      "shank_length_m": "中性姿态胫骨坐标系内膝与踝的关节中心距离",
+      "foot_length_m": "合并中性距骨、跟骨、趾骨网格后，包围盒沿前向的长度",
+      "foot_width_m": "同一足部包围盒的横向宽度，七连杆足部以踝为横向中心",
+      "ankle_to_sole_m": "中性踝关节中心到足部包围盒下表面的竖直距离",
+      "ankle_to_heel_m": "中性踝关节中心到足部包围盒后缘的纵向距离",
+      "joint_limits_deg": "按源模型角度范围取整，将髋内收正值转换为外展正值；足内翻采用中性解剖轴",
+      "pelvis_asis_midpoint_m": "RASI 和 LASI 标记的中点减去左右髋关节中心的中点；OpenSim 的 (X,Y,Z) 映射到 TerraSense (X,-Z,Y)"
+    },
+    "upper_body": {
+      "inertial_manifest_sha256": "bcd87f27d6fb247c6b9f05b1b410315cd1cc2f3ea7624be170f3a7d2e9e74f06",
+      "inertials": "同源 Rajagopal2016 中性刚性聚合。髌骨并入大腿，足部骨段并入同侧足，躯干与双臂合并为上身。以各模型刚体的局部坐标写入六项惯量 [Ixx,Iyy,Izz,Ixy,Ixz,Iyz]。",
+      "sacral_reference_m": "LPSI/RPSI 后上髂棘中点相对双髋中点，OpenSim (X,Y,Z) 映射至 TerraSense (X,-Z,Y)。",
+      "c7_reference_m": "中性 back 关节父侧偏移加 torso 的 C7 标记，再减去骶部参考局部位置并转换坐标轴。",
+      "pitch_limits_deg": "取 Rajagopal2016 的 back/lumbar_extension 结构区间 [-π/2,+π/2]，俯仰轴改为 +Y，正值为前倾。"
+    },
+    "individual_calibration": {
+      "participant_id": "S044",
+      "calibration_kind": "static",
+      "dataset_doi": "10.6084/m9.figshare.27677016.v1",
+      "calibration_archive_entry": "S044/MotionCapture/Static/TRC/Trial01.trc",
+      "calibration_sha256": "c6277291c54b5f297190a92428cb59335a827039d9e47deb29c8d77700f4d1b9",
+      "anthropometry_sheet": "YG",
+      "anthropometry_row": 45,
+      "anthropometry_sha256": "dfc7ce0e4217b7c0f540c666d3f08fada61871f89cf6ac2753bc648ff69c5229",
+      "hip_joint_centre_method_doi": "10.1016/j.jbiomech.2006.02.003"
+    }
+  },
+  "pelvis_asis_midpoint_m": [
+    0.04365101749147397,
+    0.0,
+    0.0970746240041581
+  ],
+  "geometry": {
+    "thigh_length_m": 0.438560087369186,
+    "shank_length_m": 0.429165331961716,
+    "foot_length_m": 0.24321824622925142,
+    "foot_width_m": 0.08657524576814092,
+    "ankle_to_sole_m": 0.065033799,
+    "ankle_to_heel_m": 0.05280729749642578,
+    "hip_spacing_m": 0.20418417280914783
+  },
+  "joint_limits_deg": {
+    "hip_external": [
+      -40.0,
+      40.0
+    ],
+    "hip_abduction": [
+      -30.0,
+      50.0
+    ],
+    "hip_flexion": [
+      -30.0,
+      120.0
+    ],
+    "knee_flexion": [
+      0.0,
+      120.0
+    ],
+    "ankle_dorsiflexion": [
+      -40.0,
+      30.0
+    ],
+    "ankle_inversion": [
+      -20.0,
+      20.0
+    ]
+  },
+  "standing_pose_deg": {
+    "hip_external": 0.0,
+    "hip_abduction": 0.0,
+    "hip_flexion": 5.0,
+    "knee_flexion": 10.0,
+    "ankle_dorsiflexion": 5.0,
+    "ankle_inversion": 0.0
+  },
+  "upper_body": {
+    "sacral_reference_m": [
+      -0.09697822205633425,
+      -0.0028723862649093178,
+      0.09707462400415817
+    ],
+    "c7_reference_m": [
+      -0.032397529411764714,
+      -0.0017457308470588237,
+      0.5081241176470589
+    ],
+    "visual_length_m": 0.5081241176470589,
+    "pitch_limits_deg": [
+      -90.0,
+      90.0
+    ],
+    "inertials": {
+      "pelvis": {
+        "mass_kg": 9.989119556127797,
+        "com_local_m": [
+          -0.012263968139032527,
+          0.0,
+          0.08283003529411766
+        ],
+        "inertia_kgm2": [
+          0.1325093623326179,
+          0.047698563672597574,
+          0.11068670596550736,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "left_thigh": {
+        "mass_kg": 7.962457225533269,
+        "com_local_m": [
+          -6.35325109716e-05,
+          -2.77765350038e-05,
+          -0.18479906799476994
+        ],
+        "inertia_kgm2": [
+          0.13558723151299928,
+          0.14309259774047173,
+          0.036041012542967335,
+          -1.5162201238811733e-06,
+          -0.00011396898762053584,
+          -4.982745881662701e-05
+        ]
+      },
+      "left_shank": {
+        "mass_kg": 3.1446599944250493,
+        "com_local_m": [
+          0.0,
+          0.0,
+          -0.20209509428205727
+        ],
+        "inertia_kgm2": [
+          0.04897887963797528,
+          0.04932121309786898,
+          0.0024941437792255425,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "left_foot": {
+        "mass_kg": 1.328772581865484,
+        "com_local_m": [
+          0.058293932760817777,
+          0.0047121578375628305,
+          -0.01777441345799691
+        ],
+        "inertia_kgm2": [
+          0.0026674101495996532,
+          0.007189560849966837,
+          0.006305102394732218,
+          0.0002197594503812224,
+          0.0006023874758749944,
+          -6.604246414192752e-05
+        ]
+      },
+      "right_thigh": {
+        "mass_kg": 7.962457225533269,
+        "com_local_m": [
+          -6.35325109716e-05,
+          2.77765350038e-05,
+          -0.18479906799476994
+        ],
+        "inertia_kgm2": [
+          0.13558723151299928,
+          0.14309259774047173,
+          0.036041012542967335,
+          1.5162201238811733e-06,
+          -0.00011396898762053584,
+          4.982745881662701e-05
+        ]
+      },
+      "right_shank": {
+        "mass_kg": 3.1446599944250493,
+        "com_local_m": [
+          0.0,
+          0.0,
+          -0.20209509428205727
+        ],
+        "inertia_kgm2": [
+          0.04897887963797528,
+          0.04932121309786898,
+          0.0024941437792255425,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "right_foot": {
+        "mass_kg": 1.328772581865484,
+        "com_local_m": [
+          0.058293932760817777,
+          -0.0047121578375628305,
+          -0.01777441345799691
+        ],
+        "inertia_kgm2": [
+          0.0026674101495996532,
+          0.007189560849966837,
+          0.006305102394732218,
+          -0.0002197594503812224,
+          0.0006023874758749944,
+          6.604246414192752e-05
+        ]
+      },
+      "upper_body": {
+        "mass_kg": 29.039100840224588,
+        "com_local_m": [
+          0.033881783545885356,
+          0.0,
+          0.32994664456252687
+        ],
+        "inertia_kgm2": [
+          2.162168452750297,
+          1.9183253254206165,
+          0.947127227540095,
+          0.0,
+          0.051073896895492646,
+          0.0
+        ]
+      }
+    }
+  }
+}

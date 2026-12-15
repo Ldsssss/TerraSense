@@ -1,0 +1,1254 @@
+{
+  "materials": {
+    "neutral": {
+      "rgba": [
+        0.56,
+        0.64,
+        0.66,
+        1.0
+      ],
+      "source": "TerraSense 纯色预设",
+      "label": "纯色",
+      "category_id": "test",
+      "ui_enabled": true
+    },
+    "checker": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_builtin": "checker",
+      "texture_repeat": [
+        2.0,
+        2.0
+      ],
+      "texture_uniform": true,
+      "source": "MuJoCo 程序棋盘格",
+      "label": "棋盘格",
+      "category_id": "test",
+      "ui_enabled": true
+    },
+    "grass": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/grass.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Leafy Grass · CC0",
+      "label": "草地",
+      "category_id": "natural",
+      "ui_enabled": true
+    },
+    "concrete": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/concrete.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Concrete Floor 01 · CC0",
+      "label": "骨料混凝土 01",
+      "category_id": "concrete",
+      "ui_enabled": true
+    },
+    "marble_tiles": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/marble_tiles.png",
+      "texture_repeat": [
+        0.3333333333,
+        0.3333333333
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Floor Tiles 06 · CC0",
+      "label": "大理石砖",
+      "category_id": "stone",
+      "ui_enabled": true
+    },
+    "carpet": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/carpet.png",
+      "texture_repeat": [
+        1.6666666667,
+        1.6666666667
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Dirty Carpet · CC0",
+      "label": "旧地毯",
+      "category_id": "carpet",
+      "ui_enabled": true
+    },
+    "concrete_pavement_02": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/concrete_pavement_02.png",
+      "texture_repeat": [
+        0.55555553,
+        0.55555553
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Concrete Pavement 02 · CC0",
+      "label": "混凝土铺装 02",
+      "category_id": "paving",
+      "ui_enabled": true
+    },
+    "concrete_pavers_02": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/concrete_pavers_02.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Concrete Pavers 02 · CC0",
+      "label": "混凝土方砖 02",
+      "category_id": "paving",
+      "ui_enabled": true
+    },
+    "gravel_concrete_03": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/gravel_concrete_03.png",
+      "texture_repeat": [
+        0.4761905,
+        0.4761905
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Gravel Concrete 03 · CC0",
+      "label": "骨料混凝土 03",
+      "category_id": "concrete",
+      "ui_enabled": true
+    },
+    "gravel_floor_02": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/gravel_floor_02.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Gravel Floor 02 · CC0",
+      "label": "碎石地面 02",
+      "category_id": "natural",
+      "ui_enabled": true
+    },
+    "gravel_ground_01": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/gravel_ground_01.png",
+      "texture_repeat": [
+        0.33333333,
+        0.33333333
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Gravel Ground 01 · CC0",
+      "label": "砾石地表 01",
+      "category_id": "natural",
+      "ui_enabled": true
+    },
+    "cobblestone_01": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/cobblestone_01.png",
+      "texture_repeat": [
+        0.41666665,
+        0.41666665
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Cobblestone 01 · CC0",
+      "label": "卵石铺装 01",
+      "category_id": "paving",
+      "ui_enabled": true
+    },
+    "stone_pathway": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/stone_pathway.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Stone Pathway · CC0",
+      "label": "石板小径",
+      "category_id": "stone",
+      "ui_enabled": true
+    },
+    "dirt_floor": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/dirt_floor.png",
+      "texture_repeat": [
+        0.48309186,
+        0.48309186
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Dirt Floor · CC0",
+      "label": "裸土地面",
+      "category_id": "natural",
+      "ui_enabled": true
+    },
+    "forest_ground_04": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/forest_ground_04.png",
+      "texture_repeat": [
+        0.31746031,
+        0.31746031
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Forest Ground 04 · CC0",
+      "label": "森林地表 04",
+      "category_id": "natural",
+      "ui_enabled": true
+    },
+    "dry_mud_field_001": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/dry_mud_field_001.png",
+      "texture_repeat": [
+        0.33333333,
+        0.33333333
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Dry Mud Field 001 · CC0",
+      "label": "干裂泥地 001",
+      "category_id": "natural",
+      "ui_enabled": true
+    },
+    "grass_path_3": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/grass_path_3.png",
+      "texture_repeat": [
+        1.0,
+        1.0
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Grass Path 3 · CC0",
+      "label": "草地小径 03",
+      "category_id": "natural",
+      "ui_enabled": true
+    },
+    "dry_river_pebbles": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/dry_river_pebbles.png",
+      "texture_repeat": [
+        0.49977093,
+        0.49977093
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Dry River Pebbles · CC0",
+      "label": "干河床卵石",
+      "category_id": "natural",
+      "ui_enabled": true
+    },
+    "brick_crosswalk": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/brick_crosswalk.png",
+      "texture_repeat": [
+        0.5263158291000438,
+        0.5263158291000438
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Brick Crosswalk · CC0",
+      "label": "人行横道砖",
+      "category_id": "brick",
+      "ui_enabled": true
+    },
+    "brick_floor_02": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/brick_floor_02.png",
+      "texture_repeat": [
+        0.5347593569251704,
+        0.5347593569251704
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Brick Floor 02 · CC0",
+      "label": "砖地面 02",
+      "category_id": "brick",
+      "ui_enabled": true
+    },
+    "brick_floor_04": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/brick_floor_04.png",
+      "texture_repeat": [
+        0.523560218573669,
+        0.523560218573669
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Brick Floor 04 · CC0",
+      "label": "砖地面 04",
+      "category_id": "brick",
+      "ui_enabled": true
+    },
+    "brick_pavement_02": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/brick_pavement_02.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Brick Pavement 02 · CC0",
+      "label": "粘土砖铺装 02",
+      "category_id": "brick",
+      "ui_enabled": true
+    },
+    "brick_pavement_04": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/brick_pavement_04.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Brick Pavement 04 · CC0",
+      "label": "粘土砖铺装 04",
+      "category_id": "brick",
+      "ui_enabled": true
+    },
+    "brushed_concrete_03": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/brushed_concrete_03.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Brushed Concrete 03 · CC0",
+      "label": "刷纹混凝土 03",
+      "category_id": "concrete",
+      "ui_enabled": true
+    },
+    "concrete_floor": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/concrete_floor.png",
+      "texture_repeat": [
+        0.4807693035115967,
+        0.4807693035115967
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Concrete Floor · CC0",
+      "label": "混凝土地面",
+      "category_id": "concrete",
+      "ui_enabled": true
+    },
+    "concrete_floor_worn_02": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/concrete_floor_worn_02.png",
+      "texture_repeat": [
+        0.5000000894069832,
+        0.5000000894069832
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Concrete Floor Worn 02 · CC0",
+      "label": "磨损混凝土地面 02",
+      "category_id": "concrete",
+      "ui_enabled": true
+    },
+    "cracked_concrete": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/cracked_concrete.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Cracked Concrete · CC0",
+      "label": "开裂混凝土",
+      "category_id": "concrete",
+      "ui_enabled": true
+    },
+    "cracked_concrete_02": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/cracked_concrete_02.png",
+      "texture_repeat": [
+        0.448430489438057,
+        0.448430489438057
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Cracked Concrete 02 · CC0",
+      "label": "开裂混凝土 02",
+      "category_id": "concrete",
+      "ui_enabled": true
+    },
+    "dense_sand": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/dense_sand.png",
+      "texture_repeat": [
+        0.555555533479762,
+        0.555555533479762
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Dense Sand · CC0",
+      "label": "密实沙地",
+      "category_id": "natural",
+      "ui_enabled": true
+    },
+    "farm_soil": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/farm_soil.png",
+      "texture_repeat": [
+        0.5000001788139983,
+        0.49999994039536233
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Farm Soil · CC0",
+      "label": "农田土壤",
+      "category_id": "natural",
+      "ui_enabled": true
+    },
+    "granite_tile": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/granite_tile.png",
+      "texture_repeat": [
+        0.4347826177095873,
+        0.4347826177095873
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Granite Tile · CC0",
+      "label": "花岗岩砖",
+      "category_id": "stone",
+      "ui_enabled": true
+    },
+    "granite_tile_02": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/granite_tile_02.png",
+      "texture_repeat": [
+        0.5319148949661531,
+        0.5319148949661531
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Granite Tile 02 · CC0",
+      "label": "花岗岩砖 02",
+      "category_id": "stone",
+      "ui_enabled": true
+    },
+    "granite_tile_03": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/granite_tile_03.png",
+      "texture_repeat": [
+        0.5549389426175978,
+        0.5549389426175978
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Granite Tile 03 · CC0",
+      "label": "花岗岩砖 03",
+      "category_id": "stone",
+      "ui_enabled": true
+    },
+    "granite_tile_04": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/granite_tile_04.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Granite Tile 04 · CC0",
+      "label": "花岗岩砖 04",
+      "category_id": "stone",
+      "ui_enabled": true
+    },
+    "herringbone_brick_03": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/herringbone_brick_03.png",
+      "texture_repeat": [
+        0.5050505001853163,
+        0.5050505001853163
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Herringbone Brick 03 · CC0",
+      "label": "人字砖 03",
+      "category_id": "brick",
+      "ui_enabled": true
+    },
+    "herringbone_pavement_02": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/herringbone_pavement_02.png",
+      "texture_repeat": [
+        0.40322580335043473,
+        0.40322580335043473
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Herringbone Pavement 02 · CC0",
+      "label": "人字铺装 02",
+      "category_id": "paving",
+      "ui_enabled": true
+    },
+    "interlocking_concrete_pavers": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/interlocking_concrete_pavers.png",
+      "texture_repeat": [
+        0.555555533479762,
+        0.555555533479762
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Interlocking Concrete Pavers · CC0",
+      "label": "联锁混凝土砖",
+      "category_id": "paving",
+      "ui_enabled": true
+    },
+    "medieval_red_brick": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/medieval_red_brick.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Medieval Red Brick · CC0",
+      "label": "中世纪红砖",
+      "category_id": "brick",
+      "ui_enabled": true
+    },
+    "mixed_stone_tiles": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/mixed_stone_tiles.png",
+      "texture_repeat": [
+        0.555555533479762,
+        0.555555533479762
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Mixed Stone Tiles · CC0",
+      "label": "混合石材砖",
+      "category_id": "stone",
+      "ui_enabled": true
+    },
+    "monastery_stone_floor": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/monastery_stone_floor.png",
+      "texture_repeat": [
+        0.5555555702727522,
+        0.5555555702727522
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Monastery Stone Floor · CC0",
+      "label": "修道院石地面",
+      "category_id": "stone",
+      "ui_enabled": true
+    },
+    "pavement_01": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/pavement_01.png",
+      "texture_repeat": [
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Pavement 01 · CC0",
+      "label": "石板铺装 01",
+      "category_id": "paving",
+      "ui_enabled": true
+    },
+    "pavement_02": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/pavement_02.png",
+      "texture_repeat": [
+        0.4716981917184843,
+        0.47169813867055094
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Pavement 02 · CC0",
+      "label": "不规则石块铺装 02",
+      "category_id": "paving",
+      "ui_enabled": true
+    },
+    "pavement_04": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/pavement_04.png",
+      "texture_repeat": [
+        0.32258065508506084,
+        0.32258065508506084
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Pavement 04 · CC0",
+      "label": "混凝土砖铺装 04",
+      "category_id": "paving",
+      "ui_enabled": true
+    },
+    "pavement_06": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/pavement_06.png",
+      "texture_repeat": [
+        0.555555533479762,
+        0.555555533479762
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Pavement 06 · CC0",
+      "label": "联锁砖铺装 06",
+      "category_id": "paving",
+      "ui_enabled": true
+    },
+    "red_brick_03": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/red_brick_03.png",
+      "texture_repeat": [
+        1.0,
+        1.0
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Red Brick 03 · CC0",
+      "label": "红砖 03",
+      "category_id": "brick",
+      "ui_enabled": true
+    },
+    "red_brick_pavers": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/red_brick_pavers.png",
+      "texture_repeat": [
+        0.555555533479762,
+        0.555555533479762
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Red Brick Pavers · CC0",
+      "label": "红砖铺装",
+      "category_id": "brick",
+      "ui_enabled": true
+    },
+    "rock_embedded_concrete": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/rock_embedded_concrete.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Rock Embedded Concrete · CC0",
+      "label": "嵌石混凝土",
+      "category_id": "concrete",
+      "ui_enabled": true
+    },
+    "slate_floor_02": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/slate_floor_02.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Slate Floor 02 · CC0",
+      "label": "板岩地面 02",
+      "category_id": "stone",
+      "ui_enabled": true
+    },
+    "smooth_concrete_floor": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/smooth_concrete_floor.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Smooth Concrete Floor · CC0",
+      "label": "平滑混凝土",
+      "category_id": "concrete",
+      "ui_enabled": true
+    },
+    "square_pavers": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/square_pavers.png",
+      "texture_repeat": [
+        0.4545454446934474,
+        0.4545454446934474
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Square Pavers · CC0",
+      "label": "方形铺砖",
+      "category_id": "paving",
+      "ui_enabled": true
+    },
+    "stone_tiles_02": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/stone_tiles_02.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Stone Tiles 02 · CC0",
+      "label": "石材地砖 02",
+      "category_id": "stone",
+      "ui_enabled": true
+    },
+    "worn_brick_floor": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/worn_brick_floor.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Worn Brick Floor · CC0",
+      "label": "磨损砖地面",
+      "category_id": "brick",
+      "ui_enabled": true
+    },
+    "worn_concrete_floor": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/worn_concrete_floor.png",
+      "texture_repeat": [
+        0.5,
+        0.5
+      ],
+      "texture_uniform": true,
+      "source": "Poly Haven · Worn Concrete Floor · CC0",
+      "label": "磨损混凝土地面",
+      "category_id": "concrete",
+      "ui_enabled": true
+    },
+    "ambient_carpet_001": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/ambient_carpet_001.png",
+      "texture_repeat": [
+        1.0,
+        1.0
+      ],
+      "texture_uniform": true,
+      "source": "ambientCG · Carpet001 · CC0",
+      "label": "毛毯 Carpet001",
+      "category_id": "carpet",
+      "ui_enabled": true
+    },
+    "ambient_carpet_002": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/ambient_carpet_002.png",
+      "texture_repeat": [
+        1.0,
+        1.0
+      ],
+      "texture_uniform": true,
+      "source": "ambientCG · Carpet002 · CC0",
+      "label": "毛毯 Carpet002",
+      "category_id": "carpet",
+      "ui_enabled": true
+    },
+    "ambient_carpet_003": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/ambient_carpet_003.png",
+      "texture_repeat": [
+        1.0,
+        1.0
+      ],
+      "texture_uniform": true,
+      "source": "ambientCG · Carpet003 · CC0",
+      "label": "毛毯 Carpet003",
+      "category_id": "carpet",
+      "ui_enabled": true
+    },
+    "ambient_carpet_004": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/ambient_carpet_004.png",
+      "texture_repeat": [
+        1.0,
+        1.0
+      ],
+      "texture_uniform": true,
+      "source": "ambientCG · Carpet004 · CC0",
+      "label": "毛毯 Carpet004",
+      "category_id": "carpet",
+      "ui_enabled": true
+    },
+    "ambient_carpet_005": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/ambient_carpet_005.png",
+      "texture_repeat": [
+        1.0,
+        1.0
+      ],
+      "texture_uniform": true,
+      "source": "ambientCG · Carpet005 · CC0",
+      "label": "毛毯 Carpet005",
+      "category_id": "carpet",
+      "ui_enabled": true
+    },
+    "ambient_carpet_006": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/ambient_carpet_006.png",
+      "texture_repeat": [
+        1.0,
+        1.0
+      ],
+      "texture_uniform": true,
+      "source": "ambientCG · Carpet006 · CC0",
+      "label": "毛毯 Carpet006",
+      "category_id": "carpet",
+      "ui_enabled": true
+    },
+    "ambient_carpet_007": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/ambient_carpet_007.png",
+      "texture_repeat": [
+        1.0,
+        1.0
+      ],
+      "texture_uniform": true,
+      "source": "ambientCG · Carpet007 · CC0",
+      "label": "毛毯 Carpet007",
+      "category_id": "carpet",
+      "ui_enabled": true
+    },
+    "ambient_carpet_008": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/ambient_carpet_008.png",
+      "texture_repeat": [
+        1.0,
+        1.0
+      ],
+      "texture_uniform": true,
+      "source": "ambientCG · Carpet008 · CC0",
+      "label": "毛毯 Carpet008",
+      "category_id": "carpet",
+      "ui_enabled": true
+    },
+    "ambient_carpet_009": {
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture_file": "textures/ambient_carpet_009.png",
+      "texture_repeat": [
+        1.0,
+        1.0
+      ],
+      "texture_uniform": true,
+      "source": "ambientCG · Carpet009 · CC0",
+      "label": "毛毯 Carpet009",
+      "category_id": "carpet",
+      "ui_enabled": true
+    },
+    "wall_concrete_01": {
+      "rgba": [1.0, 1.0, 1.0, 1.0],
+      "texture_file": "textures/brushed_concrete_03.png",
+      "texture_repeat": [0.5, 0.5],
+      "texture_uniform": true,
+      "source": "TerraSense boundary material · reused brushed_concrete_03 · Poly Haven CC0",
+      "label": "混凝土墙 · 刷纹",
+      "category_id": "concrete",
+      "ui_enabled": false,
+      "boundary_types": ["wall"]
+    },
+    "wall_brick_01": {
+      "rgba": [1.0, 1.0, 1.0, 1.0],
+      "texture_file": "textures/red_brick_03.png",
+      "texture_repeat": [1.0, 1.0],
+      "texture_uniform": true,
+      "source": "TerraSense boundary material · reused red_brick_03 · Poly Haven CC0",
+      "label": "砖墙 · 红砖",
+      "category_id": "brick",
+      "ui_enabled": false,
+      "boundary_types": ["wall"]
+    },
+    "wall_stone_01": {
+      "rgba": [1.0, 1.0, 1.0, 1.0],
+      "texture_file": "textures/granite_tile_04.png",
+      "texture_repeat": [0.5, 0.5],
+      "texture_uniform": true,
+      "source": "TerraSense boundary material · reused granite_tile_04 · Poly Haven CC0",
+      "label": "石墙 · 花岗岩",
+      "category_id": "stone",
+      "ui_enabled": false,
+      "boundary_types": ["wall"]
+    },
+    "wall_wood_01": {
+      "rgba": [1.0, 1.0, 1.0, 1.0],
+      "texture_file": "textures/wood_planks_01.png",
+      "texture_repeat": [1.0, 1.0],
+      "texture_uniform": true,
+      "source": "TerraSense deterministic boundary texture generator v1",
+      "label": "木墙 · 木板",
+      "category_id": "natural",
+      "ui_enabled": false,
+      "boundary_types": ["wall"]
+    },
+    "fence_metal_01": {
+      "rgba": [1.0, 1.0, 1.0, 1.0],
+      "texture_file": "textures/galvanized_metal_01.png",
+      "texture_repeat": [1.0, 1.0],
+      "texture_uniform": true,
+      "source": "TerraSense deterministic boundary texture generator v1",
+      "label": "围栏 · 镀锌金属",
+      "category_id": "test",
+      "ui_enabled": false,
+      "boundary_types": ["fence"]
+    },
+    "fence_wood_01": {
+      "rgba": [1.0, 1.0, 1.0, 1.0],
+      "texture_file": "textures/wood_planks_01.png",
+      "texture_repeat": [1.0, 1.0],
+      "texture_uniform": true,
+      "source": "TerraSense deterministic boundary texture generator v1",
+      "label": "围栏 · 木材",
+      "category_id": "natural",
+      "ui_enabled": false,
+      "boundary_types": ["fence"]
+    }
+  },
+  "collections": {
+    "natural": [
+      "grass",
+      "dirt_floor",
+      "dry_mud_field_001",
+      "dry_river_pebbles",
+      "forest_ground_04",
+      "grass_path_3",
+      "gravel_floor_02",
+      "gravel_ground_01",
+      "farm_soil",
+      "dense_sand"
+    ],
+    "stone": [
+      "marble_tiles",
+      "stone_pathway",
+      "granite_tile",
+      "granite_tile_02",
+      "granite_tile_03",
+      "granite_tile_04",
+      "slate_floor_02",
+      "mixed_stone_tiles",
+      "monastery_stone_floor",
+      "stone_tiles_02"
+    ],
+    "brick": [
+      "brick_pavement_04",
+      "brick_pavement_02",
+      "red_brick_pavers",
+      "red_brick_03",
+      "medieval_red_brick",
+      "brick_floor_04",
+      "brick_floor_02",
+      "herringbone_brick_03",
+      "brick_crosswalk",
+      "worn_brick_floor"
+    ],
+    "carpet": [
+      "carpet",
+      "ambient_carpet_001",
+      "ambient_carpet_002",
+      "ambient_carpet_003",
+      "ambient_carpet_004",
+      "ambient_carpet_005",
+      "ambient_carpet_006",
+      "ambient_carpet_007",
+      "ambient_carpet_008",
+      "ambient_carpet_009"
+    ],
+    "concrete": [
+      "concrete",
+      "gravel_concrete_03",
+      "cracked_concrete_02",
+      "worn_concrete_floor",
+      "cracked_concrete",
+      "rock_embedded_concrete",
+      "brushed_concrete_03",
+      "concrete_floor",
+      "concrete_floor_worn_02",
+      "smooth_concrete_floor"
+    ],
+    "paving": [
+      "concrete_pavement_02",
+      "concrete_pavers_02",
+      "cobblestone_01",
+      "pavement_01",
+      "pavement_02",
+      "pavement_04",
+      "pavement_06",
+      "interlocking_concrete_pavers",
+      "herringbone_pavement_02",
+      "square_pavers"
+    ]
+  }
+}

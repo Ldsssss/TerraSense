@@ -1,0 +1,5 @@
+graft docs
+include manifests/environment.freeze.txt
+include install.sh install.ps1 README.zh-CN.md CHANGELOG.md CITATION.cff THIRD_PARTY_NOTICES.md
+graft media
+prune paper

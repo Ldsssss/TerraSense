@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "asset": "torso_orientation_prior_v1.json.gz",
+  "asset_sha256": "37b63b111072ac06d58146186462ed7a53331d03131948dffc0df4dbc445eb62",
+  "source_note": "World-frame thorax and pelvis orientation across five terrains, fitted to Gait120 v1.",
+  "axis_order": "thorax then pelvis; each intrinsic YXZ in world walking coordinates; radians",
+  "terrain_coverage": [
+    "flat",
+    "slope_up",
+    "slope_down",
+    "stairs_up",
+    "stairs_down"
+  ],
+  "asset_base": "manifest_directory",
+  "dataset_doi": "10.6084/m9.figshare.27677016.v1"
+}
